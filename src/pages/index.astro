@@ -1,0 +1,265 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, stats, about, mission, vision, focusAreas, services, experience, partners, team } from '../data/site';
+
+const nav = [
+  { href: '#about', label: 'About' },
+  { href: '#work', label: 'What we do' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#team', label: 'Team' },
+];
+const initials = (n: string) => n.replace(/^(Dr|Mr|Mrs|Ms)\s+/, '').split(' ').filter(Boolean).map((p) => p[0]).slice(0, 2).join('');
+const base = import.meta.env.BASE_URL;
+---
+<Layout>
+  <!-- Header -->
+  <header data-header class="group fixed inset-x-0 top-0 z-50 transition-all duration-300 data-[scrolled]:bg-paper/85 data-[scrolled]:shadow-[0_1px_0_rgba(20,33,27,.08)] data-[scrolled]:backdrop-blur-md">
+    <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
+      <a href="#top" class="flex items-center gap-3" aria-label={`${site.name} home`}>
+        <img src={`${base}images/ayana-logo.png`} alt="" width="44" height="44" class="h-11 w-11 rounded-full bg-white object-contain ring-1 ring-black/5" />
+        <span class="leading-tight">
+          <span class="block font-display text-lg font-semibold text-forest-900">Ayana UHI</span>
+          <span class="hidden text-[11px] uppercase tracking-[.18em] text-forest-700/70 sm:block">Urban Health Initiative</span>
+        </span>
+      </a>
+      <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
+        {nav.map((l) => <a href={l.href} class="text-sm font-medium text-ink/70 transition hover:text-forest-700">{l.label}</a>)}
+        <a href="#contact" class="rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-forest-700">Partner with us</a>
+      </nav>
+      <button data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" class="rounded-lg p-2 text-forest-900 md:hidden" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" data-menu class="hidden border-t border-black/5 bg-paper px-5 pb-6 pt-2 md:hidden">
+      {nav.map((l) => <a href={l.href} class="block py-3 text-base font-medium text-ink/80">{l.label}</a>)}
+      <a href="#contact" class="mt-2 block rounded-full bg-forest-800 px-5 py-3 text-center font-semibold text-white">Partner with us</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[38rem] w-[38rem] rounded-full bg-gold-100/70 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -left-32 top-64 h-80 w-80 rounded-full bg-forest-100/60 blur-3xl"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
+        <div class="reveal">
+          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-forest-700/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-forest-700">
+            <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> African-led public health consulting
+          </p>
+          <h1 class="font-display text-[2.6rem] leading-[1.05] font-medium text-forest-950 sm:text-6xl lg:text-[4.4rem]">
+            Simple, innovative solutions to Africa’s <em class="font-normal text-forest-700 not-italic underline decoration-gold-400 decoration-[6px] underline-offset-[10px]">complex</em> health challenges.
+          </h1>
+          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
+            We help governments, donors and civil society strengthen health systems, design and deliver programmes, and turn evidence into results, in urban and rural communities across Africa.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#contact" class="group/btn inline-flex items-center gap-2 rounded-full bg-forest-800 px-7 py-3.5 font-semibold text-white shadow-lg shadow-forest-900/15 transition hover:bg-forest-700">
+              Work with us
+              <svg class="transition group-hover/btn:translate-x-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#work" class="inline-flex items-center rounded-full border border-forest-900/15 bg-white px-7 py-3.5 font-semibold text-forest-900 transition hover:border-forest-700/40">Our expertise</a>
+          </div>
+        </div>
+
+        <div class="reveal relative" style="transition-delay:.15s">
+          <div class="grain relative overflow-hidden rounded-[2rem] bg-forest-900 p-8 text-white shadow-2xl shadow-forest-950/25 sm:p-10">
+            <svg aria-hidden="true" class="absolute -right-16 -top-16 h-72 w-72 text-gold-500/25" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="99"/>
+            </svg>
+            <p class="relative text-xs font-semibold uppercase tracking-[.2em] text-gold-400">Featured engagement</p>
+            <p class="relative mt-4 font-display text-2xl leading-snug sm:text-3xl">Technical leadership on the <span class="text-gold-400">LOCATE HIV</span> proposal, funded for five years by CDC/PEPFAR.</p>
+            <dl class="relative mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
+              {stats.map((s) => (
+                <div class="bg-forest-900/90 p-5">
+                  <dt class="sr-only">{s.label}</dt>
+                  <dd class="font-display text-4xl font-medium text-white">{s.value}</dd>
+                  <dd class="mt-1 text-[13px] leading-snug text-white/65">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div class="absolute -bottom-6 -left-6 hidden rounded-2xl bg-white p-4 shadow-xl ring-1 ring-black/5 sm:flex sm:items-center sm:gap-3">
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-gold-100 text-gold-600">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg>
+            </span>
+            <span class="text-sm leading-tight"><span class="block font-semibold text-forest-900">Headquartered in Abuja</span><span class="text-ink/60">Working across Africa</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Mission / Vision -->
+    <section id="about" class="py-20 sm:py-28">
+      <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
+        <div class="reveal">
+          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">About us</p>
+          <h2 class="mt-4 font-display text-4xl leading-tight font-medium text-forest-950 sm:text-5xl">Building healthy communities and stronger health systems.</h2>
+        </div>
+        <div class="reveal space-y-5 text-lg leading-relaxed text-ink/75">
+          {about.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div class="mx-auto mt-16 grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2">
+        <article class="reveal rounded-3xl bg-gold-100/70 p-9 ring-1 ring-gold-500/20">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-forest-700 shadow-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <h3 class="mt-6 font-display text-2xl font-medium text-forest-950">Our mission</h3>
+          <p class="mt-3 leading-relaxed text-ink/75">{mission}</p>
+        </article>
+        <article class="reveal rounded-3xl bg-forest-50 p-9 ring-1 ring-forest-700/10" style="transition-delay:.1s">
+          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-gold-600 shadow-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.2 15.4 10.8 8.6M13.2 8.6l4.6 6.8"/></svg>
+          </span>
+          <h3 class="mt-6 font-display text-2xl font-medium text-forest-950">Our vision</h3>
+          <p class="mt-3 leading-relaxed text-ink/75">{vision}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Focus areas + services -->
+    <section id="work" class="bg-forest-950 py-20 text-white sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-400">What we do</p>
+          <h2 class="mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl">Public health expertise, from strategy to the frontline.</h2>
+        </div>
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {focusAreas.map((f, i) => (
+            <article class="reveal group rounded-3xl border border-white/10 bg-white/[.04] p-7 transition hover:border-gold-400/40 hover:bg-white/[.07]" style={`transition-delay:${i * 0.07}s`}>
+              <span class="font-display text-sm text-gold-400">0{i + 1}</span>
+              <h3 class="mt-8 font-display text-xl font-medium">{f.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/65">{f.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-20 grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <div class="reveal">
+            <h3 class="font-display text-3xl font-medium">Technical services</h3>
+            <p class="mt-4 max-w-sm leading-relaxed text-white/65">A multidisciplinary team of 5 core staff, 10+ senior consultants and a network of 25+ experts.</p>
+          </div>
+          <ul class="divide-y divide-white/10 border-y border-white/10">
+            {services.map((s) => (
+              <li class="reveal grid gap-2 py-6 sm:grid-cols-[1fr_1.2fr] sm:gap-8">
+                <h4 class="font-semibold text-white">{s.title}</h4>
+                <p class="text-sm leading-relaxed text-white/60">{s.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">Select experience</p>
+            <h2 class="mt-4 font-display text-4xl leading-tight font-medium text-forest-950 sm:text-5xl">Trusted by partners across the continent.</h2>
+          </div>
+          <p class="max-w-sm text-ink/65">Proposal development, strategic communications, organisational capacity strengthening and governance systems.</p>
+        </div>
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
+          {experience.map((e, i) => (
+            <article class={`reveal flex flex-col rounded-3xl p-8 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${e.highlight ? 'bg-forest-800 text-white ring-forest-800 md:row-span-1' : 'bg-white ring-black/5 hover:shadow-forest-900/5'}`} style={`transition-delay:${(i % 2) * 0.08}s`}>
+              <div class="flex items-center justify-between gap-4">
+                <span class={`rounded-full px-3 py-1 text-xs font-semibold ${e.highlight ? 'bg-gold-500 text-forest-950' : 'bg-forest-50 text-forest-700'}`}>{e.tag}</span>
+                <span class={`text-sm ${e.highlight ? 'text-white/60' : 'text-ink/50'}`}>{e.place}</span>
+              </div>
+              <h3 class={`mt-8 font-display text-2xl font-medium ${e.highlight ? 'text-white' : 'text-forest-950'}`}>{e.title}</h3>
+              <p class={`mt-3 leading-relaxed ${e.highlight ? 'text-white/75' : 'text-ink/70'}`}>{e.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <!-- Partners -->
+        <div class="reveal mt-20 rounded-3xl bg-white p-8 ring-1 ring-black/5 sm:p-10">
+          <p class="text-center text-sm font-semibold uppercase tracking-[.18em] text-ink/50">Partners and networks</p>
+          <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+            {partners.map((p) => (
+              <li class="flex items-center">
+                {p.logo
+                  ? <img src={`${base}${p.logo}`} alt={p.name} class="h-16 w-auto max-w-[140px] object-contain grayscale transition hover:grayscale-0 opacity-80 hover:opacity-100" />
+                  : <span class="max-w-[14rem] text-center font-display text-lg text-forest-900/70">{p.name}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="bg-forest-50/70 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">Our core team</p>
+          <h2 class="mt-4 font-display text-4xl leading-tight font-medium text-forest-950 sm:text-5xl">Decades of experience leading donor-funded health programmes.</h2>
+        </div>
+        <div class="mt-14 grid gap-6 lg:grid-cols-3">
+          {team.map((m, i) => (
+            <article class="reveal flex flex-col rounded-3xl bg-white p-8 ring-1 ring-black/5" style={`transition-delay:${i * 0.08}s`}>
+              <div class="flex items-center gap-4">
+                <span class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 font-display text-xl text-gold-400">{initials(m.name)}</span>
+                <div>
+                  <h3 class="font-display text-xl font-medium leading-snug text-forest-950">{m.name}</h3>
+                  <p class="text-sm font-medium text-forest-700">{m.role}</p>
+                </div>
+              </div>
+              <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-ink/45">{m.credentials}</p>
+              <p class="mt-5 leading-relaxed text-ink/70">{m.bio}</p>
+            </article>
+          ))}
+        </div>
+        <div class="reveal mt-10 rounded-3xl border border-forest-700/15 p-8 sm:flex sm:items-center sm:gap-10">
+          <h3 class="font-display text-2xl font-medium text-forest-950 sm:w-1/3">Governance</h3>
+          <p class="mt-3 leading-relaxed text-ink/70 sm:mt-0">Ayana UHI is governed by an experienced Board of Trustees of senior leaders from global health, research, development and healthcare institutions, providing strategic oversight, accountability and technical guidance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="reveal grain relative overflow-hidden rounded-[2.5rem] bg-forest-900 px-8 py-14 text-white sm:px-14 sm:py-20">
+          <div aria-hidden="true" class="absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-gold-500/20 blur-3xl"></div>
+          <div class="relative grid gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
+            <div>
+              <h2 class="font-display text-4xl leading-tight font-medium sm:text-5xl">Let’s strengthen health systems together.</h2>
+              <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/70">Whether you are a government agency, donor, or implementing partner, we would be glad to explore how Ayana UHI can support your programme.</p>
+            </div>
+            <ul class="space-y-3">
+              <li>
+                <a href={site.phoneHref} class="flex items-center gap-4 rounded-2xl bg-white/10 p-4 transition hover:bg-white/15">
+                  <span class="grid h-11 w-11 place-items-center rounded-full bg-gold-500 text-forest-950"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+                  <span><span class="block text-xs uppercase tracking-wider text-white/55">Call us</span><span class="font-semibold">{site.phone}</span></span>
+                </a>
+              </li>
+              <li>
+                <a href={site.linkedin} target="_blank" rel="noopener" class="flex items-center gap-4 rounded-2xl bg-white/10 p-4 transition hover:bg-white/15">
+                  <span class="grid h-11 w-11 place-items-center rounded-full bg-white text-forest-900"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.91h-4z"/></svg></span>
+                  <span><span class="block text-xs uppercase tracking-wider text-white/55">Follow us</span><span class="font-semibold">LinkedIn</span></span>
+                </a>
+              </li>
+              <li class="flex items-center gap-4 rounded-2xl bg-white/10 p-4">
+                <span class="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <span><span class="block text-xs uppercase tracking-wider text-white/55">Visit</span><span class="font-semibold">{site.location}</span></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-black/5 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-sm text-ink/55 sm:flex-row sm:px-8">
+      <div class="flex items-center gap-3">
+        <img src={`${base}images/ayana-logo.png`} alt="" width="32" height="32" class="h-8 w-8 rounded-full bg-white object-contain" />
+        <span>© {new Date().getFullYear()} {site.name}</span>
+      </div>
+      <p>{site.location}</p>
+    </div>
+  </footer>
+</Layout>

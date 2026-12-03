@@ -1,0 +1,26 @@
+# Builds the site and uploads it to WhoGoHost (cPanel) over FTP on every push to main.
+# Add these in GitHub > Settings > Secrets and variables > Actions:
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+name: Deploy to WhoGoHost
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [sanity-publish]   # lets Sanity trigger a rebuild later
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ./public_html/
