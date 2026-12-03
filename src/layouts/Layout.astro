@@ -51,8 +51,12 @@ const ogImage = new URL(site.logo, Astro.site);
         logo: ogImage.toString(),
       })}
     />
+    {/* The "js" class hides .reveal content until the reveal script shows it. Only add it when that
+        script can actually run (module scripts + IntersectionObserver), or the page would stay blank. */}
     <script is:inline>
-      document.documentElement.classList.add('js');
+      if ('noModule' in HTMLScriptElement.prototype && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+      }
     </script>
   </head>
   <body class="bg-paper font-sans text-ink">
