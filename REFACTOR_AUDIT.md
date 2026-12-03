@@ -129,3 +129,29 @@ ayana-uhi-site/
 2. OK to `git init` with a baseline commit (C2)?
 3. OK to add devDeps: `prettier`, `prettier-plugin-astro`, `prettier-plugin-tailwindcss`, `@astrojs/check`, `typescript`? Tests use built-in `node:test`, so they need nothing.
 4. Deferred until you approve them as behaviour changes: H6 (FTPS), M8 (`<Image>`), L1's class removal, and bugs B1–B8.
+
+---
+
+## 7. Status after Phase 2 (2026-12-03)
+
+| Item                                        | Status                                                                                                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1 local build                              | Worked around on the dev machine. Install the VC++ Redistributable for a permanent fix (see README).                                                    |
+| C2 version control                          | Done: git repo with one commit per concern                                                                                                              |
+| C3 tests                                    | Done: built-page snapshot (`tests/characterization`) and `src/lib` unit tests                                                                           |
+| C4 / B1 example.org domain                  | **Open**: needs the real domain                                                                                                                         |
+| H1 god file                                 | Done: `index.astro` is 18 lines; sections live in `src/components/home`                                                                                 |
+| H2 copy in markup                           | Done: all copy is in `src/data/*.ts`                                                                                                                    |
+| H3 duplicated facts                         | Done: phone link, address, team-size sentence, asset URLs and theme colour are each defined once (the theme colour is noted as mirroring the CSS token) |
+| H4 type checking                            | Done: `tsconfig` (strict), content types, `npm run check`                                                                                               |
+| H5 formatter                                | Done: Prettier + Astro + Tailwind plugins, `npm run format`                                                                                             |
+| H6 plain FTP                                | **Open**: needs approval and confirmation that WhoGoHost supports FTPS                                                                                  |
+| M1–M4 repeated markup, ternaries, SVGs, nav | Done: `Container`, `Section`, `SectionHeading`, `Icon`, `cardStyles`, `mainNav`/`primaryCta`                                                            |
+| M5 asset URLs                               | Done: one `assetUrl()` helper                                                                                                                           |
+| M6 client script                            | Done: `src/scripts/*`, one module per behaviour                                                                                                         |
+| M7 placeholders                             | Partly done: marked with TODOs and listed in the README. The `sanity-publish` trigger is kept (harmless).                                               |
+| M8 image optimisation                       | **Open**: changes the HTML, so it needs approval                                                                                                        |
+| M9 package.json                             | Done: also adds a CI step that runs format, type and snapshot checks before deploying                                                                   |
+| L1 dead code                                | `site.tagline` removed. `md:row-span-1` is **kept**, because removing it changes the generated CSS; it needs approval.                                  |
+| L2–L7                                       | Done (L7: `.gitignore` extended)                                                                                                                        |
+| B2–B8 suspected bugs                        | **Open**: logged above, not fixed                                                                                                                       |
