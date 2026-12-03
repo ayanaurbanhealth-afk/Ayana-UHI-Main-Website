@@ -154,4 +154,5 @@ ayana-uhi-site/
 | M9 package.json                             | Done: also adds a CI step that runs format, type and snapshot checks before deploying                                                                   |
 | L1 dead code                                | `site.tagline` removed. `md:row-span-1` is **kept**, because removing it changes the generated CSS; it needs approval.                                  |
 | L2–L7                                       | Done (L7: `.gitignore` extended)                                                                                                                        |
-| B2–B8 suspected bugs                        | **Open**: logged above, not fixed                                                                                                                       |
+| B2–B7 suspected bugs                        | Fixed after approval (one commit each) and checked in a browser                                                                                         |
+| B8 LinkedIn search URL                      | **Open**: needs Ayana's LinkedIn page URL                                                                                                               |
