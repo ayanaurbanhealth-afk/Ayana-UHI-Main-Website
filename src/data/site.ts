@@ -30,6 +30,10 @@ export const site = {
   location: `${address.city}, ${address.country}`,
   /** Where the enquiry form posts. The PHP handler on the host is still to be written. */
   formEndpoint: '/contact.php',
+  /** Show the email address on the site only once the mailbox is confirmed to receive mail. */
+  emailConfirmed: false,
+  /** Show the enquiry form only once contact.php is on the host and delivery has been tested. */
+  formEnabled: false,
 };
 
 /** Header navigation. Home-page anchors are written as "/#id" so they work from every page. */

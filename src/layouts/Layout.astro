@@ -48,7 +48,7 @@ const ogImage = new URL(site.logo.social, Astro.site);
         alternateName: site.short,
         description: site.description,
         telephone: site.phone,
-        email: site.email,
+        email: site.emailConfirmed ? site.email : undefined,
         address: {
           '@type': 'PostalAddress',
           addressLocality: site.address.city,

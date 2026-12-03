@@ -92,6 +92,9 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
   don't write it.
 - Mission and vision are quoted word for word from the organisational profile.
 - Use plain verbs. No "innovative", "seamless", "cutting-edge", "empower", "leverage" or "unlock".
+- **Hero order** (reviewer brief, 4 Dec 2026): headline, one primary enquiry button, one short example
+  with its source as a sidenote beside it, then the team figures. Individual experience belongs in
+  the person's bio, not the hero.
 
 ## Don't
 
@@ -105,8 +108,17 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 - No centred section layouts. Text aligns to the grid's left edge.
 - No new uppercase styles beyond `.label`.
 
+## Switches (`src/data/site.ts`)
+
+- `emailConfirmed`: `false` hides the email address everywhere (contact section, contact page,
+  footer, search-engine data). Turn it on once the mailbox is confirmed to receive mail.
+- `formEnabled`: `false` hides the enquiry form; the contact page leads with the phone number.
+  Turn it on once `contact.php` is on the host and a test message arrives.
+
 ## Open items
 
-- `contact.php` (the enquiry handler on the host) is not written yet. Until it exists the form shows
-  its error state and points to the email address.
+- `contact.php` (the enquiry handler on the host) is not written yet, so the form is switched off.
+- The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
+- The owner chooses between the approved Brief 01 logo and navy and the proposed vector logo and
+  ink navy.
 - The LinkedIn company page is not known yet, so it's left out of the footer.

@@ -17,27 +17,31 @@ import { figures, hero } from '../../data/home';
       ))}
     </p>
 
-    <h1 id="hero-title" class="font-display text-h1 font-normal text-ink lg:col-span-11">
-      {hero.headline.before} <span class="highlight">{hero.headline.emphasis}</span>
-      {hero.headline.after && ` ${hero.headline.after}`}
-    </h1>
+    <div class="lg:col-span-11">
+      <h1 id="hero-title" class="font-display text-h1 font-normal text-ink">
+        {hero.headline.before} <span class="highlight">{hero.headline.emphasis}</span>
+        {hero.headline.after && ` ${hero.headline.after}`}
+      </h1>
+      <Button href={hero.primaryAction.href} class="mt-8">
+        {hero.primaryAction.label}
+      </Button>
+    </div>
 
-    <div class="lg:col-span-6 lg:col-start-4">
-      <p class="max-w-lede text-lede text-ink">
-        {hero.intro}
-        <a href="#note-1" class="note-ref" aria-label="See note 1">
+    {/* The evidence: one example with its source in the margin beside it. */}
+    <article class="border-t border-ink pt-4 lg:col-span-6 lg:col-start-4" aria-labelledby="hero-example">
+      <p class="label text-ink-soft">{hero.example.label}</p>
+      <h2 id="hero-example" class="mt-1 font-display text-h3">
+        {hero.example.title}
+      </h2>
+      <p class="mt-3 max-w-lede text-lede">
+        {hero.example.text}
+        <a href="#note-1" class="note-ref" aria-label="See note 1, the source">
           1
         </a>
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2">
-        <Button href={hero.primaryAction.href}>{hero.primaryAction.label}</Button>
-        <Button href={hero.secondaryAction.href} variant="quiet" arrow="down">
-          {hero.secondaryAction.label}
-        </Button>
-      </div>
-    </div>
+    </article>
 
-    <Sidenote id="note-1" n={1} title={hero.note.title} class="self-start lg:col-span-3 lg:mt-2">
+    <Sidenote id="note-1" n={1} title={hero.note.title} class="self-start lg:col-span-3 lg:mt-5">
       {hero.note.text}
     </Sidenote>
 

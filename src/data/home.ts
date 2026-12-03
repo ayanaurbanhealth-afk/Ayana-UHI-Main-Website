@@ -17,18 +17,22 @@ const teamSize = { coreStaff: '5', seniorConsultants: '10+', networkExperts: '25
 
 export const hero = {
   dateline: ['Public health consultancy', site.location, 'Non-profit'],
+  // Headline wording set by the reviewer's brief of 4 December 2026.
   headline: {
-    before: 'We help health programmes in Africa win funding, run well and',
-    emphasis: 'prove what worked.',
-    after: '',
+    before: 'We help',
+    emphasis: 'design and evaluate',
+    after: 'public health programmes across Africa.',
   } satisfies EmphasizedText,
-  intro:
-    'Our three lead consultants each have more than 20 years of experience running donor-funded health programmes, including work funded by USAID, CDC and PEPFAR. We work with ministries, donors and local organisations, from the first proposal draft to the final evaluation.',
   primaryAction: { href: '/contact/', label: 'Discuss a programme' } satisfies Link,
-  secondaryAction: { href: '#record', label: 'Read our track record' } satisfies Link,
-  note: {
+  // One short, checkable example before the team figures. Individual experience stays in the bios.
+  example: {
+    label: 'Example',
     title: 'LOCATE HIV, Nigeria',
-    text: 'Ayana provided technical leadership on the proposal. CDC/PEPFAR funded it for five years.',
+    text: 'Ayana provided technical leadership on the LOCATE HIV funding proposal. CDC/PEPFAR funded the project for a five-year implementation period.',
+  },
+  note: {
+    title: 'Source',
+    text: 'Ayana UHI organisational profile, Select experience: technical leadership for the LOCATE HIV project proposal, funded by CDC/PEPFAR for a five-year implementation period.',
   } satisfies Sidenote,
 };
 
@@ -210,7 +214,7 @@ export const contact = {
     label: 'Contact',
     title: 'Tell us what you’re working on.',
   } satisfies SectionIntro,
-  text: 'Planning a programme, writing a proposal or commissioning an evaluation? Send a short note with the funder, the timeline and what you need.',
+  text: 'Planning a programme, writing a proposal or commissioning an evaluation? Tell us who funds it, where it is, the timeline and what you need.',
   formAction: { href: '/contact/', label: 'Use the enquiry form' } satisfies Link,
   channels: { email: 'Email', phone: 'Phone', office: 'Office' },
 };

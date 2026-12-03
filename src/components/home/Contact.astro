@@ -4,9 +4,12 @@ import Section from '../ui/Section.astro';
 import { contact } from '../../data/home';
 import { site } from '../../data/site';
 
+// Phone first. Email appears once the mailbox is confirmed (site.emailConfirmed).
 const channels = [
-  { label: contact.channels.email, value: site.email, href: site.emailHref },
   { label: contact.channels.phone, value: site.phone, href: site.phoneHref },
+  ...(site.emailConfirmed
+    ? [{ label: contact.channels.email, value: site.email, href: site.emailHref }]
+    : []),
   { label: contact.channels.office, value: site.location },
 ];
 ---
@@ -32,7 +35,9 @@ const channels = [
       </div>
     ))}
   </dl>
-  <Button href={contact.formAction.href} class="mt-10">
-    {contact.formAction.label}
-  </Button>
+  {site.formEnabled && (
+    <Button href={contact.formAction.href} class="mt-10">
+      {contact.formAction.label}
+    </Button>
+  )}
 </Section>
