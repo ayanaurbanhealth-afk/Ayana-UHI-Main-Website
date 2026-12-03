@@ -1,0 +1,22 @@
+---
+import { site } from '../../data/site';
+import { assetUrl } from '../../lib/asset-url';
+---
+
+<footer class="border-t border-black/5 py-10">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-sm text-ink/55 sm:flex-row sm:px-8">
+    <div class="flex items-center gap-3">
+      <img
+        src={assetUrl(site.logo)}
+        alt=""
+        width="32"
+        height="32"
+        class="h-8 w-8 rounded-full bg-white object-contain"
+      />
+      <span>
+        © {new Date().getFullYear()} {site.name}
+      </span>
+    </div>
+    <p>{site.location}</p>
+  </div>
+</footer>
