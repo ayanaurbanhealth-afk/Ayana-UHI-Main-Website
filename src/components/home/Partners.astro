@@ -1,23 +1,32 @@
 ---
+import Container from '../ui/Container.astro';
 import { partners } from '../../data/home';
 import { assetUrl } from '../../lib/asset-url';
 ---
 
-<div class="reveal mt-20 rounded-3xl bg-white p-8 ring-1 ring-primary/10 sm:p-10">
-  <p class="text-center text-sm font-semibold uppercase tracking-[.18em] text-muted">{partners.title}</p>
-  <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-    {partners.items.map((partner) => (
-      <li class="flex items-center">
-        {partner.logo ? (
-          <img
-            src={assetUrl(partner.logo)}
-            alt={partner.name}
-            class="h-16 w-auto max-w-[140px] object-contain grayscale transition hover:grayscale-0 opacity-80 hover:opacity-100"
-          />
-        ) : (
-          <span class="max-w-[14rem] text-center font-display text-lg text-body">{partner.name}</span>
-        )}
-      </li>
-    ))}
-  </ul>
-</div>
+<section aria-labelledby="partners-title" class="py-section-tight">
+  <Container class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
+    <h2 id="partners-title" class="label border-t-2 border-ink pt-3 text-ink-soft lg:col-span-3">
+      {partners.title}
+    </h2>
+    <ul class="grid grid-cols-2 border-t border-l border-rule sm:grid-cols-3 lg:col-span-9 lg:grid-cols-5">
+      {partners.items.map((partner) => (
+        <li class="grid min-h-32 place-items-center border-r border-b border-rule bg-surface p-5 text-center">
+          {partner.logo ? (
+            <img
+              src={assetUrl(partner.logo)}
+              alt={partner.name}
+              width="96"
+              height="96"
+              loading="lazy"
+              decoding="async"
+              class="size-20 object-contain"
+            />
+          ) : (
+            <span class="font-display text-h4 leading-tight">{partner.name}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

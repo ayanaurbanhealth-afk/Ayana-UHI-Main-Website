@@ -1,23 +1,43 @@
 ---
 import Container from '../ui/Container.astro';
-import { site } from '../../data/site';
+import { mainNav, primaryCta, site } from '../../data/site';
 import { assetUrl } from '../../lib/asset-url';
 ---
 
-<footer class="border-t border-black/5 py-10">
-  <Container class="flex flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row">
-    <div class="flex items-center gap-3">
-      <img
-        src={assetUrl(site.logo)}
-        alt=""
-        width="32"
-        height="32"
-        class="h-8 w-8 rounded-full bg-white object-contain"
-      />
-      <span>
-        © <span data-current-year>{new Date().getFullYear()}</span> {site.name}
-      </span>
+<footer class="surface-ink pt-section-tight pb-10">
+  <Container class="grid gap-12 lg:grid-cols-12 lg:gap-x-8">
+    <div class="lg:col-span-3">
+      <img src={assetUrl(site.logo.onDark)} alt={site.name} width="188" height="60" class="h-15 w-auto" />
     </div>
-    <p>{site.location}</p>
+    <address class="text-small not-italic lg:col-span-4 lg:col-start-5">
+      <p class="label mb-3 text-on-ink-soft">Contact</p>
+      <p>
+        <a href={site.emailHref} class="inline-block py-1.5">
+          {site.email}
+        </a>
+      </p>
+      <p>
+        <a href={site.phoneHref} class="inline-block py-1.5">
+          {site.phone}
+        </a>
+      </p>
+      <p class="text-on-ink-soft">{site.location}</p>
+    </address>
+    <nav aria-label="Footer" class="text-small lg:col-span-3 lg:col-start-10">
+      <p class="label mb-3 text-on-ink-soft">On this site</p>
+      <ul>
+        {[...mainNav, primaryCta].map((link) => (
+          <li>
+            <a href={link.href} class="inline-block py-1.5 underline-offset-4 hover:underline">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="border-t border-rule-on-ink pt-6 text-caption text-on-ink-soft lg:col-span-12">
+      © <span data-current-year>{new Date().getFullYear()}</span>
+      {site.name}. Non-profit public health consultancy, {site.location}.
+    </p>
   </Container>
 </footer>

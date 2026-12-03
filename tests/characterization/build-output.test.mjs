@@ -67,3 +67,9 @@ test('home page HTML matches snapshot', () => {
 test('client scripts match snapshot', () => {
   matchesSnapshot('client-scripts.js', clientScripts(builtHtml));
 });
+
+const contactHtml = readFileSync(join(root, 'dist', 'contact', 'index.html'), 'utf8');
+
+test('contact page HTML matches snapshot', () => {
+  matchesSnapshot('contact.html', normalizeHtml(contactHtml));
+});

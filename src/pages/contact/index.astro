@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/ui/Button.astro';
+import Container from '../../components/ui/Container.astro';
+import Field from '../../components/ui/Field.astro';
+import Sidenote from '../../components/ui/Sidenote.astro';
+import { contactPage as page } from '../../data/contact';
+import { site } from '../../data/site';
+
+const { fields } = page;
+---
+
+<Layout title={page.title} description={page.description}>
+  <section aria-labelledby="contact-title" class="pt-10 pb-section sm:pt-16">
+    <Container class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-8">
+      <p class="label border-t-4 border-ink pt-3 text-ink-soft lg:col-span-12">{page.label}</p>
+
+      <div class="lg:col-span-6 lg:col-start-4">
+        <h1 id="contact-title" class="font-display text-h2 font-normal">
+          {page.heading}
+        </h1>
+        <p class="mt-6 text-lede text-ink-soft">{page.intro}</p>
+
+        {/* Status messages: filled in by the script. role=status for success, role=alert for problems. */}
+        <div
+          data-form-status
+          tabindex="-1"
+          hidden
+          class="mt-10 border-l-4 bg-surface p-5 font-semibold data-[tone=error]:border-danger data-[tone=error]:text-danger data-[tone=success]:border-success data-[tone=success]:text-success"
+        ></div>
+
+        <form
+          data-enquiry-form
+          action={site.formEndpoint}
+          method="post"
+          novalidate
+          class="mt-10 grid gap-8 border-t border-ink pt-8 sm:grid-cols-2 sm:gap-x-6"
+        >
+          <Field name="name" label={fields.name.label} required autocomplete="name" />
+          <Field name="organisation" label={fields.organisation.label} autocomplete="organization" />
+          <Field
+            name="email"
+            type="email"
+            label={fields.email.label}
+            hint={fields.email.hint}
+            required
+            autocomplete="email"
+          />
+          <Field name="phone" type="tel" label={fields.phone.label} autocomplete="tel" />
+          <Field
+            name="topic"
+            type="select"
+            label={fields.topic.label}
+            options={fields.topic.options}
+            class="sm:col-span-2"
+          />
+          <Field
+            name="message"
+            type="textarea"
+            label={fields.message.label}
+            hint={fields.message.hint}
+            required
+            class="sm:col-span-2"
+          />
+          {/* Spam trap: hidden from people, filled in by bots. The handler drops any message that has it. */}
+          <div hidden aria-hidden="true">
+            <label for="field-website">Leave this empty</label>
+            <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="sm:col-span-2">
+            <Button type="submit" data-busy-label={page.submit.busy}>
+              {page.submit.idle}
+            </Button>
+          </div>
+        </form>
+      </div>
+
+      <Sidenote title={page.direct.title} class="self-start lg:col-span-3 lg:mt-24">
+        <a href={site.emailHref}>{site.email}</a>
+        <br />
+        <a href={site.phoneHref}>{site.phone}</a>
+        <br />
+        {site.location}
+      </Sidenote>
+    </Container>
+  </section>
+</Layout>
+
+<script>
+  import { initEnquiryForm } from '../../scripts/enquiry-form';
+  import { contactPage } from '../../data/contact';
+
+  initEnquiryForm(contactPage.status);
+</script>

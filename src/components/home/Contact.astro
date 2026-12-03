@@ -1,69 +1,38 @@
 ---
-import Container from '../ui/Container.astro';
-import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
-import { site } from '../../data/site';
 import { contact } from '../../data/home';
+import { site } from '../../data/site';
+
+const channels = [
+  { label: contact.channels.email, value: site.email, href: site.emailHref },
+  { label: contact.channels.phone, value: site.phone, href: site.phoneHref },
+  { label: contact.channels.office, value: site.location },
+];
 ---
 
-<Section id="contact">
-  <Container>
-    <div class="surface-dark reveal grain relative overflow-hidden rounded-[2.5rem] bg-primary px-8 py-14 text-white sm:px-14 sm:py-20">
-      <div
-        aria-hidden="true"
-        class="absolute -right-24 -bottom-24 h-96 w-96 rounded-full bg-highlight/20 blur-3xl"
-      ></div>
-      <div class="relative grid gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
-        <div>
-          <h2 class="font-display text-4xl leading-tight font-medium sm:text-5xl">{contact.title}</h2>
-          <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{contact.text}</p>
-        </div>
-        <ul class="space-y-3">
-          <li>
+<Section id="contact" intro={contact.intro} tone="sunk">
+  <p class="mt-6 max-w-measure text-lede text-ink-soft">{contact.text}</p>
+  <dl class="mt-12 border-t border-ink">
+    {channels.map((channel) => (
+      <div class="grid gap-y-1 border-b border-rule py-5 sm:grid-cols-[--spacing(28)_1fr] sm:items-baseline">
+        <dt class="label text-ink-soft">{channel.label}</dt>
+        <dd class="font-display text-h3 break-words">
+          {channel.href ? (
             <a
-              href={site.phoneHref}
-              class="flex items-center gap-4 rounded-2xl bg-white/10 p-4 transition hover:bg-white/15"
+              href={channel.href}
+              class="underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
             >
-              <span class="grid h-11 w-11 place-items-center rounded-full bg-highlight text-primary-strong">
-                <Icon name="phone" size={20} />
-              </span>
-              <span>
-                <span class="block text-xs uppercase tracking-wider text-white/75">{contact.phoneLabel}</span>
-                <span class="font-semibold">{site.phone}</span>
-              </span>
+              {channel.value}
             </a>
-          </li>
-          <li>
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener"
-              class="flex items-center gap-4 rounded-2xl bg-white/10 p-4 transition hover:bg-white/15"
-            >
-              <span class="grid h-11 w-11 place-items-center rounded-full bg-white text-primary">
-                <Icon name="linkedin" size={18} />
-              </span>
-              <span>
-                <span class="block text-xs uppercase tracking-wider text-white/75">
-                  {contact.linkedinLabel}
-                </span>
-                <span class="font-semibold">{contact.linkedinText}</span>
-              </span>
-            </a>
-          </li>
-          <li class="flex items-center gap-4 rounded-2xl bg-white/10 p-4">
-            <span class="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white">
-              <Icon name="mapPin" size={20} />
-            </span>
-            <span>
-              <span class="block text-xs uppercase tracking-wider text-white/75">
-                {contact.locationLabel}
-              </span>
-              <span class="font-semibold">{site.location}</span>
-            </span>
-          </li>
-        </ul>
+          ) : (
+            channel.value
+          )}
+        </dd>
       </div>
-    </div>
-  </Container>
+    ))}
+  </dl>
+  <Button href={contact.formAction.href} class="mt-10">
+    {contact.formAction.label}
+  </Button>
 </Section>

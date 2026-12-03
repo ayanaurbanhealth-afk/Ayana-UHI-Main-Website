@@ -1,12 +1,44 @@
 ---
-/** A page section with the standard vertical rhythm. `id` makes it a nav anchor target. */
+import type { SectionIntro } from '../../data/types';
+import Container from './Container.astro';
+
+/**
+ * A numbered section on the 12-column grid. The "§N Label" sits in the left margin (columns 1–3,
+ * sticky on desktop); the title and content take columns 4–12. Content can use the 9-column
+ * sub-grid (`lg:grid-cols-9`) and put sidenotes in its last 3 columns.
+ */
 interface Props {
+  intro: SectionIntro;
   id?: string;
+  tone?: 'paper' | 'sunk' | 'ink';
   class?: string;
 }
-const { id, class: className } = Astro.props;
+const { intro, id, tone = 'paper', class: className } = Astro.props;
+const headingId = id ? `${id}-title` : undefined;
+const tones = {
+  paper: 'bg-paper text-ink',
+  sunk: 'bg-paper-sunk text-ink',
+  ink: 'surface-ink',
+};
+const ruleTone = tone === 'ink' ? 'border-on-ink' : 'border-ink';
+const labelTone = tone === 'ink' ? 'text-on-ink-soft' : 'text-ink-soft';
 ---
 
-<section id={id} class:list={['py-20 sm:py-28', className]}>
-  <slot />
+<section id={id} aria-labelledby={headingId} class:list={['py-section', tones[tone], className]}>
+  <Container class="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8">
+    <div class="lg:col-span-3">
+      <p class:list={['label flex items-baseline gap-3 border-t-2 pt-3 lg:sticky lg:top-24', ruleTone]}>
+        <span class="font-display text-h4 font-normal tracking-normal normal-case tabular-nums">
+          §{intro.number}
+        </span>
+        <span class={labelTone}>{intro.label}</span>
+      </p>
+    </div>
+    <div class="lg:col-span-9">
+      <h2 id={headingId} class="max-w-3xl font-display text-h2 font-normal">
+        {intro.title}
+      </h2>
+      <slot />
+    </div>
+  </Container>
 </section>

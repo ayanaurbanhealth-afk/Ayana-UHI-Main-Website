@@ -1,0 +1,67 @@
+---
+import type { SelectOption } from '../../data/types';
+
+/**
+ * A labelled form control with its hint and error message wired up for screen readers.
+ * States: default, hover (border darkens), focus (ring), invalid (aria-invalid: thick danger
+ * border + message), disabled. Optional fields say "(optional)"; required fields are unmarked.
+ * The error text is filled in by scripts/enquiry-form.ts.
+ */
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  hint?: string;
+  autocomplete?: string;
+  options?: SelectOption[];
+  rows?: number;
+  class?: string;
+}
+const {
+  name,
+  label,
+  type = 'text',
+  required = false,
+  hint,
+  autocomplete,
+  options = [],
+  rows = 6,
+  class: className,
+} = Astro.props;
+
+const id = `field-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+const control =
+  'mt-2 block w-full rounded-xs border border-field bg-surface px-4 py-3 text-body text-ink transition-colors ' +
+  'hover:border-ink focus-visible:border-ink placeholder:text-ink-soft ' +
+  'aria-invalid:border-2 aria-invalid:border-danger aria-invalid:px-[calc(--spacing(4)-1px)] ' +
+  'disabled:cursor-not-allowed disabled:border-rule disabled:bg-paper-sunk disabled:text-ink-soft';
+const shared = { id, name, required, autocomplete, 'aria-describedby': describedBy, class: control };
+---
+
+<div class:list={['group/field', className]} data-field={name}>
+  <label for={id} class="font-semibold">
+    {label}
+    {!required && <span class="font-normal text-ink-soft"> (optional)</span>}
+  </label>
+  {hint && (
+    <p id={hintId} class="mt-1 text-small text-ink-soft">
+      {hint}
+    </p>
+  )}
+  <p id={errorId} data-error class="mt-2 text-small font-semibold text-danger empty:hidden"></p>
+  {type === 'textarea' ? (
+    <textarea {...shared} rows={rows} class:list={[control, 'resize-y']} />
+  ) : type === 'select' ? (
+    <select {...shared} class:list={[control, 'appearance-auto']}>
+      {options.map((option) => (
+        <option value={option.value}>{option.label}</option>
+      ))}
+    </select>
+  ) : (
+    <input {...shared} type={type} />
+  )}
+</div>

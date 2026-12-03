@@ -1,34 +1,20 @@
 ---
-import Container from '../ui/Container.astro';
-import Icon from '../ui/Icon.astro';
 import Section from '../ui/Section.astro';
-import SectionHeading from '../ui/SectionHeading.astro';
 import { about } from '../../data/home';
 ---
 
-<Section id="about">
-  <Container class="grid gap-14 lg:grid-cols-2">
-    <SectionHeading intro={about.intro} class="reveal" />
-    <div class="reveal space-y-5 text-lg leading-relaxed text-body">
-      {about.paragraphs.map((paragraph) => (
-        <p>{paragraph}</p>
-      ))}
-    </div>
-  </Container>
-  <Container class="mt-16 grid gap-6 md:grid-cols-2">
-    <article class="reveal rounded-3xl bg-highlight-tint/70 p-9 ring-1 ring-highlight/30">
-      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-primary shadow-sm">
-        <Icon name="plus" size={22} />
-      </span>
-      <h3 class="mt-6 font-display text-2xl font-medium text-primary">{about.mission.title}</h3>
-      <p class="mt-3 leading-relaxed text-body">{about.mission.text}</p>
-    </article>
-    <article class="reveal rounded-3xl bg-accent-tint p-9 ring-1 ring-accent/25" style="transition-delay:.1s">
-      <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-highlight-strong shadow-sm">
-        <Icon name="network" size={22} />
-      </span>
-      <h3 class="mt-6 font-display text-2xl font-medium text-primary">{about.vision.title}</h3>
-      <p class="mt-3 leading-relaxed text-body">{about.vision.text}</p>
-    </article>
-  </Container>
+<Section id="about" intro={about.intro}>
+  <div class="mt-10 max-w-measure space-y-5">
+    {about.paragraphs.map((paragraph, index) => (
+      <p class:list={[index === 0 ? 'text-lede' : 'text-ink-soft']}>{paragraph}</p>
+    ))}
+  </div>
+  <dl class="mt-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-2 md:gap-8">
+    {[about.mission, about.vision].map((statement) => (
+      <div>
+        <dt class="label text-ink-soft">{statement.title}</dt>
+        <dd class="mt-3 font-display text-h4 italic">{statement.text}</dd>
+      </div>
+    ))}
+  </dl>
 </Section>

@@ -1,8 +1,8 @@
 // Opens and closes the mobile nav from the hamburger button. It also closes after a link is chosen,
 // on Escape, and when the window widens to the desktop layout (where the menu is hidden by CSS).
 
-/** Tailwind's `md` breakpoint, where the desktop nav takes over. */
-const DESKTOP_LAYOUT = '(min-width: 48rem)';
+/** Tailwind's `lg` breakpoint (1024px), where the desktop nav takes over. */
+const DESKTOP_LAYOUT = '(min-width: 64rem)';
 
 export function initMobileMenu(): void {
   const toggle = document.querySelector<HTMLElement>('[data-menu-toggle]');

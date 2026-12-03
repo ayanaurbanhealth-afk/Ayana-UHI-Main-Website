@@ -1,12 +1,14 @@
 // All copy for the home page, in page order. Edit text here, not in the components.
+// Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
 import { site } from './site';
 import type {
   EmphasizedText,
-  ExperienceItem,
+  Engagement,
+  Figure,
   Link,
   Partner,
   SectionIntro,
-  Stat,
+  Sidenote,
   TeamMember,
   TitledSummary,
 } from './types';
@@ -14,150 +16,150 @@ import type {
 const teamSize = { coreStaff: '5', seniorConsultants: '10+', networkExperts: '25+' };
 
 export const hero = {
-  badge: 'African-led public health consulting',
+  dateline: ['Public health consultancy', site.location, 'Non-profit'],
   headline: {
-    before: 'Simple, innovative solutions to Africa’s',
-    emphasis: 'complex',
-    after: 'health challenges.',
+    before: 'We help health programmes in Africa win funding, run well and',
+    emphasis: 'prove what worked.',
+    after: '',
   } satisfies EmphasizedText,
   intro:
-    'We help governments, donors and civil society strengthen health systems, design and deliver programmes, and turn evidence into results, in urban and rural communities across Africa.',
-  primaryAction: { href: '#contact', label: 'Work with us' } satisfies Link,
-  secondaryAction: { href: '#work', label: 'Our expertise' } satisfies Link,
-  featured: {
-    label: 'Featured engagement',
-    text: {
-      before: 'Technical leadership on the',
-      emphasis: 'LOCATE HIV',
-      after: 'proposal, funded for five years by CDC/PEPFAR.',
-    } satisfies EmphasizedText,
-  },
-  locationBadge: { title: `Headquartered in ${site.address.city}`, subtitle: 'Working across Africa' },
+    'Our three lead consultants each have more than 20 years of experience running donor-funded health programmes, including work funded by USAID, CDC and PEPFAR. We work with ministries, donors and local organisations, from the first proposal draft to the final evaluation.',
+  primaryAction: { href: '/contact/', label: 'Discuss a programme' } satisfies Link,
+  secondaryAction: { href: '#record', label: 'Read our track record' } satisfies Link,
+  note: {
+    title: 'LOCATE HIV, Nigeria',
+    text: 'Ayana provided technical leadership on the proposal. CDC/PEPFAR funded it for five years.',
+  } satisfies Sidenote,
 };
 
-export const stats: Stat[] = [
-  { value: '20+', label: 'Years of leadership experience in donor-funded health programmes' },
-  { value: teamSize.coreStaff, label: 'Core staff' },
-  { value: teamSize.seniorConsultants, label: 'Senior consultants' },
-  { value: teamSize.networkExperts, label: 'Experts in our network' },
-];
+export const figures = {
+  caption: 'The team in figures',
+  items: [
+    { value: '20+', label: 'years leading donor-funded health programmes' },
+    { value: teamSize.coreStaff, label: 'core staff' },
+    { value: teamSize.seniorConsultants, label: 'senior consultants' },
+    { value: teamSize.networkExperts, label: 'specialists in our wider network' },
+  ] satisfies Figure[],
+};
 
 export const about = {
   intro: {
-    eyebrow: 'About us',
-    title: 'Building healthy communities and stronger health systems.',
+    number: 1,
+    label: 'About',
+    title: 'Public health specialists, based in Abuja and working across Africa.',
   } satisfies SectionIntro,
   paragraphs: [
-    'Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja. We work to improve health outcomes and address health inequities through technical assistance, health systems strengthening, programme management, research and learning, and strategic partnerships across Africa.',
-    'We bring together experienced public health professionals, researchers, programme managers and development practitioners to design and implement innovative, evidence-based solutions in both urban and rural settings.',
+    `${site.name} (${site.short}) is a non-profit consulting organisation. We give governments, donors and civil-society organisations the technical support to design health programmes, run them, and measure whether they worked, in cities and in rural communities.`,
+    'Our core team is small. For each engagement we draw on senior consultants and a wider network of researchers, programme managers and development practitioners.',
   ],
+  // Mission and vision are kept word for word from the organisational profile.
   mission: {
-    title: 'Our mission',
+    title: 'Mission',
     text: 'To advance public health through collaborative partnerships, interdisciplinary research, innovation and technical assistance that strengthen health systems and improve community wellbeing.',
   },
   vision: {
-    title: 'Our vision',
+    title: 'Vision',
     text: 'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.',
   },
 };
 
-export const work = {
+export const practice = {
   intro: {
-    eyebrow: 'What we do',
-    title: 'Public health expertise, from strategy to the frontline.',
+    number: 2,
+    label: 'What we do',
+    title: 'Four fields of practice, five ways we help.',
   } satisfies SectionIntro,
-  focusAreas: [
+  fieldsTitle: 'Fields of practice',
+  fields: [
     {
-      title: 'Health Systems Strengthening',
-      summary:
-        'Assessments, governance and system design that help health institutions deliver reliably at scale.',
+      title: 'Health systems strengthening',
+      summary: 'Assessments, governance and system design that help health institutions deliver at scale.',
     },
     {
-      title: 'RMNCAH',
-      summary:
-        'Reproductive, maternal, newborn, child and adolescent health programmes that reach families where they are.',
+      title: 'Reproductive, maternal, newborn, child and adolescent health',
+      summary: 'RMNCAH programmes that reach families where they are.',
     },
     {
-      title: 'Community Health Systems',
-      summary:
-        'Linking communities to care through strong community structures, workers and referral pathways.',
+      title: 'Community health systems',
+      summary: 'Community structures, health workers and referral pathways that link people to care.',
     },
     {
-      title: 'Primary Health Care',
-      summary:
-        'Strengthening the frontline of care, the foundation of equitable and resilient health systems.',
+      title: 'Primary health care',
+      summary: 'The frontline of care, and the foundation of a fair, resilient health system.',
     },
   ] satisfies TitledSummary[],
-  servicesTitle: 'Technical services',
-  servicesSummary: `A multidisciplinary team of ${teamSize.coreStaff} core staff, ${teamSize.seniorConsultants} senior consultants and a network of ${teamSize.networkExperts} experts.`,
+  servicesTitle: 'How we help',
+  servicesSummary: `Each engagement is staffed from ${teamSize.coreStaff} core staff, ${teamSize.seniorConsultants} senior consultants and a network of ${teamSize.networkExperts} specialists.`,
   services: [
     {
-      title: 'Capacity Strengthening & Organisational Development',
+      title: 'Proposals, strategy and programme management',
+      summary: 'Funding proposals, strategic plans, workplans and hands-on management of complex programmes.',
+    },
+    {
+      title: 'Monitoring, evaluation and research',
+      summary:
+        'Evaluations, operational research and the learning systems that turn findings into decisions.',
+    },
+    {
+      title: 'Capacity strengthening and organisational development',
       summary:
         'Leadership, governance and internal systems that make organisations effective and accountable.',
     },
     {
-      title: 'Strategic Planning & Programme Management',
-      summary: 'From design to delivery: plans, workplans and management support for complex programmes.',
+      title: 'Stakeholder engagement and partnerships',
+      summary: 'Working relationships across government, donors, civil society and the private sector.',
     },
     {
-      title: 'Stakeholder Engagement & Partnerships',
-      summary:
-        'Building trusted relationships across government, donors, civil society and the private sector.',
-    },
-    {
-      title: 'Digital Solutions',
+      title: 'Digital solutions',
       summary: 'Practical digital tools that improve data use, coordination and service delivery.',
-    },
-    {
-      title: 'Monitoring, Evaluation & Research',
-      summary: 'Evaluations, operational research and learning systems that turn evidence into decisions.',
     },
   ] satisfies TitledSummary[],
 };
 
-export const experience = {
+export const record = {
   intro: {
-    eyebrow: 'Select experience',
-    title: 'Trusted by partners across the continent.',
+    number: 3,
+    label: 'Track record',
+    title: 'Selected engagements.',
   } satisfies SectionIntro,
-  summary:
-    'Proposal development, strategic communications, organisational capacity strengthening and governance systems.',
+  featured: {
+    label: 'Featured',
+    name: 'LOCATE HIV',
+    summary:
+      'Technical leadership on the proposal for the LOCATE HIV project, funded by CDC/PEPFAR for a five-year implementation period.',
+    facts: [
+      { term: 'Service', detail: 'Proposal development' },
+      { term: 'Country', detail: 'Nigeria' },
+      { term: 'Funder', detail: 'CDC/PEPFAR' },
+      { term: 'Award', detail: 'Five years' },
+    ],
+  },
+  tableCaption: 'Other engagements',
+  columns: { organisation: 'Organisation', place: 'Where', service: 'What we did' },
   items: [
     {
-      tag: 'Proposal Development',
-      title: 'LOCATE HIV Project',
+      organisation: 'ECEWS',
       place: 'Nigeria',
-      summary:
-        'Technical leadership for the LOCATE HIV project proposal, funded by CDC/PEPFAR for a five-year implementation period.',
-      highlight: true,
+      service: 'Strategic communications',
+      summary: 'Raised the organisation’s visibility and sharpened how it presents itself to partners.',
     },
     {
-      tag: 'Strategic Communications',
-      title: 'ECEWS',
-      place: 'Nigeria',
-      summary:
-        'Strategic communications services that strengthened brand visibility, institutional profile and positioning among partners.',
-    },
-    {
-      tag: 'Capacity Strengthening',
-      title: 'NM House',
+      organisation: 'NM House',
       place: 'Yaoundé, Cameroon',
-      summary:
-        'Leadership and governance systems support that improved organisational effectiveness and internal capacity.',
+      service: 'Capacity strengthening',
+      summary: 'Leadership and governance systems that improved organisational effectiveness.',
     },
     {
-      tag: 'Organisational Development',
-      title: 'ChildPlus Africa',
+      organisation: 'ChildPlus Africa',
       place: 'Nigeria',
-      summary:
-        'Governance improvement and strategic communications that enhanced visibility and partner-facing communications.',
+      service: 'Organisational development',
+      summary: 'Governance improvements and partner-facing communications.',
     },
-  ] satisfies ExperienceItem[],
+  ] satisfies Engagement[],
 };
 
 export const partners = {
-  title: 'Partners and networks',
+  title: 'Organisations we have worked with',
   items: [
     { name: 'ECEWS', logo: 'images/partners/ecews.png' },
     { name: 'NM House', logo: 'images/partners/nm-house.png' },
@@ -169,40 +171,46 @@ export const partners = {
 
 export const team = {
   intro: {
-    eyebrow: 'Our core team',
-    title: 'Decades of experience leading donor-funded health programmes.',
+    number: 4,
+    label: 'People',
+    title: 'The people who lead the work.',
   } satisfies SectionIntro,
   members: [
     {
       name: 'Dr Nwokedi Austin Ndulue',
       role: 'Principal Consultant',
       credentials: 'MBBS, MSc Public Health',
-      bio: 'Senior international development and public health leader with over 20 years managing complex donor-funded programmes across Africa, including multi-million-dollar initiatives funded by USAID, CDC and PEPFAR.',
+      bio: 'International development and public health leader with more than 20 years managing complex donor-funded programmes across Africa.',
+      note: 'Has led multi-million-dollar initiatives funded by USAID, CDC and PEPFAR.',
     },
     {
       name: 'Dr Kenechukwu Michael Dibor',
       role: 'Programme Consultant',
       credentials: 'MD, MSc Health Economics',
-      bio: 'Medical doctor and health economist with over 20 years managing multi-million-dollar programmes and partnerships with government, donors, civil society and the private sector.',
+      bio: 'Medical doctor and health economist with more than 20 years managing programmes and partnerships with government, donors, civil society and the private sector.',
+      note: 'Trained as both a medical doctor and a health economist.',
     },
     {
       name: 'Mr Faruk Suleiman',
-      role: 'Finance & Grants Management Consultant',
+      role: 'Finance and Grants Management Consultant',
       credentials: 'MBA',
-      bio: 'Finance, grants and procurement specialist with 21+ years of experience, including more than a decade as an Acquisition and Assistance Specialist with the USAID Nigeria Mission.',
+      bio: 'Finance, grants and procurement specialist with more than 21 years of experience.',
+      note: 'Spent over a decade as an Acquisition and Assistance Specialist with the USAID Nigeria Mission.',
     },
   ] satisfies TeamMember[],
   governance: {
     title: 'Governance',
-    text: `${site.short} is governed by an experienced Board of Trustees of senior leaders from global health, research, development and healthcare institutions, providing strategic oversight, accountability and technical guidance.`,
+    text: `${site.short} is governed by a Board of Trustees of senior leaders from global health, research, development and healthcare institutions. The board provides strategic oversight, accountability and technical guidance.`,
   },
 };
 
 export const contact = {
-  title: 'Let’s strengthen health systems together.',
-  text: `Whether you are a government agency, donor, or implementing partner, we would be glad to explore how ${site.short} can support your programme.`,
-  phoneLabel: 'Call us',
-  linkedinLabel: 'Follow us',
-  linkedinText: 'LinkedIn',
-  locationLabel: 'Visit',
+  intro: {
+    number: 5,
+    label: 'Contact',
+    title: 'Tell us what you’re working on.',
+  } satisfies SectionIntro,
+  text: 'Planning a programme, writing a proposal or commissioning an evaluation? Send a short note with the funder, the timeline and what you need.',
+  formAction: { href: '/contact/', label: 'Use the enquiry form' } satisfies Link,
+  channels: { email: 'Email', phone: 'Phone', office: 'Office' },
 };

@@ -1,49 +1,112 @@
-# Ayana UHI design system
+# Ayana UHI design system: "The Brief"
 
-The rules every visual decision follows. When something isn't covered, decide, then record it here.
-Tokens live in the `@theme` block of `src/styles/global.css`; components use the token names, never raw values.
+The site reads like a well-made technical brief: quiet, dense with facts, and every claim backed up.
+Our readers are programme officers, procurement leads and ministry staff deciding whether to trust
+us with a programme, so the design earns trust through evidence, not decoration.
+
+Tokens live in the `@theme` block of `src/styles/global.css`. Tailwind's default colours, radii,
+shadows and blurs are switched off there, so `bg-blue-500`, `rounded-2xl` or `shadow-xl` won't
+build. Use the token names below, never raw values.
+
+## The idea in one line
+
+**Sidenotes.** Claims carry margin notes the way a report cites its sources (`Sidenote.astro`,
+with a `.note-ref` marker in the text). The evidence is the design.
+
+## Typography
+
+| Role             | Font        | Token / class                  |
+| ---------------- | ----------- | ------------------------------ |
+| Display, quotes  | Newsreader  | `font-display` (optical sizes) |
+| Body, UI, labels | Public Sans | `font-sans` (default)          |
+
+Scale (ratio 1.25, base 17px): `text-caption` 13 · `text-small` 15 · `text-body` 17 ·
+`text-lede` 21 · `text-h4` 22 · `text-h3` 24→30 · `text-h2` 32→48 · `text-h1` 40→80 ·
+`text-figure` 36→52. Each step carries its own line height.
+
+- Headings use Newsreader at **regular weight (400)**. Hierarchy comes from size, not boldness.
+- Running text is capped at `max-w-measure` (40rem ≈ 68 characters). The hero lede uses `max-w-lede`.
+- `.label` is the only uppercase style: section numbers, table heads and sidenote titles. Never
+  for headings or buttons.
+- Numbers in figures and tables use `tabular-nums`.
 
 ## Colour
 
-Navy leads; sky and gold are accents. All three come from the Ayana logo (Brief 01, 3 Dec 2026).
+One accent, gold, used as a **fill behind ink**: the highlighter stroke (`.highlight`, once per
+page), the sidenote rule, the featured-engagement rule and text selection. It is never text on paper.
 
-| Role (Tailwind name) | Hex       | Use                                                         |
-| -------------------- | --------- | ----------------------------------------------------------- |
-| `primary`            | `#1D2D5C` | Headings, buttons, nav, links, dark surfaces                |
-| `primary-strong`     | `#142044` | Hover and pressed states of primary elements                |
-| `accent`             | `#58A4C4` | Decoration only (rings, glows). Never text or control edges |
-| `accent-tint`        | `#EEF5F9` | Tinted cards and sections, the hero wash                    |
-| `highlight`          | `#E8B93C` | Underlines, rules, small labels on navy, icon chips         |
-| `highlight-tint`     | `#FBF1D6` | Highlight-tinted cards (Mission)                            |
-| `highlight-strong`   | `#B98614` | Decorative icons on white                                   |
-| `paper`              | `#FBFAF6` | Page background                                             |
-| `body`               | `#28364B` | Body text                                                   |
-| `muted`              | `#5B6678` | Captions, credentials, footer text                          |
-| `white`              | `#FFFFFF` | Text and icons on dark surfaces                             |
-| `success`            | `#0F6B3C` | Labelled success states only (e.g. "Message sent")          |
+| Token         | Hex       | Use                                  | Contrast                    |
+| ------------- | --------- | ------------------------------------ | --------------------------- |
+| `ink`         | `#121C3B` | Headings, body, primary button       | 15.10 paper · 13.57 sunk    |
+| `ink-strong`  | `#0A1129` | Hover/pressed on ink fills           |                             |
+| `ink-soft`    | `#4A5368` | Secondary text                       | 6.95 paper · 6.24 sunk      |
+| `paper`       | `#F6F3EC` | Page background                      |                             |
+| `paper-sunk`  | `#ECE7DC` | Alternate band (What we do, Contact) |                             |
+| `surface`     | `#FFFFFF` | Form fields, status boxes            |                             |
+| `rule`        | `#D5D0C4` | Decorative hairlines only            | 1.39 (never a control edge) |
+| `field`       | `#6B7183` | Form-field borders                   | 4.87 on surface             |
+| `gold`        | `#F2B523` | The accent (see above)               | ink on gold 9.09            |
+| `link`        | `#1F5F82` | Inline links                         | 6.28 paper · 5.64 sunk      |
+| `on-ink`      | `#F6F3EC` | Text on ink                          | 15.10                       |
+| `on-ink-soft` | `#B8BED0` | Secondary text on ink                | 9.02                        |
+| `rule-on-ink` | `#2E3858` | Hairlines on ink                     |                             |
+| `danger`      | `#A42A1D` | Errors                               | 7.17 surface · 6.47 paper   |
+| `success`     | `#1E6B3E` | Confirmations                        | 6.51 surface · 5.87 paper   |
 
-### Contrast (WCAG 2.x)
+Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 
-| Pair                                                  | Ratio                        |
-| ----------------------------------------------------- | ---------------------------- |
-| White on primary                                      | 13.27:1                      |
-| Primary on paper / on accent-tint                     | 12.71:1 / 12.05:1            |
-| Body on paper / on white                              | 11.69:1 / 12.21:1            |
-| Muted on paper / white / accent-tint / highlight-tint | 5.56 / 5.81 / 5.27 / 5.16 :1 |
-| Highlight on primary                                  | 7.23:1                       |
-| White at 75% on primary                               | 8.14:1                       |
-| Accent on white                                       | 2.79:1 (decoration only)     |
+## Layout
 
-Rules that follow from these numbers:
+- A 12-column grid inside `Container` (max `80rem`; 20/32/48px side padding).
+- **Sections** (`Section.astro`) put "§N Label" in the left margin (columns 1–3, sticky on desktop)
+  and the title and content in columns 4–12. Content can use a 9-column sub-grid, with sidenotes in
+  its last 3 columns.
+- Rules, not boxes: content is separated by a 1px ink rule at the top of a group and `rule`
+  hairlines between items. A 4px ink rule marks the top of a page, like a report cover.
+- Section rhythm: `py-section` (64→128px), with `py-section-tight` for short bands. Bands alternate
+  paper → sunk → ink so the page has a pulse. **One** ink band in the body (Track record), plus
+  the footer.
+- Spacing is Tailwind's 4px scale. Avoid arbitrary values; if you need one, add a token.
 
-- **No gold text on light surfaces.** Gold on paper is 1.76:1, and even `highlight-strong` is only 3.10:1. Light-surface eyebrows are navy with a short gold rule in front.
-- **No text below 75% white on navy.** Smaller alphas fail 4.5:1 on the translucent cards inside navy panels.
-- **No opacity-faded text on light surfaces.** Use `body` or `muted` instead of `text-…/60`-style fades.
+## Components
 
-## Interaction states
+| Component   | States                                                                                                                                                          |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`    | primary (ink fill) / quiet (underlined text + arrow). Hover, active (1px press), focus ring, disabled, loading (`aria-busy`, label swaps to "Sending…")         |
+| `Field`     | default, hover (border → ink), focus ring, invalid (`aria-invalid`: 2px danger border + message above the control), disabled. Optional fields say "(optional)". |
+| `Sidenote`  | numbered (`n`) or plain; paper or ink tone. Inline under the text on small screens.                                                                             |
+| Nav links   | hover underline; `aria-current="page"` gets a 2px underline                                                                                                     |
+| Form status | hidden (empty) · error (`role="alert"`) · success (`role="status"`); takes focus after a submit                                                                 |
 
-- **Primary button:** `primary` fill, white text; hover and pressed use `primary-strong`.
-- **Secondary button:** white fill, `primary` text, 1px `primary` border; hover and pressed use `accent-tint`.
-- **Nav links:** `primary`; hover turns `primary-strong` and underlined.
-- **Inline links:** any link inside a `<p>` is underlined (global rule), so meaning never relies on colour alone.
-- **Keyboard focus:** a 2px solid outline with a 3px offset, on every focusable element. It is `primary` on light surfaces and white inside `.surface-dark`. Add `.surface-dark` to any navy section or panel that contains focusable elements.
+- **Focus:** a 2px outline with a 3px offset on everything focusable, ink on light, paper on
+  `.surface-ink`. Never remove it.
+- **Motion:** colour and position transitions only, 180ms, `ease-out` (`cubic-bezier(.22,1,.36,1)`).
+  Arrow nudges on hover; buttons press 1px. Smooth scrolling only when reduced motion is off. No
+  scroll-triggered reveals.
+- **Links** in running text are always underlined.
+
+## Copy
+
+- Say what Ayana does, for whom, with what evidence. Name funders, places and years.
+- Every claim must be one Ayana can back up. If a number or outcome isn't in the source documents,
+  don't write it.
+- Mission and vision are quoted word for word from the organisational profile.
+- Use plain verbs. No "innovative", "seamless", "cutting-edge", "empower", "leverage" or "unlock".
+
+## Don't
+
+- No gradients, glows, blurred blobs, glass effects, grain or drop shadows.
+- No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most).
+- No decorative icons. The only icons are menu, close and arrows.
+- No fade-up-on-scroll or staggered animations.
+- No gold text on paper, and no second accent colour.
+- No stock photos of people. Use real photos of the team and the work when they exist; until then,
+  type does the work.
+- No centred section layouts. Text aligns to the grid's left edge.
+- No new uppercase styles beyond `.label`.
+
+## Open items
+
+- `contact.php` (the enquiry handler on the host) is not written yet. Until it exists the form shows
+  its error state and points to the email address.
+- The LinkedIn company page is not known yet, so it's left out of the footer.

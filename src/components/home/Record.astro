@@ -1,0 +1,62 @@
+---
+import Section from '../ui/Section.astro';
+import Partners from './Partners.astro';
+import { record } from '../../data/home';
+
+const { featured, columns } = record;
+---
+
+<Section id="record" intro={record.intro} tone="ink">
+  <article class="mt-12 grid gap-y-8 border-t-2 border-gold pt-6 lg:grid-cols-9 lg:gap-x-8">
+    <div class="lg:col-span-6">
+      <p class="label text-on-ink-soft">{featured.label}</p>
+      <h3 class="mt-2 font-display text-h1 font-normal">{featured.name}</h3>
+      <p class="mt-6 max-w-measure text-lede">{featured.summary}</p>
+    </div>
+    <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-5 text-small lg:col-span-3 lg:grid-cols-1">
+      {featured.facts.map((fact) => (
+        <div class="border-t border-rule-on-ink pt-2">
+          <dt class="label text-on-ink-soft">{fact.term}</dt>
+          <dd class="mt-1 font-semibold">{fact.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </article>
+
+  <table class="mt-16 w-full text-left text-small">
+    <caption class="label mb-4 text-left text-on-ink-soft">{record.tableCaption}</caption>
+    <thead class="sr-only md:not-sr-only">
+      <tr class="border-b border-on-ink">
+        <th scope="col" class="label pb-3 font-semibold text-on-ink-soft md:w-1/4">
+          {columns.organisation}
+        </th>
+        <th scope="col" class="label pb-3 font-semibold text-on-ink-soft md:w-1/5">
+          {columns.place}
+        </th>
+        <th scope="col" class="label pb-3 font-semibold text-on-ink-soft">
+          {columns.service}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {record.items.map((item) => (
+        <tr class="block border-t border-rule-on-ink py-5 md:table-row md:border-t-0 md:border-b">
+          <th
+            scope="row"
+            class="block pb-1 align-top font-display text-h4 font-normal md:table-cell md:py-5 md:pr-6"
+          >
+            {item.organisation}
+          </th>
+          <td class="block pb-3 align-top text-on-ink-soft md:table-cell md:py-5 md:pt-6 md:pr-6">
+            {item.place}
+          </td>
+          <td class="block align-top md:table-cell md:py-5 md:pt-6">
+            <span class="font-semibold">{item.service}.</span>{' '}
+            <span class="text-on-ink-soft">{item.summary}</span>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Section>
+<Partners />
