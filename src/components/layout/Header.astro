@@ -11,7 +11,7 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 const isCurrent = (href: string) => href === currentPath;
 const navLink =
-  'text-small font-medium text-ink underline-offset-4 decoration-1 transition-colors hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2';
+  'inline-flex min-h-11 items-center text-small font-medium text-ink underline-offset-4 decoration-1 transition-colors hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2';
 ---
 
 <header
@@ -20,7 +20,7 @@ const navLink =
 >
   <a
     href="#main"
-    class="label absolute top-2 left-4 -translate-y-20 bg-ink px-4 py-3 text-paper transition-transform focus:translate-y-0"
+    class="label absolute top-2 left-4 inline-flex min-h-11 -translate-y-20 items-center bg-ink px-4 text-paper transition-transform focus:translate-y-0"
   >
     Skip to content
   </a>
@@ -37,7 +37,7 @@ const navLink =
       <a
         href={primaryCta.href}
         aria-current={isCurrent(primaryCta.href) ? 'page' : undefined}
-        class="inline-flex min-h-10 items-center rounded-xs bg-ink px-4 text-small font-semibold text-paper transition-colors hover:bg-ink-strong active:translate-y-px aria-[current=page]:bg-paper-sunk aria-[current=page]:text-ink"
+        class="inline-flex min-h-11 items-center rounded-xs bg-ink px-4 text-small font-semibold text-paper transition-colors hover:bg-ink-strong active:translate-y-px aria-[current=page]:bg-paper-sunk aria-[current=page]:text-ink"
       >
         {primaryCta.label}
       </a>

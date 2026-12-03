@@ -15,7 +15,6 @@ export interface EmphasizedText {
 
 /** Numbered section heading: "§2 What we do" in the margin, the title in the main column. */
 export interface SectionIntro {
-  number: number;
   label: string;
   title: string;
 }

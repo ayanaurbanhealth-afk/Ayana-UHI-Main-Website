@@ -4,7 +4,7 @@ import type { PhotoSlot } from '../../data/types';
 import { site } from '../../data/site';
 
 /**
- * A captioned photograph, numbered like a figure in a report ("Fig. 1").
+ * A captioned photograph. No figure numbers on the homepage (owner direction, 4 Dec 2026).
  * - With a photo: the image (compressed by Astro, fixed ratio so the page doesn't jump) and a
  *   caption with the place, date and photographer.
  * - Without a photo: a dashed "photo to come" frame showing the brief, but only while
@@ -13,8 +13,6 @@ import { site } from '../../data/site';
  */
 interface Props {
   photoSlot: PhotoSlot;
-  /** Figure number for the caption; omit for portraits. */
-  n?: number;
   /** Rendered width hint for responsive images, e.g. "(min-width: 1024px) 50vw, 100vw". */
   sizes?: string;
   tone?: 'paper' | 'ink';
@@ -26,7 +24,6 @@ interface Props {
 }
 const {
   photoSlot: slot,
-  n,
   sizes = '100vw',
   tone = 'paper',
   eager = false,
@@ -35,7 +32,6 @@ const {
 } = Astro.props;
 const ratio = slot.ratio === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
 const onInk = tone === 'ink';
-const label = n !== undefined ? `Fig. ${n}` : undefined;
 const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object-bottom' };
 ---
 
@@ -50,7 +46,6 @@ const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object
       class:list={['w-full object-cover', ratio, focusClass[slot.photo.focus ?? 'center']]}
     />
     <figcaption class:list={['mt-3 text-small', onInk ? 'text-on-ink-soft' : 'text-ink-soft']}>
-      {label && <span class:list={['label mr-2', onInk ? 'text-on-ink' : 'text-ink']}>{label}</span>}
       {slot.photo.caption} Photograph by{' '}
       {slot.photo.sourceUrl ? (
         <a href={slot.photo.sourceUrl} class="prose-link">
@@ -82,9 +77,7 @@ const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object
           onInk ? 'border-on-ink-soft text-on-ink-soft' : 'border-field bg-paper-sunk text-ink-soft',
         ]}
       >
-        <p class:list={['label', onInk ? 'text-on-ink' : 'text-ink']}>
-          {label ? `${label} · Photo to come` : 'Photo to come'}
-        </p>
+        <p class:list={['label', onInk ? 'text-on-ink' : 'text-ink']}>Photo to come</p>
         {!compact && <p class="mt-1 text-small">{slot.brief}</p>}
       </div>
     </figure>

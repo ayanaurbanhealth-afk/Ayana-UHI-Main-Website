@@ -2,58 +2,28 @@
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import Figure from '../ui/Figure.astro';
-import Sidenote from '../ui/Sidenote.astro';
 import { figures, hero } from '../../data/home';
 ---
 
+{/* Answers "What does Ayana do?" and offers both routes on the first screen. */}
 <section aria-labelledby="hero-title" class="pt-10 pb-section-tight sm:pt-16">
   <Container class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-8">
-    {/* Masthead rule and dateline, like the cover of a report. */}
-    <p class="label flex flex-wrap gap-x-3 gap-y-1 border-t-4 border-ink pt-3 text-ink-soft lg:col-span-12">
-      {hero.dateline.map((item, index) => (
-        <>
-          {index > 0 && <span aria-hidden="true">/</span>}
-          <span>{item}</span>
-        </>
-      ))}
-    </p>
-
     <div class="lg:col-span-11">
       <h1 id="hero-title" class="font-display text-h1 font-normal text-ink">
         {hero.headline.before} <span class="highlight">{hero.headline.emphasis}</span>
         {hero.headline.after && ` ${hero.headline.after}`}
       </h1>
-      <Button href={hero.primaryAction.href} class="mt-8">
-        {hero.primaryAction.label}
-      </Button>
+      <p class="mt-6 max-w-lede text-lede text-ink-soft">{hero.intro}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <Button href={hero.primaryAction.href}>{hero.primaryAction.label}</Button>
+        <Button href={hero.secondaryAction.href} variant="quiet" arrow="down">
+          {hero.secondaryAction.label}
+        </Button>
+      </div>
     </div>
 
-    {/* Fig. 1 sits with the introduction, before the evidence (reviewer brief, 4 Dec). */}
-    <Figure
-      photoSlot={hero.figure}
-      n={1}
-      eager
-      sizes="(min-width: 1024px) 85vw, 100vw"
-      class="lg:col-span-11"
-    />
-
-    {/* The evidence: one example with its source in the margin beside it. */}
-    <article class="border-t border-ink pt-4 lg:col-span-6 lg:col-start-4" aria-labelledby="hero-example">
-      <p class="label text-ink-soft">{hero.example.label}</p>
-      <h2 id="hero-example" class="mt-1 font-display text-h3">
-        {hero.example.title}
-      </h2>
-      <p class="mt-3 max-w-lede text-lede">
-        {hero.example.text}
-        <a href="#note-1" class="note-ref" aria-label="See note 1, the source">
-          1
-        </a>
-      </p>
-    </article>
-
-    <Sidenote id="note-1" n={1} title={hero.note.title} class="self-start lg:col-span-3 lg:mt-5">
-      {hero.note.text}
-    </Sidenote>
+    {/* The photograph gets its own space below the actions, with its factual caption and credit. */}
+    <Figure photoSlot={hero.figure} eager sizes="(min-width: 1024px) 85vw, 100vw" class="lg:col-span-11" />
 
     <figure class="lg:col-span-12">
       <figcaption class="label mb-3 text-ink-soft">{figures.caption}</figcaption>
