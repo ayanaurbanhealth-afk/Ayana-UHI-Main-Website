@@ -8,6 +8,13 @@ import { contactPage as page } from '../../data/contact';
 import { site } from '../../data/site';
 
 const { fields } = page;
+
+// Phone first; email only once the mailbox is confirmed.
+const channels = [
+  { label: page.phoneLabel, value: site.phone, href: site.phoneHref },
+  ...(site.emailConfirmed ? [{ label: page.emailLabel, value: site.email, href: site.emailHref }] : []),
+  { label: page.officeLabel, value: site.location, href: undefined },
+];
 ---
 
 <Layout title={page.title} description={page.description}>
@@ -19,69 +26,102 @@ const { fields } = page;
         <h1 id="contact-title" class="font-display text-h2 font-normal">
           {page.heading}
         </h1>
-        <p class="mt-6 text-lede text-ink-soft">{page.intro}</p>
+        <p class="mt-6 text-lede text-ink-soft">{site.formEnabled ? page.intro : page.introPhone}</p>
 
-        {/* Status messages: filled in by the script. role=status for success, role=alert for problems. */}
-        <div
-          data-form-status
-          tabindex="-1"
-          hidden
-          class="mt-10 border-l-4 bg-surface p-5 font-semibold data-[tone=error]:border-danger data-[tone=error]:text-danger data-[tone=success]:border-success data-[tone=success]:text-success"
-        ></div>
+        {/* While the form is off (site.formEnabled), the phone is the way in. */}
+        {!site.formEnabled && (
+          <dl class="mt-10 border-t border-ink">
+            {channels.map((channel) => (
+              <div class="border-b border-rule py-5">
+                <dt class="label text-ink-soft">{channel.label}</dt>
+                <dd class="mt-1 font-display text-h3 break-words">
+                  {channel.href ? (
+                    <a
+                      href={channel.href}
+                      class="underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
+                    >
+                      {channel.value}
+                    </a>
+                  ) : (
+                    channel.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
-        <form
-          data-enquiry-form
-          action={site.formEndpoint}
-          method="post"
-          novalidate
-          class="mt-10 grid gap-8 border-t border-ink pt-8 sm:grid-cols-2 sm:gap-x-6"
-        >
-          <Field name="name" label={fields.name.label} required autocomplete="name" />
-          <Field name="organisation" label={fields.organisation.label} autocomplete="organization" />
-          <Field
-            name="email"
-            type="email"
-            label={fields.email.label}
-            hint={fields.email.hint}
-            required
-            autocomplete="email"
-          />
-          <Field name="phone" type="tel" label={fields.phone.label} autocomplete="tel" />
-          <Field
-            name="topic"
-            type="select"
-            label={fields.topic.label}
-            options={fields.topic.options}
-            class="sm:col-span-2"
-          />
-          <Field
-            name="message"
-            type="textarea"
-            label={fields.message.label}
-            hint={fields.message.hint}
-            required
-            class="sm:col-span-2"
-          />
-          {/* Spam trap: hidden from people, filled in by bots. The handler drops any message that has it. */}
-          <div hidden aria-hidden="true">
-            <label for="field-website">Leave this empty</label>
-            <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-          </div>
-          <div class="sm:col-span-2">
-            <Button type="submit" data-busy-label={page.submit.busy}>
-              {page.submit.idle}
-            </Button>
-          </div>
-        </form>
+        {site.formEnabled && (
+          <>
+            {/* Status messages: filled in by the script. role=status for success, role=alert for problems. */}
+            <div
+              data-form-status
+              tabindex="-1"
+              hidden
+              class="mt-10 border-l-4 bg-surface p-5 font-semibold data-[tone=error]:border-danger data-[tone=error]:text-danger data-[tone=success]:border-success data-[tone=success]:text-success"
+            ></div>
+
+            <form
+              data-enquiry-form
+              action={site.formEndpoint}
+              method="post"
+              novalidate
+              class="mt-10 grid gap-8 border-t border-ink pt-8 sm:grid-cols-2 sm:gap-x-6"
+            >
+              <Field name="name" label={fields.name.label} required autocomplete="name" />
+              <Field name="organisation" label={fields.organisation.label} autocomplete="organization" />
+              <Field
+                name="email"
+                type="email"
+                label={fields.email.label}
+                hint={fields.email.hint}
+                required
+                autocomplete="email"
+              />
+              <Field name="phone" type="tel" label={fields.phone.label} autocomplete="tel" />
+              <Field
+                name="topic"
+                type="select"
+                label={fields.topic.label}
+                options={fields.topic.options}
+                class="sm:col-span-2"
+              />
+              <Field
+                name="message"
+                type="textarea"
+                label={fields.message.label}
+                hint={fields.message.hint}
+                required
+                class="sm:col-span-2"
+              />
+              {/* Spam trap: hidden from people, filled in by bots. The handler drops any message that has it. */}
+              <div hidden aria-hidden="true">
+                <label for="field-website">Leave this empty</label>
+                <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="sm:col-span-2">
+                <Button type="submit" data-busy-label={page.submit.busy}>
+                  {page.submit.idle}
+                </Button>
+              </div>
+            </form>
+          </>
+        )}
       </div>
 
-      <Sidenote title={page.direct.title} class="self-start lg:col-span-3 lg:mt-24">
-        <a href={site.emailHref}>{site.email}</a>
-        <br />
-        <a href={site.phoneHref}>{site.phone}</a>
-        <br />
-        {site.location}
-      </Sidenote>
+      {site.formEnabled && (
+        <Sidenote title={page.direct.title} class="self-start lg:col-span-3 lg:mt-24">
+          {site.emailConfirmed && (
+            <>
+              <a href={site.emailHref}>{site.email}</a>
+              <br />
+            </>
+          )}
+          <a href={site.phoneHref}>{site.phone}</a>
+          <br />
+          {site.location}
+        </Sidenote>
+      )}
     </Container>
   </section>
 </Layout>

@@ -4,11 +4,18 @@ import type { SelectOption } from './types';
 
 export const contactPage = {
   title: `Contact | ${site.name}`,
-  description: `Send ${site.short} an enquiry about a health programme, proposal or evaluation, or reach us by email or phone in ${site.address.city}.`,
+  description: `Contact ${site.short} in ${site.address.city} about a health programme, proposal or evaluation.`,
   label: 'Contact',
   heading: 'Tell us about your programme.',
+  /** Shown with the enquiry form (site.formEnabled). */
   intro:
     'A few lines is enough to start: who funds the work, where it is, the timeline, and the help you need. If you would rather talk, use the phone number on this page.',
+  /** Shown while the form is off: the phone is the way in. */
+  introPhone:
+    'Call us to talk it through: who funds the work, where it is, the timeline, and the help you need.',
+  phoneLabel: 'Phone',
+  officeLabel: 'Office',
+  emailLabel: 'Email',
   fields: {
     name: { label: 'Your name' },
     organisation: { label: 'Organisation' },
@@ -35,10 +42,7 @@ export const contactPage = {
     invalid: (count: number) =>
       `${count === 1 ? 'One answer needs' : `${count} answers need`} attention before we can send this.`,
     sent: 'Thank you. Your enquiry has been sent, and we will reply by email.',
-    failed: `Your enquiry could not be sent. Please try again, or email ${site.email} directly.`,
+    failed: `Your enquiry could not be sent. Please try again, or call ${site.phone}.`,
   },
-  direct: {
-    title: 'Prefer to write directly?',
-    lines: [site.email, site.phone, site.location],
-  },
+  direct: { title: 'Prefer to call?' },
 };

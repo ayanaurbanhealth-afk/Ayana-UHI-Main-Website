@@ -92,6 +92,9 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
   don't write it.
 - Mission and vision are quoted word for word from the organisational profile.
 - Use plain verbs. No "innovative", "seamless", "cutting-edge", "empower", "leverage" or "unlock".
+- **Hero order** (reviewer brief, 4 Dec 2026): headline, one primary enquiry button, one short example
+  with its source as a sidenote beside it, then the team figures. Individual experience belongs in
+  the person's bio, not the hero.
 
 ## Photos
 
@@ -99,12 +102,12 @@ Photos are figures in a report: few, real, captioned with place, date and photog
 (`Figure.astro`). Every spot is a `PhotoSlot` in `src/data/home.ts`, with a `brief` saying what the
 photo should show.
 
-| Slot                      | Where                                   | Ratio | Caption |
-| ------------------------- | --------------------------------------- | ----- | ------- |
-| `hero.figure`             | Under the hero buttons, columns 4–12    | 3:2   | Fig. 1  |
-| `about.figure`            | §1 About, the margin column             | 4:5   | Fig. 2  |
-| `record.featured.figure`  | §3 Track record, under LOCATE HIV       | 3:2   | Fig. 3  |
-| `team.members[].portrait` | §4 People, above each name (128px wide) | 4:5   | none    |
+| Slot                      | Where                                      | Ratio | Caption |
+| ------------------------- | ------------------------------------------ | ----- | ------- |
+| `hero.figure`             | After the LOCATE HIV example, columns 4–12 | 3:2   | Fig. 1  |
+| `about.figure`            | §1 About, the margin column                | 4:5   | Fig. 2  |
+| `record.featured.figure`  | §3 Track record, under LOCATE HIV          | 3:2   | Fig. 3  |
+| `team.members[].portrait` | §4 People, above each name (128px wide)    | 4:5   | none    |
 
 - **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
   add `photo: { src, alt, caption, credit }` to the slot. Astro makes WebP versions in four sizes.
@@ -130,8 +133,17 @@ photo should show.
 - No centred section layouts. Text aligns to the grid's left edge.
 - No new uppercase styles beyond `.label`.
 
+## Switches (`src/data/site.ts`)
+
+- `emailConfirmed`: `false` hides the email address everywhere (contact section, contact page,
+  footer, search-engine data). Turn it on once the mailbox is confirmed to receive mail.
+- `formEnabled`: `false` hides the enquiry form; the contact page leads with the phone number.
+  Turn it on once `contact.php` is on the host and a test message arrives.
+
 ## Open items
 
-- `contact.php` (the enquiry handler on the host) is not written yet. Until it exists the form shows
-  its error state and points to the email address.
+- `contact.php` (the enquiry handler on the host) is not written yet, so the form is switched off.
+- The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
+- The owner chooses between the approved Brief 01 logo and navy and the proposed vector logo and
+  ink navy.
 - The LinkedIn company page is not known yet, so it's left out of the footer.

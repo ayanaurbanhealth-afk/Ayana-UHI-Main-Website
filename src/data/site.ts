@@ -35,6 +35,10 @@ export const site = {
    * see where photos would go. Set it to false to hide every empty slot (filled slots still show).
    */
   showPhotoPlaceholders: true,
+  /** Show the email address on the site only once the mailbox is confirmed to receive mail. */
+  emailConfirmed: false,
+  /** Show the enquiry form only once contact.php is on the host and delivery has been tested. */
+  formEnabled: false,
 };
 
 /** Header navigation. Home-page anchors are written as "/#id" so they work from every page. */
