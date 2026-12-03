@@ -8,7 +8,6 @@ import type {
   Link,
   Partner,
   SectionIntro,
-  Sidenote,
   TeamMember,
   TitledSummary,
 } from './types';
@@ -16,24 +15,16 @@ import type {
 const teamSize = { coreStaff: '5', seniorConsultants: '10+', networkExperts: '25+' };
 
 export const hero = {
-  dateline: ['Public health consultancy', site.location, 'Non-profit'],
-  // Headline wording set by the reviewer's brief of 4 December 2026.
+  // Owner direction, 4 December 2026: one plain headline, one short sentence, one solid action and
+  // one secondary link, so a first-time visitor sees what Ayana does and where to go next.
   headline: {
     before: 'We help',
     emphasis: 'design and evaluate',
     after: 'public health programmes across Africa.',
   } satisfies EmphasizedText,
-  primaryAction: { href: '/contact/', label: 'Discuss a programme' } satisfies Link,
-  // One short, checkable example before the team figures. Individual experience stays in the bios.
-  example: {
-    label: 'Example',
-    title: 'LOCATE HIV, Nigeria',
-    text: 'Ayana provided technical leadership on the LOCATE HIV funding proposal. CDC/PEPFAR funded the project for a five-year implementation period.',
-  },
-  note: {
-    title: 'Source',
-    text: 'Ayana UHI organisational profile, Select experience: technical leadership for the LOCATE HIV project proposal, funded by CDC/PEPFAR for a five-year implementation period.',
-  } satisfies Sidenote,
+  intro: `${site.name} is a non-profit public health consultancy in Abuja, working with governments, donors and local organisations.`,
+  primaryAction: { href: '/contact/', label: 'Partner with us' } satisfies Link,
+  secondaryAction: { href: '#work', label: 'Explore our work' } satisfies Link,
 };
 
 export const figures = {
@@ -48,7 +39,6 @@ export const figures = {
 
 export const about = {
   intro: {
-    number: 1,
     label: 'About',
     title: 'Public health specialists, based in Abuja and working across Africa.',
   } satisfies SectionIntro,
@@ -69,7 +59,6 @@ export const about = {
 
 export const practice = {
   intro: {
-    number: 2,
     label: 'What we do',
     title: 'Four fields of practice, five ways we help.',
   } satisfies SectionIntro,
@@ -122,15 +111,20 @@ export const practice = {
 
 export const record = {
   intro: {
-    number: 3,
-    label: 'Track record',
+    label: 'Our work',
     title: 'Selected engagements.',
   } satisfies SectionIntro,
   featured: {
     label: 'Featured',
     name: 'LOCATE HIV',
     summary:
-      'Technical leadership on the proposal for the LOCATE HIV project, funded by CDC/PEPFAR for a five-year implementation period.',
+      'Ayana provided technical leadership on the LOCATE HIV funding proposal. CDC/PEPFAR funded the project for a five-year implementation period.',
+    // A short evidence sentence beside the claim; the full source opens on request.
+    evidence: 'Recorded in Ayana’s organisational profile, under Select experience.',
+    source: {
+      label: 'Read the source entry',
+      text: 'Ayana UHI organisational profile, Select experience: technical leadership for the LOCATE HIV project proposal, funded by CDC/PEPFAR for a five-year implementation period.',
+    },
     facts: [
       { term: 'Service', detail: 'Proposal development' },
       { term: 'Country', detail: 'Nigeria' },
@@ -175,8 +169,7 @@ export const partners = {
 
 export const team = {
   intro: {
-    number: 4,
-    label: 'People',
+    label: 'Our people',
     title: 'The people who lead the work.',
   } satisfies SectionIntro,
   members: [
@@ -210,7 +203,6 @@ export const team = {
 
 export const contact = {
   intro: {
-    number: 5,
     label: 'Contact',
     title: 'Tell us what you’re working on.',
   } satisfies SectionIntro,

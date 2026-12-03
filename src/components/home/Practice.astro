@@ -1,24 +1,18 @@
 ---
 import Section from '../ui/Section.astro';
 import { practice } from '../../data/home';
-
-// Numbered like a report's contents page: 2.1, 2.2…
-const number = (index: number) => `${practice.intro.number}.${index + 1}`;
 ---
 
 <Section id="practice" intro={practice.intro} tone="sunk">
   <h3 class="label mt-12 text-ink-soft">{practice.fieldsTitle}</h3>
-  <ol class="mt-4 border-t border-ink">
-    {practice.fields.map((field, index) => (
-      <li class="grid gap-x-8 gap-y-2 border-b border-rule py-6 sm:grid-cols-[--spacing(12)_1fr] lg:grid-cols-9">
-        <span class="font-display text-h4 text-ink-soft tabular-nums lg:col-span-1">{number(index)}</span>
-        <h4 class="font-display text-h3 lg:col-span-5">{field.title}</h4>
-        <p class="text-small text-ink-soft sm:col-start-2 lg:col-span-3 lg:col-start-7 lg:pt-2">
-          {field.summary}
-        </p>
+  <ul class="mt-4 border-t border-ink">
+    {practice.fields.map((field) => (
+      <li class="grid gap-x-8 gap-y-2 border-b border-rule py-5 lg:grid-cols-9">
+        <h4 class="font-display text-h4 lg:col-span-5">{field.title}</h4>
+        <p class="text-small text-ink-soft lg:col-span-4 lg:pt-1">{field.summary}</p>
       </li>
     ))}
-  </ol>
+  </ul>
 
   <div class="mt-16 grid gap-y-6 lg:grid-cols-9 lg:gap-x-8">
     <div class="lg:col-span-3">

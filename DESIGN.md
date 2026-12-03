@@ -10,8 +10,20 @@ build. Use the token names below, never raw values.
 
 ## The idea in one line
 
-**Sidenotes.** Claims carry margin notes the way a report cites its sources (`Sidenote.astro`,
-with a `.note-ref` marker in the text). The evidence is the design.
+**Evidence beside every claim.** A claim carries a short evidence sentence right next to it, and
+the full source opens on request (a `<details>` "Read the source entry"). The evidence is the
+design, but nobody has to read footnotes to browse.
+
+## The homepage answers three questions
+
+Owner direction, 4 December 2026. A first-time visitor should get these without reading the whole
+page:
+
+1. **What does Ayana do?** One plain headline and one short sentence.
+2. **Where can I see its work?** "Explore our work" goes to the Our work section, which opens
+   with LOCATE HIV.
+3. **How do I start a conversation?** "Partner with us" (a solid button, visible on the first
+   screen at 360–390 px) goes to the contact page, where the phone number comes first.
 
 ## Typography
 
@@ -26,14 +38,14 @@ Scale (ratio 1.25, base 17px): `text-caption` 13 · `text-small` 15 · `text-bod
 
 - Headings use Newsreader at **regular weight (400)**. Hierarchy comes from size, not boldness.
 - Running text is capped at `max-w-measure` (40rem ≈ 68 characters). The hero lede uses `max-w-lede`.
-- `.label` is the only uppercase style: section numbers, table heads and sidenote titles. Never
-  for headings or buttons.
+- `.label` is the only uppercase style: section names, table heads and small captions. Never for
+  headings or buttons.
 - Numbers in figures and tables use `tabular-nums`.
 
 ## Colour
 
 One accent, gold, used as a **fill behind ink**: the highlighter stroke (`.highlight`, once per
-page), the sidenote rule, the featured-engagement rule and text selection. It is never text on paper.
+page), the source-entry rule, the featured-engagement rule and text selection. It is never text on paper.
 
 | Token         | Hex       | Use                                  | Contrast                    |
 | ------------- | --------- | ------------------------------------ | --------------------------- |
@@ -58,13 +70,15 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 ## Layout
 
 - A 12-column grid inside `Container` (max `80rem`; 20/32/48px side padding).
-- **Sections** (`Section.astro`) put "§N Label" in the left margin (columns 1–3, sticky on desktop)
-  and the title and content in columns 4–12. Content can use a 9-column sub-grid, with sidenotes in
-  its last 3 columns.
+- **Sections** (`Section.astro`) put a plain name ("What we do", "Our work", "Our people") in the
+  left margin (columns 1–3) and the title and content in columns 4–12. No numbers, nothing pinned.
+  Content can use a 9-column sub-grid.
 - Rules, not boxes: content is separated by a 1px ink rule at the top of a group and `rule`
-  hairlines between items. A 4px ink rule marks the top of a page, like a report cover.
+  hairlines between items.
+- The services list is compact; the LOCATE HIV feature gets generous space around it so the two
+  read differently.
 - Section rhythm: `py-section` (64→128px), with `py-section-tight` for short bands. Bands alternate
-  paper → sunk → ink so the page has a pulse. **One** ink band in the body (Track record), plus
+  paper → sunk → ink so the page has a pulse. **One** ink band in the body (Our work), plus
   the footer.
 - Spacing is Tailwind's 4px scale. Avoid arbitrary values; if you need one, add a token.
 
@@ -74,7 +88,7 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Button`    | primary (ink fill) / quiet (underlined text + arrow). Hover, active (1px press), focus ring, disabled, loading (`aria-busy`, label swaps to "Sending…")         |
 | `Field`     | default, hover (border → ink), focus ring, invalid (`aria-invalid`: 2px danger border + message above the control), disabled. Optional fields say "(optional)". |
-| `Sidenote`  | numbered (`n`) or plain; paper or ink tone. Inline under the text on small screens.                                                                             |
+| `Sidenote`  | plain margin note (team facts, contact page); paper or ink tone. No numbered notes on the homepage.                                                             |
 | Nav links   | hover underline; `aria-current="page"` gets a 2px underline                                                                                                     |
 | Form status | hidden (empty) · error (`role="alert"`) · success (`role="status"`); takes focus after a submit                                                                 |
 
@@ -83,7 +97,8 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 - **Motion:** colour and position transitions only, 180ms, `ease-out` (`cubic-bezier(.22,1,.36,1)`).
   Arrow nudges on hover; buttons press 1px. Smooth scrolling only when reduced motion is off. No
   scroll-triggered reveals.
-- **Links** in running text are always underlined.
+- **Links** in running text, the footer and the contact details are always underlined.
+- **Touch targets** are at least 44 × 44 px (`min-h-11`, `min-w-11` where a label is short).
 
 ## Copy
 
@@ -92,9 +107,9 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
   don't write it.
 - Mission and vision are quoted word for word from the organisational profile.
 - Use plain verbs. No "innovative", "seamless", "cutting-edge", "empower", "leverage" or "unlock".
-- **Hero order** (reviewer brief, 4 Dec 2026): headline, one primary enquiry button, one short example
-  with its source as a sidenote beside it, then the team figures. Individual experience belongs in
-  the person's bio, not the hero.
+- **Hero order** (owner direction, 4 Dec 2026): headline, one short sentence, "Partner with us"
+  and "Explore our work", then the photo (if any) and the team figures. Individual experience
+  belongs in the person's bio, not the hero.
 
 ## Don't
 
@@ -107,6 +122,7 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
   type does the work.
 - No centred section layouts. Text aligns to the grid's left edge.
 - No new uppercase styles beyond `.label`.
+- No section numbers, datelines, "Fig." prefixes or numbered footnotes on the homepage.
 
 ## Switches (`src/data/site.ts`)
 

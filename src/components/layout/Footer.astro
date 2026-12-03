@@ -13,13 +13,19 @@ import { assetUrl } from '../../lib/asset-url';
       <p class="label mb-3 text-on-ink-soft">Contact</p>
       {site.emailConfirmed && (
         <p>
-          <a href={site.emailHref} class="inline-block py-1.5">
+          <a
+            href={site.emailHref}
+            class="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+          >
             {site.email}
           </a>
         </p>
       )}
       <p>
-        <a href={site.phoneHref} class="inline-block py-1.5">
+        <a
+          href={site.phoneHref}
+          class="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+        >
           {site.phone}
         </a>
       </p>
@@ -30,7 +36,10 @@ import { assetUrl } from '../../lib/asset-url';
       <ul>
         {[...mainNav, primaryCta].map((link) => (
           <li>
-            <a href={link.href} class="inline-block py-1.5 underline-offset-4 hover:underline">
+            <a
+              href={link.href}
+              class="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+            >
               {link.label}
             </a>
           </li>

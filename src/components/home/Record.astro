@@ -1,4 +1,5 @@
 ---
+import Icon from '../ui/Icon.astro';
 import Section from '../ui/Section.astro';
 import Partners from './Partners.astro';
 import { record } from '../../data/home';
@@ -6,12 +7,30 @@ import { record } from '../../data/home';
 const { featured, columns } = record;
 ---
 
-<Section id="record" intro={record.intro} tone="ink">
-  <article class="mt-12 grid gap-y-8 border-t-2 border-gold pt-6 lg:grid-cols-9 lg:gap-x-8">
+{/* "Explore our work" in the hero lands here. */}
+<Section id="work" intro={record.intro} tone="ink">
+  <article
+    aria-labelledby="locate-title"
+    class="mt-14 grid gap-y-10 border-t-2 border-gold pt-8 pb-6 lg:grid-cols-9 lg:gap-x-8"
+  >
     <div class="lg:col-span-6">
       <p class="label text-on-ink-soft">{featured.label}</p>
-      <h3 class="mt-2 font-display text-h1 font-normal">{featured.name}</h3>
+      <h3 id="locate-title" class="mt-2 font-display text-h1 font-normal">
+        {featured.name}
+      </h3>
       <p class="mt-6 max-w-measure text-lede">{featured.summary}</p>
+      <p class="mt-4 max-w-measure text-small text-on-ink-soft">{featured.evidence}</p>
+      <details class="group mt-2 max-w-measure text-small">
+        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 underline decoration-1 underline-offset-4 hover:decoration-2 [&::-webkit-details-marker]:hidden">
+          {featured.source.label}
+          <Icon
+            name="arrowDown"
+            size={16}
+            class="transition-transform group-open:rotate-180 motion-reduce:transition-none"
+          />
+        </summary>
+        <p class="mt-2 border-l-2 border-gold pl-4 text-on-ink-soft">{featured.source.text}</p>
+      </details>
     </div>
     <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-5 text-small lg:col-span-3 lg:grid-cols-1">
       {featured.facts.map((fact) => (
@@ -23,7 +42,7 @@ const { featured, columns } = record;
     </dl>
   </article>
 
-  <table class="mt-16 w-full text-left text-small">
+  <table class="mt-20 w-full text-left text-small">
     <caption class="label mb-4 text-left text-on-ink-soft">{record.tableCaption}</caption>
     <thead class="sr-only md:not-sr-only">
       <tr class="border-b border-on-ink">
