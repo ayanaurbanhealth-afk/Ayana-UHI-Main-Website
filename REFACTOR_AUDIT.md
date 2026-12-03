@@ -139,7 +139,7 @@ ayana-uhi-site/
 | C1 local build                              | Worked around on the dev machine. Install the VC++ Redistributable for a permanent fix (see README).                                                    |
 | C2 version control                          | Done: git repo with one commit per concern                                                                                                              |
 | C3 tests                                    | Done: built-page snapshot (`tests/characterization`) and `src/lib` unit tests                                                                           |
-| C4 / B1 example.org domain                  | **Open**: needs the real domain                                                                                                                         |
+| C4 / B1 example.org domain                  | Fixed: `site` is https://ayanaurbanhealth.com                                                                                                           |
 | H1 god file                                 | Done: `index.astro` is 18 lines; sections live in `src/components/home`                                                                                 |
 | H2 copy in markup                           | Done: all copy is in `src/data/*.ts`                                                                                                                    |
 | H3 duplicated facts                         | Done: phone link, address, team-size sentence, asset URLs and theme colour are each defined once (the theme colour is noted as mirroring the CSS token) |

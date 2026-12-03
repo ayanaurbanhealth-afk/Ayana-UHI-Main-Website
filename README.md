@@ -79,7 +79,6 @@ Create `src/components/home/<Name>.astro`, put its copy in `src/data/home.ts`, a
 
 ## Before going live
 
-- Set the real domain in `astro.config.mjs` (`site:`). Until then, the canonical URL and social tags point to example.org.
 - Replace the LinkedIn search URL in `src/data/site.ts` with Ayana's actual page.
 - Add an email address to the contact section once Ayana has one on their domain.
 
