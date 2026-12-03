@@ -1,0 +1,14 @@
+---
+import { icons, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  /** Rendered width and height in pixels. */
+  size: number;
+  class?: string;
+}
+const { name, size, class: className } = Astro.props;
+const { attributes, body } = icons[name];
+---
+
+<svg class={className} width={size} height={size} viewBox="0 0 24 24" {...attributes} set:html={body} />

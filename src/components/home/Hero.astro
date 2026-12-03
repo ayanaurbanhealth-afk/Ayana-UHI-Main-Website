@@ -1,4 +1,6 @@
 ---
+import Container from '../ui/Container.astro';
+import Icon from '../ui/Icon.astro';
 import { hero, stats } from '../../data/home';
 ---
 
@@ -11,7 +13,7 @@ import { hero, stats } from '../../data/home';
     aria-hidden="true"
     class="pointer-events-none absolute -left-32 top-64 h-80 w-80 rounded-full bg-forest-100/60 blur-3xl"
   ></div>
-  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
+  <Container class="relative grid items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
     <div class="reveal">
       <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-forest-700/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-forest-700">
         <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> {hero.badge}
@@ -30,19 +32,7 @@ import { hero, stats } from '../../data/home';
           class="group/btn inline-flex items-center gap-2 rounded-full bg-forest-800 px-7 py-3.5 font-semibold text-white shadow-lg shadow-forest-900/15 transition hover:bg-forest-700"
         >
           {hero.primaryAction.label}
-          <svg
-            class="transition group-hover/btn:translate-x-0.5"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <Icon name="arrowRight" size={18} class="transition group-hover/btn:translate-x-0.5" />
         </a>
         <a
           href={hero.secondaryAction.href}
@@ -87,18 +77,7 @@ import { hero, stats } from '../../data/home';
       </div>
       <div class="absolute -bottom-6 -left-6 hidden rounded-2xl bg-white p-4 shadow-xl ring-1 ring-black/5 sm:flex sm:items-center sm:gap-3">
         <span class="grid h-10 w-10 place-items-center rounded-full bg-gold-100 text-gold-600">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" />
-          </svg>
+          <Icon name="heart" size={20} />
         </span>
         <span class="text-sm leading-tight">
           <span class="block font-semibold text-forest-900">{hero.locationBadge.title}</span>
@@ -106,5 +85,5 @@ import { hero, stats } from '../../data/home';
         </span>
       </div>
     </div>
-  </div>
+  </Container>
 </section>

@@ -1,0 +1,31 @@
+---
+import type { SectionIntro } from '../../data/types';
+
+/** Small uppercase eyebrow above a large section title. Use tone="dark" on dark backgrounds. */
+interface Props {
+  intro: SectionIntro;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { intro, tone = 'light', class: className } = Astro.props;
+const onDark = tone === 'dark';
+---
+
+<div class={className}>
+  <p
+    class:list={[
+      'text-sm font-semibold uppercase tracking-[.18em]',
+      onDark ? 'text-gold-400' : 'text-gold-600',
+    ]}
+  >
+    {intro.eyebrow}
+  </p>
+  <h2
+    class:list={[
+      'mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl',
+      !onDark && 'text-forest-950',
+    ]}
+  >
+    {intro.title}
+  </h2>
+</div>

@@ -1,14 +1,14 @@
 ---
+import Container from '../ui/Container.astro';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
 import { work } from '../../data/home';
 import { revealDelay } from '../../lib/reveal-delay';
 ---
 
-<section id="work" class="bg-forest-950 py-20 text-white sm:py-28">
-  <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <div class="reveal max-w-2xl">
-      <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-400">{work.intro.eyebrow}</p>
-      <h2 class="mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl">{work.intro.title}</h2>
-    </div>
+<Section id="work" class="bg-forest-950 text-white">
+  <Container>
+    <SectionHeading intro={work.intro} tone="dark" class="reveal max-w-2xl" />
     <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {work.focusAreas.map((area, index) => (
         <article
@@ -36,5 +36,5 @@ import { revealDelay } from '../../lib/reveal-delay';
         ))}
       </ul>
     </div>
-  </div>
-</section>
+  </Container>
+</Section>
