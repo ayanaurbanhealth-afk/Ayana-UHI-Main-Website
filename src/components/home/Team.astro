@@ -1,7 +1,14 @@
 ---
+import Figure from '../ui/Figure.astro';
 import Section from '../ui/Section.astro';
 import Sidenote from '../ui/Sidenote.astro';
 import { team } from '../../data/home';
+import { site } from '../../data/site';
+
+// Portraits are all or nothing: a mix of photos and gaps looks unfinished. Until every member has a
+// photo, show the placeholder for everyone (if placeholders are on) or no portraits at all.
+const allHavePortraits = team.members.every((member) => member.portrait.photo);
+const showPortraits = allHavePortraits || site.showPhotoPlaceholders;
 ---
 
 <Section id="people" intro={team.intro}>
@@ -9,6 +16,14 @@ import { team } from '../../data/home';
     {team.members.map((member) => (
       <li class="grid gap-y-4 border-b border-rule py-8 lg:grid-cols-9 lg:gap-x-8">
         <div class="lg:col-span-3">
+          {showPortraits && (
+            <Figure
+              photoSlot={allHavePortraits ? member.portrait : { ...member.portrait, photo: undefined }}
+              sizes="128px"
+              compact
+              class="mb-5 w-32"
+            />
+          )}
           <h3 class="font-display text-h4">{member.name}</h3>
           <p class="mt-1 text-small">{member.role}</p>
           <p class="label mt-2 text-ink-soft">{member.credentials}</p>

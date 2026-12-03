@@ -56,9 +56,33 @@ export interface TeamMember {
   bio: string;
   /** The single most relevant fact, set as a margin note. */
   note: string;
+  /** Use the shared slot in home.ts; to add a photo, write `portrait: { ...portrait, photo: {…} }` for this person. */
+  portrait: PhotoSlot;
 }
 
 export interface SelectOption {
   value: string;
   label: string;
+}
+
+/** A real photograph. Put the file in src/assets/photos/ and import it, so Astro can compress it. */
+export interface Photo {
+  src: ImageMetadata;
+  /** What the photo shows, for screen readers. Different from the caption. */
+  alt: string;
+  /** Where and when, e.g. "Community health workers in Kubwa, Abuja, 2025." */
+  caption: string;
+  /** Photographer's name. Only publish photos with written consent from anyone identifiable. */
+  credit: string;
+}
+
+/**
+ * A place on the page where a photo can go. Without `photo` it renders nothing, or a dashed
+ * "photo to come" frame while `site.showPhotoPlaceholders` is true.
+ */
+export interface PhotoSlot {
+  /** What the photo there should show: guidance for whoever sources it. */
+  brief: string;
+  ratio: 'landscape' | 'portrait';
+  photo?: Photo;
 }

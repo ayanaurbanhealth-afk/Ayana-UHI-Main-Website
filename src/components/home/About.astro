@@ -1,13 +1,22 @@
 ---
+import Figure from '../ui/Figure.astro';
 import Section from '../ui/Section.astro';
 import { about } from '../../data/home';
 ---
 
 <Section id="about" intro={about.intro}>
-  <div class="mt-10 max-w-measure space-y-5">
-    {about.paragraphs.map((paragraph, index) => (
-      <p class:list={[index === 0 ? 'text-lede' : 'text-ink-soft']}>{paragraph}</p>
-    ))}
+  <div class="mt-10 grid gap-y-10 lg:grid-cols-9 lg:gap-x-8">
+    <div class="space-y-5 lg:col-span-6">
+      {about.paragraphs.map((paragraph, index) => (
+        <p class:list={[index === 0 ? 'text-lede' : 'text-ink-soft']}>{paragraph}</p>
+      ))}
+    </div>
+    <Figure
+      photoSlot={about.figure}
+      n={2}
+      sizes="(min-width: 1024px) 20vw, 320px"
+      class="max-w-xs lg:col-span-3"
+    />
   </div>
   <dl class="mt-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-2 md:gap-8">
     {[about.mission, about.vision].map((statement) => (

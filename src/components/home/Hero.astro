@@ -1,6 +1,7 @@
 ---
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
+import Figure from '../ui/Figure.astro';
 import Sidenote from '../ui/Sidenote.astro';
 import { figures, hero } from '../../data/home';
 ---
@@ -40,6 +41,14 @@ import { figures, hero } from '../../data/home';
     <Sidenote id="note-1" n={1} title={hero.note.title} class="self-start lg:col-span-3 lg:mt-2">
       {hero.note.text}
     </Sidenote>
+
+    <Figure
+      photoSlot={hero.figure}
+      n={1}
+      eager
+      sizes="(min-width: 1024px) 70vw, 100vw"
+      class="lg:col-span-9 lg:col-start-4"
+    />
 
     <figure class="lg:col-span-12">
       <figcaption class="label mb-3 text-ink-soft">{figures.caption}</figcaption>

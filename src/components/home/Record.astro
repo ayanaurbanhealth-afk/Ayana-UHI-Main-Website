@@ -1,4 +1,5 @@
 ---
+import Figure from '../ui/Figure.astro';
 import Section from '../ui/Section.astro';
 import Partners from './Partners.astro';
 import { record } from '../../data/home';
@@ -21,6 +22,13 @@ const { featured, columns } = record;
         </div>
       ))}
     </dl>
+    <Figure
+      photoSlot={featured.figure}
+      n={3}
+      tone="ink"
+      sizes="(min-width: 1024px) 45vw, 100vw"
+      class="lg:col-span-6"
+    />
   </article>
 
   <table class="mt-16 w-full text-left text-small">

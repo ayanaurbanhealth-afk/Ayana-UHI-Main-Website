@@ -7,6 +7,7 @@ import type {
   Figure,
   Link,
   Partner,
+  PhotoSlot,
   SectionIntro,
   Sidenote,
   TeamMember,
@@ -30,6 +31,12 @@ export const hero = {
     title: 'LOCATE HIV, Nigeria',
     text: 'Ayana provided technical leadership on the proposal. CDC/PEPFAR funded it for five years.',
   } satisfies Sidenote,
+  // Photo slots: add `photo: { src, alt, caption, credit }` to show a real photo. See DESIGN.md.
+  figure: {
+    brief:
+      'Ayana at work: a facility visit, training or community session in Nigeria. Real Ayana work only, no stock.',
+    ratio: 'landscape',
+  } satisfies PhotoSlot,
 };
 
 export const figures = {
@@ -61,6 +68,10 @@ export const about = {
     title: 'Vision',
     text: 'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.',
   },
+  figure: {
+    brief: 'The team at work, or the Abuja office.',
+    ratio: 'portrait',
+  } satisfies PhotoSlot,
 };
 
 export const practice = {
@@ -133,6 +144,11 @@ export const record = {
       { term: 'Funder', detail: 'CDC/PEPFAR' },
       { term: 'Award', detail: 'Five years' },
     ],
+    // Only a photo from the LOCATE HIV work itself. Never show patients' faces.
+    figure: {
+      brief: 'A photo from the LOCATE HIV work itself: the team, a workshop or a site. No patients’ faces.',
+      ratio: 'landscape',
+    } satisfies PhotoSlot,
   },
   tableCaption: 'Other engagements',
   columns: { organisation: 'Organisation', place: 'Where', service: 'What we did' },
@@ -169,6 +185,12 @@ export const partners = {
   ] satisfies Partner[],
 };
 
+/** Every member gets the same portrait slot. Portraits show for everyone or no one (Team.astro). */
+const portrait: PhotoSlot = {
+  brief: 'Head-and-shoulders portrait, plain background, natural light. Same framing for everyone.',
+  ratio: 'portrait',
+};
+
 export const team = {
   intro: {
     number: 4,
@@ -182,6 +204,7 @@ export const team = {
       credentials: 'MBBS, MSc Public Health',
       bio: 'International development and public health leader with more than 20 years managing complex donor-funded programmes across Africa.',
       note: 'Has led multi-million-dollar initiatives funded by USAID, CDC and PEPFAR.',
+      portrait,
     },
     {
       name: 'Dr Kenechukwu Michael Dibor',
@@ -189,6 +212,7 @@ export const team = {
       credentials: 'MD, MSc Health Economics',
       bio: 'Medical doctor and health economist with more than 20 years managing programmes and partnerships with government, donors, civil society and the private sector.',
       note: 'Trained as both a medical doctor and a health economist.',
+      portrait,
     },
     {
       name: 'Mr Faruk Suleiman',
@@ -196,6 +220,7 @@ export const team = {
       credentials: 'MBA',
       bio: 'Finance, grants and procurement specialist with more than 21 years of experience.',
       note: 'Spent over a decade as an Acquisition and Assistance Specialist with the USAID Nigeria Mission.',
+      portrait,
     },
   ] satisfies TeamMember[],
   governance: {

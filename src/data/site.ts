@@ -30,6 +30,11 @@ export const site = {
   location: `${address.city}, ${address.country}`,
   /** Where the enquiry form posts. The PHP handler on the host is still to be written. */
   formEndpoint: '/contact.php',
+  /**
+   * Photo slots without a photo show a dashed 'photo to come' frame while this is true, so you can
+   * see where photos would go. Set it to false to hide every empty slot (filled slots still show).
+   */
+  showPhotoPlaceholders: true,
 };
 
 /** Header navigation. Home-page anchors are written as "/#id" so they work from every page. */

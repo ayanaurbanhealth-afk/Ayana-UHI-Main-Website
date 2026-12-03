@@ -93,6 +93,31 @@ Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 - Mission and vision are quoted word for word from the organisational profile.
 - Use plain verbs. No "innovative", "seamless", "cutting-edge", "empower", "leverage" or "unlock".
 
+## Photos
+
+Photos are figures in a report: few, real, captioned with place, date and photographer
+(`Figure.astro`). Every spot is a `PhotoSlot` in `src/data/home.ts`, with a `brief` saying what the
+photo should show.
+
+| Slot                      | Where                                   | Ratio | Caption |
+| ------------------------- | --------------------------------------- | ----- | ------- |
+| `hero.figure`             | Under the hero buttons, columns 4–12    | 3:2   | Fig. 1  |
+| `about.figure`            | §1 About, the margin column             | 4:5   | Fig. 2  |
+| `record.featured.figure`  | §3 Track record, under LOCATE HIV       | 3:2   | Fig. 3  |
+| `team.members[].portrait` | §4 People, above each name (128px wide) | 4:5   | none    |
+
+- **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
+  add `photo: { src, alt, caption, credit }` to the slot. Astro makes WebP versions in four sizes.
+- **Empty slots** show a dashed "photo to come" frame while `site.showPhotoPlaceholders` is `true`
+  (`src/data/site.ts`). Set it to `false` before launch: empty slots then render nothing.
+- **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
+  `figure` entry in `home.ts`.
+- **Portraits are all or nothing.** They show only when every team member has one.
+- **Consent:** written consent from anyone identifiable. In HIV and maternal health settings, never
+  show patients' faces. Credit the photographer.
+- **Never:** stock photos, overlays, tints, text on images, rounded corners, or a generic photo in
+  the LOCATE HIV slot. Only a photo from that work belongs there.
+
 ## Don't
 
 - No gradients, glows, blurred blobs, glass effects, grain or drop shadows.

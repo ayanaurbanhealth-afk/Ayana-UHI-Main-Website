@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { PhotoSlot } from '../../data/types';
+import { site } from '../../data/site';
+
+/**
+ * A captioned photograph, numbered like a figure in a report ("Fig. 1").
+ * - With a photo: the image (compressed by Astro, fixed ratio so the page doesn't jump) and a
+ *   caption with the place, date and photographer.
+ * - Without a photo: a dashed "photo to come" frame showing the brief, but only while
+ *   `site.showPhotoPlaceholders` is true. Otherwise it renders nothing.
+ * Rules: square corners, no overlays, no text on the image, no stock photography.
+ */
+interface Props {
+  photoSlot: PhotoSlot;
+  /** Figure number for the caption; omit for portraits. */
+  n?: number;
+  /** Rendered width hint for responsive images, e.g. "(min-width: 1024px) 50vw, 100vw". */
+  sizes?: string;
+  tone?: 'paper' | 'ink';
+  /** Small slots (portraits): the placeholder shows only its label, not the brief. */
+  compact?: boolean;
+  /** Lazy-load unless the figure is on the first screen. */
+  eager?: boolean;
+  class?: string;
+}
+const {
+  photoSlot: slot,
+  n,
+  sizes = '100vw',
+  tone = 'paper',
+  eager = false,
+  compact = false,
+  class: className,
+} = Astro.props;
+const ratio = slot.ratio === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
+const onInk = tone === 'ink';
+const label = n !== undefined ? `Fig. ${n}` : undefined;
+---
+
+{slot.photo ? (
+  <figure class={className}>
+    <Image
+      src={slot.photo.src}
+      alt={slot.photo.alt}
+      sizes={sizes}
+      widths={[400, 800, 1200, 1600]}
+      loading={eager ? 'eager' : 'lazy'}
+      class:list={['w-full object-cover', ratio]}
+    />
+    <figcaption class:list={['mt-3 text-small', onInk ? 'text-on-ink-soft' : 'text-ink-soft']}>
+      {label && <span class:list={['label mr-2', onInk ? 'text-on-ink' : 'text-ink']}>{label}</span>}
+      {slot.photo.caption} <span class="whitespace-nowrap">Photo: {slot.photo.credit}.</span>
+    </figcaption>
+  </figure>
+) : (
+  site.showPhotoPlaceholders && (
+    <figure aria-hidden="true" data-photo-placeholder class={className}>
+      <div
+        class:list={[
+          'flex flex-col justify-end border border-dashed p-4',
+          ratio,
+          onInk ? 'border-on-ink-soft text-on-ink-soft' : 'border-field bg-paper-sunk text-ink-soft',
+        ]}
+      >
+        <p class:list={['label', onInk ? 'text-on-ink' : 'text-ink']}>
+          {label ? `${label} · Photo to come` : 'Photo to come'}
+        </p>
+        {!compact && <p class="mt-1 text-small">{slot.brief}</p>}
+      </div>
+    </figure>
+  )
+)}
