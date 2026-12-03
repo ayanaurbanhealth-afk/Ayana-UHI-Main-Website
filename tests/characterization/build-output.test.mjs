@@ -1,0 +1,53 @@
+// Characterization test: the built HTML must stay the same through refactors.
+// Run `npm test` (it builds first). To accept an intended change, review the
+// diff, then run `npm run test:update-snapshots`.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..', '..');
+const snapshotDir = join(here, '__snapshots__');
+// npm sets npm_lifecycle_event to the script name, which works on Windows and Linux alike.
+const shouldUpdate = process.env.npm_lifecycle_event === 'test:update-snapshots';
+
+const MODULE_SCRIPT = /<script type="module">([\s\S]*?)<\/script>/g;
+
+// Strip differences that do not change what a visitor gets:
+// whitespace runs, class-token order (the Tailwind formatter re-sorts classes)
+// and the build-time copyright year.
+function normalizeHtml(html) {
+  return html
+    .replace(MODULE_SCRIPT, '<script type="module">[see client-scripts snapshot]</script>')
+    .replace(/class="([^"]*)"/g, (_, classes) => `class="${classes.split(/\s+/).filter(Boolean).sort().join(' ')}"`)
+    .replace(/© \d{4}/g, '© YEAR')
+    .replace(/\s+/g, ' ')
+    .replace(/> </g, '>\n<')
+    .trim();
+}
+
+function clientScripts(html) {
+  return [...html.matchAll(MODULE_SCRIPT)].map((match) => match[1].trim()).join('\n');
+}
+
+function matchesSnapshot(name, actual) {
+  const file = join(snapshotDir, name);
+  if (shouldUpdate || !existsSync(file)) {
+    mkdirSync(snapshotDir, { recursive: true });
+    writeFileSync(file, actual + '\n');
+    return;
+  }
+  assert.equal(actual + '\n', readFileSync(file, 'utf8'), `${name} differs from snapshot`);
+}
+
+const builtHtml = readFileSync(join(root, 'dist', 'index.html'), 'utf8');
+
+test('home page HTML matches snapshot', () => {
+  matchesSnapshot('index.html', normalizeHtml(builtHtml));
+});
+
+test('client scripts match snapshot', () => {
+  matchesSnapshot('client-scripts.js', clientScripts(builtHtml));
+});
