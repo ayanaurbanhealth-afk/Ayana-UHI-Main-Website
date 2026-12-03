@@ -1,4 +1,4 @@
-# Builds the site and uploads it to WhoGoHost (cPanel) over FTP on every push to main.
+# Checks and builds the site, then uploads it to WhoGoHost (cPanel) over FTP on every push to main.
 # Add these in GitHub > Settings > Secrets and variables > Actions:
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 name: Deploy to WhoGoHost
@@ -16,6 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # Stop before uploading if formatting, types or the page snapshot are wrong.
+      - run: npm run format:check
+      - run: npm run check
+      - run: npm test
       - run: npm run build
       - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
