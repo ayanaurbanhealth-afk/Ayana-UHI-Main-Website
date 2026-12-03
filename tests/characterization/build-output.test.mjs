@@ -38,7 +38,7 @@ function normalizeHtml(html) {
       /class="([^"]*)"/g,
       (_, classes) => `class="${classes.split(/\s+/).filter(Boolean).sort().join(' ')}"`,
     )
-    .replace(/© \d{4}/g, '© YEAR')
+    .replace(/(data-current-year>)\d{4}/g, '$1YEAR')
     .replace(/\s+/g, ' ')
     .replace(/> </g, '>\n<')
     .trim();

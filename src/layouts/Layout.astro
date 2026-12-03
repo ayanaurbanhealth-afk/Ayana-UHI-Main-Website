@@ -66,6 +66,7 @@ const ogImage = new URL(site.logo, Astro.site);
     </main>
     <Footer />
     <script>
+      import { initCurrentYear } from '../scripts/current-year';
       import { initMobileMenu } from '../scripts/mobile-menu';
       import { initRevealOnScroll } from '../scripts/reveal-on-scroll';
       import { initStickyHeader } from '../scripts/sticky-header';
@@ -73,6 +74,7 @@ const ogImage = new URL(site.logo, Astro.site);
       initRevealOnScroll();
       initStickyHeader();
       initMobileMenu();
+      initCurrentYear();
     </script>
   </body>
 </html>
