@@ -62,36 +62,13 @@ const ogImage = new URL(site.logo, Astro.site);
     </main>
     <Footer />
     <script>
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries)
-            if (e.isIntersecting) {
-              e.target.classList.add('is-visible');
-              io.unobserve(e.target);
-            }
-        },
-        { rootMargin: '0px 0px -8% 0px' },
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      import { initMobileMenu } from '../scripts/mobile-menu';
+      import { initRevealOnScroll } from '../scripts/reveal-on-scroll';
+      import { initStickyHeader } from '../scripts/sticky-header';
 
-      const header = document.querySelector('[data-header]');
-      const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 24);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-
-      const toggle = document.querySelector('[data-menu-toggle]');
-      const menu = document.querySelector('[data-menu]');
-      toggle?.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        menu?.classList.toggle('hidden', open);
-      });
-      menu?.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => {
-          toggle?.setAttribute('aria-expanded', 'false');
-          menu.classList.add('hidden');
-        }),
-      );
+      initRevealOnScroll();
+      initStickyHeader();
+      initMobileMenu();
     </script>
   </body>
 </html>
