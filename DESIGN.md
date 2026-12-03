@@ -102,15 +102,17 @@ Photos are figures in a report: few, real, captioned with place, date and photog
 (`Figure.astro`). Every spot is a `PhotoSlot` in `src/data/home.ts`, with a `brief` saying what the
 photo should show.
 
-| Slot                      | Where                                      | Ratio | Caption |
-| ------------------------- | ------------------------------------------ | ----- | ------- |
-| `hero.figure`             | After the LOCATE HIV example, columns 4–12 | 3:2   | Fig. 1  |
-| `about.figure`            | §1 About, the margin column                | 4:5   | Fig. 2  |
-| `record.featured.figure`  | §3 Track record, under LOCATE HIV          | 3:2   | Fig. 3  |
-| `team.members[].portrait` | §4 People, above each name (128px wide)    | 4:5   | none    |
+| Slot                      | Where                                    | Ratio | Caption |
+| ------------------------- | ---------------------------------------- | ----- | ------- |
+| `hero.figure`             | With the introduction, before LOCATE HIV | 3:2   | Fig. 1  |
+| `about.figure`            | §1 About, the margin column              | 4:5   | Fig. 2  |
+| `record.featured.figure`  | §3 Track record, under LOCATE HIV        | 3:2   | Fig. 3  |
+| `team.members[].portrait` | §4 People, above each name (128px wide)  | 4:5   | none    |
 
 - **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
   add `photo: { src, alt, caption, credit }` to the slot. Astro makes WebP versions in four sizes.
+  The caption reads "{caption} Photograph by {credit}."; for outside photos also add `sourceUrl`
+  (the credit links to it), `licence` and, if the frame crops it, `cropped: true`.
 - **Empty slots** show a dashed "photo to come" frame while `site.showPhotoPlaceholders` is `true`
   (`src/data/site.ts`). Set it to `false` before launch: empty slots then render nothing.
 - **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
@@ -118,8 +120,13 @@ photo should show.
 - **Portraits are all or nothing.** They show only when every team member has one.
 - **Consent:** written consent from anyone identifiable. In HIV and maternal health settings, never
   show patients' faces. Credit the photographer.
-- **Never:** stock photos, overlays, tints, text on images, rounded corners, or a generic photo in
-  the LOCATE HIV slot. Only a photo from that work belongs there.
+- **Stand-in photos (temporary):** until the client sends real photos, credited outside photos
+  (Pexels, Wikimedia Commons) may fill the hero and About slots, for review. They live in
+  `src/data/photo-mockups.ts` and `src/assets/photos/mockup/`; the `photoMockup` switch there
+  picks a layout (`community`, `street` or `none`). Replace them with the client's photos before
+  launch, and never caption a stand-in as Ayana's own work.
+- **Never:** overlays, tints, text on images, rounded corners, stand-ins for the team portraits,
+  or a generic photo in the LOCATE HIV slot. Only a photo from that work belongs there.
 
 ## Don't
 
@@ -128,8 +135,8 @@ photo should show.
 - No decorative icons. The only icons are menu, close and arrows.
 - No fade-up-on-scroll or staggered animations.
 - No gold text on paper, and no second accent colour.
-- No stock photos of people. Use real photos of the team and the work when they exist; until then,
-  type does the work.
+- Real photos of the team and the work come first. Credited stand-ins are allowed for now (see
+  Photos), never presented as Ayana's own.
 - No centred section layouts. Text aligns to the grid's left edge.
 - No new uppercase styles beyond `.label`.
 

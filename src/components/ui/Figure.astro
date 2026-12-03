@@ -36,6 +36,7 @@ const {
 const ratio = slot.ratio === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
 const onInk = tone === 'ink';
 const label = n !== undefined ? `Fig. ${n}` : undefined;
+const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object-bottom' };
 ---
 
 {slot.photo ? (
@@ -46,11 +47,29 @@ const label = n !== undefined ? `Fig. ${n}` : undefined;
       sizes={sizes}
       widths={[400, 800, 1200, 1600]}
       loading={eager ? 'eager' : 'lazy'}
-      class:list={['w-full object-cover', ratio]}
+      class:list={['w-full object-cover', ratio, focusClass[slot.photo.focus ?? 'center']]}
     />
     <figcaption class:list={['mt-3 text-small', onInk ? 'text-on-ink-soft' : 'text-ink-soft']}>
       {label && <span class:list={['label mr-2', onInk ? 'text-on-ink' : 'text-ink']}>{label}</span>}
-      {slot.photo.caption} <span class="whitespace-nowrap">Photo: {slot.photo.credit}.</span>
+      {slot.photo.caption} Photograph by{' '}
+      {slot.photo.sourceUrl ? (
+        <a href={slot.photo.sourceUrl} class="prose-link">
+          {slot.photo.credit}
+        </a>
+      ) : (
+        slot.photo.credit
+      )}
+      .{slot.photo.cropped && ' Cropped from the original.'}
+      {slot.photo.licence && (
+        <>
+          {' '}
+          Licence:{' '}
+          <a href={slot.photo.licence.url} class="prose-link">
+            {slot.photo.licence.name}
+          </a>
+          .
+        </>
+      )}
     </figcaption>
   </figure>
 ) : (

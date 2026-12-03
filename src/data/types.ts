@@ -70,10 +70,18 @@ export interface Photo {
   src: ImageMetadata;
   /** What the photo shows, for screen readers. Different from the caption. */
   alt: string;
-  /** Where and when, e.g. "Community health workers in Kubwa, Abuja, 2025." */
+  /** Where and when, e.g. "Health workers meet community members in Gombe, Nigeria, April 2026." */
   caption: string;
   /** Photographer's name. Only publish photos with written consent from anyone identifiable. */
   credit: string;
+  /** Link to the original, for outside photos. The photographer's name links to it. */
+  sourceUrl?: string;
+  /** Licence for outside photos, linked after the credit. */
+  licence?: { name: string; url: string };
+  /** Adds "Cropped from the original." when the shown framing cuts the original. */
+  cropped?: boolean;
+  /** Which part of the photo to keep when the frame crops it (CSS object-position). */
+  focus?: 'center' | 'top' | 'bottom';
 }
 
 /**

@@ -1,5 +1,6 @@
 // All copy for the home page, in page order. Edit text here, not in the components.
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
+import { mockup } from './photo-mockups';
 import { site } from './site';
 import type {
   EmphasizedText,
@@ -37,9 +38,9 @@ export const hero = {
   } satisfies Sidenote,
   // Photo slots: add `photo: { src, alt, caption, credit }` to show a real photo. See DESIGN.md.
   figure: {
-    brief:
-      'Ayana at work: a facility visit, training or community session in Nigeria. Real Ayana work only, no stock.',
+    brief: 'Community health work in Nigeria: health workers with community members, in the place they live.',
     ratio: 'landscape',
+    photo: mockup.hero,
   } satisfies PhotoSlot,
 };
 
@@ -73,9 +74,12 @@ export const about = {
     text: 'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.',
   },
   figure: {
-    brief: 'The team at work, or the Abuja office.',
+    brief: 'Abuja, where Ayana is based: the city, the team at work, or the office.',
     ratio: 'portrait',
+    photo: mockup.about,
   } satisfies PhotoSlot,
+  /** True in the "street" mock-up layout: About shows no photo or placeholder at all. */
+  textOnly: mockup.aboutTextOnly,
 };
 
 export const practice = {
