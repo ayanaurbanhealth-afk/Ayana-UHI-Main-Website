@@ -31,18 +31,45 @@ export const vision =
   'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.';
 
 export const focusAreas = [
-  { title: 'Health Systems Strengthening', text: 'Assessments, governance and system design that help health institutions deliver reliably at scale.' },
-  { title: 'RMNCAH', text: 'Reproductive, maternal, newborn, child and adolescent health programmes that reach families where they are.' },
-  { title: 'Community Health Systems', text: 'Linking communities to care through strong community structures, workers and referral pathways.' },
-  { title: 'Primary Health Care', text: 'Strengthening the frontline of care, the foundation of equitable and resilient health systems.' },
+  {
+    title: 'Health Systems Strengthening',
+    text: 'Assessments, governance and system design that help health institutions deliver reliably at scale.',
+  },
+  {
+    title: 'RMNCAH',
+    text: 'Reproductive, maternal, newborn, child and adolescent health programmes that reach families where they are.',
+  },
+  {
+    title: 'Community Health Systems',
+    text: 'Linking communities to care through strong community structures, workers and referral pathways.',
+  },
+  {
+    title: 'Primary Health Care',
+    text: 'Strengthening the frontline of care, the foundation of equitable and resilient health systems.',
+  },
 ];
 
 export const services = [
-  { title: 'Capacity Strengthening & Organisational Development', text: 'Leadership, governance and internal systems that make organisations effective and accountable.' },
-  { title: 'Strategic Planning & Programme Management', text: 'From design to delivery: plans, workplans and management support for complex programmes.' },
-  { title: 'Stakeholder Engagement & Partnerships', text: 'Building trusted relationships across government, donors, civil society and the private sector.' },
-  { title: 'Digital Solutions', text: 'Practical digital tools that improve data use, coordination and service delivery.' },
-  { title: 'Monitoring, Evaluation & Research', text: 'Evaluations, operational research and learning systems that turn evidence into decisions.' },
+  {
+    title: 'Capacity Strengthening & Organisational Development',
+    text: 'Leadership, governance and internal systems that make organisations effective and accountable.',
+  },
+  {
+    title: 'Strategic Planning & Programme Management',
+    text: 'From design to delivery: plans, workplans and management support for complex programmes.',
+  },
+  {
+    title: 'Stakeholder Engagement & Partnerships',
+    text: 'Building trusted relationships across government, donors, civil society and the private sector.',
+  },
+  {
+    title: 'Digital Solutions',
+    text: 'Practical digital tools that improve data use, coordination and service delivery.',
+  },
+  {
+    title: 'Monitoring, Evaluation & Research',
+    text: 'Evaluations, operational research and learning systems that turn evidence into decisions.',
+  },
 ];
 
 export const experience = [

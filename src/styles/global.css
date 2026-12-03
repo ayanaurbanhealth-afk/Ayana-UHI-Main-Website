@@ -1,11 +1,11 @@
-@import "tailwindcss" source("..");
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/inter";
+@import 'tailwindcss' source('..');
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
 
 /* Brand tokens: green and gold from Ayana's corporate profile, sky and navy from the logo. */
 @theme {
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
 
   --color-forest-50: #eef6f1;
   --color-forest-100: #d6eadd;
@@ -27,20 +27,46 @@
   --color-ink: #14211b;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-.font-display { font-variation-settings: "opsz" 96, "SOFT" 50; letter-spacing: -0.02em; }
+.font-display {
+  font-variation-settings:
+    'opsz' 96,
+    'SOFT' 50;
+  letter-spacing: -0.02em;
+}
 
 /* Scroll reveal: content stays visible if JavaScript is off or motion is reduced. */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .grain {
-  background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
 }

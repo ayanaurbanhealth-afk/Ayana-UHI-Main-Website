@@ -21,7 +21,10 @@ const MODULE_SCRIPT = /<script type="module">([\s\S]*?)<\/script>/g;
 function normalizeHtml(html) {
   return html
     .replace(MODULE_SCRIPT, '<script type="module">[see client-scripts snapshot]</script>')
-    .replace(/class="([^"]*)"/g, (_, classes) => `class="${classes.split(/\s+/).filter(Boolean).sort().join(' ')}"`)
+    .replace(
+      /class="([^"]*)"/g,
+      (_, classes) => `class="${classes.split(/\s+/).filter(Boolean).sort().join(' ')}"`,
+    )
     .replace(/© \d{4}/g, '© YEAR')
     .replace(/\s+/g, ' ')
     .replace(/> </g, '>\n<')
