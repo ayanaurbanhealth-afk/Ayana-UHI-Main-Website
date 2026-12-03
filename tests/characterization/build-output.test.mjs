@@ -15,12 +15,25 @@ const shouldUpdate = process.env.npm_lifecycle_event === 'test:update-snapshots'
 
 const MODULE_SCRIPT = /<script type="module">([\s\S]*?)<\/script>/g;
 
+const OPENING_TAG = /<([a-zA-Z][\w-]*)((?:\s+[^\s"'>/=]+(?:="[^"]*")?)*)\s*(\/?)>/g;
+const ATTRIBUTE = /[^\s"'>/=]+(?:="[^"]*")?/g;
+
+function sortAttributes(html) {
+  return html.replace(OPENING_TAG, (_, tag, attributes, selfClosing) => {
+    const sorted = (attributes.match(ATTRIBUTE) ?? []).sort();
+    return `<${[tag, ...sorted].join(' ')}${selfClosing}>`;
+  });
+}
+
 // Strip differences that do not change what a visitor gets:
-// whitespace runs, class-token order (the Tailwind formatter re-sorts classes)
-// and the build-time copyright year.
+// whitespace runs, attribute order, class-token order (the Tailwind formatter
+// re-sorts classes) and the build-time copyright year.
 function normalizeHtml(html) {
-  return html
-    .replace(MODULE_SCRIPT, '<script type="module">[see client-scripts snapshot]</script>')
+  const withoutScripts = html.replace(
+    MODULE_SCRIPT,
+    '<script type="module">[see client-scripts snapshot]</script>',
+  );
+  return sortAttributes(withoutScripts)
     .replace(
       /class="([^"]*)"/g,
       (_, classes) => `class="${classes.split(/\s+/).filter(Boolean).sort().join(' ')}"`,
