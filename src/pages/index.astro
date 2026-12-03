@@ -1,33 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import {
-  site,
-  stats,
-  about,
-  mission,
-  vision,
-  focusAreas,
-  services,
-  experience,
-  partners,
-  team,
-} from '../data/site';
-
-const nav = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'What we do' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#team', label: 'Team' },
-];
-const initials = (n: string) =>
-  n
-    .replace(/^(Dr|Mr|Mrs|Ms)\s+/, '')
-    .split(' ')
-    .filter(Boolean)
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join('');
-const base = import.meta.env.BASE_URL;
+import { mainNav, primaryCta, site } from '../data/site';
+import { about, contact, experience, hero, partners, stats, team, work } from '../data/home';
+import { assetUrl } from '../lib/asset-url';
+import { initials } from '../lib/initials';
+import { revealDelay } from '../lib/reveal-delay';
 ---
 
 <Layout>
@@ -39,30 +16,30 @@ const base = import.meta.env.BASE_URL;
     <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
       <a href="#top" class="flex items-center gap-3" aria-label={`${site.name} home`}>
         <img
-          src={`${base}images/ayana-logo.png`}
+          src={assetUrl(site.logo)}
           alt=""
           width="44"
           height="44"
           class="h-11 w-11 rounded-full bg-white object-contain ring-1 ring-black/5"
         />
         <span class="leading-tight">
-          <span class="block font-display text-lg font-semibold text-forest-900">Ayana UHI</span>
+          <span class="block font-display text-lg font-semibold text-forest-900">{site.short}</span>
           <span class="hidden text-[11px] uppercase tracking-[.18em] text-forest-700/70 sm:block">
-            Urban Health Initiative
+            {site.logoSubtitle}
           </span>
         </span>
       </a>
       <nav class="hidden items-center gap-8 md:flex" aria-label="Main">
-        {nav.map((l) => (
-          <a href={l.href} class="text-sm font-medium text-ink/70 transition hover:text-forest-700">
-            {l.label}
+        {mainNav.map((link) => (
+          <a href={link.href} class="text-sm font-medium text-ink/70 transition hover:text-forest-700">
+            {link.label}
           </a>
         ))}
         <a
-          href="#contact"
+          href={primaryCta.href}
           class="rounded-full bg-forest-800 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-forest-700"
         >
-          Partner with us
+          {primaryCta.label}
         </a>
       </nav>
       <button
@@ -86,16 +63,16 @@ const base = import.meta.env.BASE_URL;
       </button>
     </div>
     <div id="mobile-menu" data-menu class="hidden border-t border-black/5 bg-paper px-5 pb-6 pt-2 md:hidden">
-      {nav.map((l) => (
-        <a href={l.href} class="block py-3 text-base font-medium text-ink/80">
-          {l.label}
+      {mainNav.map((link) => (
+        <a href={link.href} class="block py-3 text-base font-medium text-ink/80">
+          {link.label}
         </a>
       ))}
       <a
-        href="#contact"
+        href={primaryCta.href}
         class="mt-2 block rounded-full bg-forest-800 px-5 py-3 text-center font-semibold text-white"
       >
-        Partner with us
+        {primaryCta.label}
       </a>
     </div>
   </header>
@@ -114,25 +91,22 @@ const base = import.meta.env.BASE_URL;
       <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_.85fr]">
         <div class="reveal">
           <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-forest-700/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-forest-700">
-            <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> African-led public health consulting
+            <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> {hero.badge}
           </p>
           <h1 class="font-display text-[2.6rem] leading-[1.05] font-medium text-forest-950 sm:text-6xl lg:text-[4.4rem]">
-            Simple, innovative solutions to Africa’s{' '}
+            {hero.headline.before}{' '}
             <em class="font-normal text-forest-700 not-italic underline decoration-gold-400 decoration-[6px] underline-offset-[10px]">
-              complex
+              {hero.headline.emphasis}
             </em>{' '}
-            health challenges.
+            {hero.headline.after}
           </h1>
-          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
-            We help governments, donors and civil society strengthen health systems, design and deliver
-            programmes, and turn evidence into results, in urban and rural communities across Africa.
-          </p>
+          <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">{hero.intro}</p>
           <div class="mt-10 flex flex-wrap gap-4">
             <a
-              href="#contact"
+              href={hero.primaryAction.href}
               class="group/btn inline-flex items-center gap-2 rounded-full bg-forest-800 px-7 py-3.5 font-semibold text-white shadow-lg shadow-forest-900/15 transition hover:bg-forest-700"
             >
-              Work with us
+              {hero.primaryAction.label}
               <svg
                 class="transition group-hover/btn:translate-x-0.5"
                 width="18"
@@ -148,10 +122,10 @@ const base = import.meta.env.BASE_URL;
               </svg>
             </a>
             <a
-              href="#work"
+              href={hero.secondaryAction.href}
               class="inline-flex items-center rounded-full border border-forest-900/15 bg-white px-7 py-3.5 font-semibold text-forest-900 transition hover:border-forest-700/40"
             >
-              Our expertise
+              {hero.secondaryAction.label}
             </a>
           </div>
         </div>
@@ -172,18 +146,18 @@ const base = import.meta.env.BASE_URL;
               <circle cx="100" cy="100" r="99" />
             </svg>
             <p class="relative text-xs font-semibold uppercase tracking-[.2em] text-gold-400">
-              Featured engagement
+              {hero.featured.label}
             </p>
             <p class="relative mt-4 font-display text-2xl leading-snug sm:text-3xl">
-              Technical leadership on the <span class="text-gold-400">LOCATE HIV</span> proposal, funded for
-              five years by CDC/PEPFAR.
+              {hero.featured.text.before} <span class="text-gold-400">{hero.featured.text.emphasis}</span>{' '}
+              {hero.featured.text.after}
             </p>
             <dl class="relative mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
-              {stats.map((s) => (
+              {stats.map((stat) => (
                 <div class="bg-forest-900/90 p-5">
-                  <dt class="sr-only">{s.label}</dt>
-                  <dd class="font-display text-4xl font-medium text-white">{s.value}</dd>
-                  <dd class="mt-1 text-[13px] leading-snug text-white/65">{s.label}</dd>
+                  <dt class="sr-only">{stat.label}</dt>
+                  <dd class="font-display text-4xl font-medium text-white">{stat.value}</dd>
+                  <dd class="mt-1 text-[13px] leading-snug text-white/65">{stat.label}</dd>
                 </div>
               ))}
             </dl>
@@ -204,8 +178,8 @@ const base = import.meta.env.BASE_URL;
               </svg>
             </span>
             <span class="text-sm leading-tight">
-              <span class="block font-semibold text-forest-900">Headquartered in Abuja</span>
-              <span class="text-ink/60">Working across Africa</span>
+              <span class="block font-semibold text-forest-900">{hero.locationBadge.title}</span>
+              <span class="text-ink/60">{hero.locationBadge.subtitle}</span>
             </span>
           </div>
         </div>
@@ -216,14 +190,14 @@ const base = import.meta.env.BASE_URL;
     <section id="about" class="py-20 sm:py-28">
       <div class="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2">
         <div class="reveal">
-          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">About us</p>
+          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">{about.intro.eyebrow}</p>
           <h2 class="mt-4 font-display text-4xl leading-tight font-medium text-forest-950 sm:text-5xl">
-            Building healthy communities and stronger health systems.
+            {about.intro.title}
           </h2>
         </div>
         <div class="reveal space-y-5 text-lg leading-relaxed text-ink/75">
-          {about.map((p) => (
-            <p>{p}</p>
+          {about.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
           ))}
         </div>
       </div>
@@ -243,7 +217,7 @@ const base = import.meta.env.BASE_URL;
             </svg>
           </span>
           <h3 class="mt-6 font-display text-2xl font-medium text-forest-950">Our mission</h3>
-          <p class="mt-3 leading-relaxed text-ink/75">{mission}</p>
+          <p class="mt-3 leading-relaxed text-ink/75">{about.mission}</p>
         </article>
         <article
           class="reveal rounded-3xl bg-forest-50 p-9 ring-1 ring-forest-700/10"
@@ -267,7 +241,7 @@ const base = import.meta.env.BASE_URL;
             </svg>
           </span>
           <h3 class="mt-6 font-display text-2xl font-medium text-forest-950">Our vision</h3>
-          <p class="mt-3 leading-relaxed text-ink/75">{vision}</p>
+          <p class="mt-3 leading-relaxed text-ink/75">{about.vision}</p>
         </article>
       </div>
     </section>
@@ -276,36 +250,32 @@ const base = import.meta.env.BASE_URL;
     <section id="work" class="bg-forest-950 py-20 text-white sm:py-28">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="reveal max-w-2xl">
-          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-400">What we do</p>
-          <h2 class="mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl">
-            Public health expertise, from strategy to the frontline.
-          </h2>
+          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-400">{work.intro.eyebrow}</p>
+          <h2 class="mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl">{work.intro.title}</h2>
         </div>
         <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {focusAreas.map((f, i) => (
+          {work.focusAreas.map((area, index) => (
             <article
               class="reveal group rounded-3xl border border-white/10 bg-white/[.04] p-7 transition hover:border-gold-400/40 hover:bg-white/[.07]"
-              style={`transition-delay:${i * 0.07}s`}
+              style={revealDelay(index, 0.07)}
             >
-              <span class="font-display text-sm text-gold-400">0{i + 1}</span>
-              <h3 class="mt-8 font-display text-xl font-medium">{f.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-white/65">{f.text}</p>
+              <span class="font-display text-sm text-gold-400">0{index + 1}</span>
+              <h3 class="mt-8 font-display text-xl font-medium">{area.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/65">{area.summary}</p>
             </article>
           ))}
         </div>
 
         <div class="mt-20 grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
           <div class="reveal">
-            <h3 class="font-display text-3xl font-medium">Technical services</h3>
-            <p class="mt-4 max-w-sm leading-relaxed text-white/65">
-              A multidisciplinary team of 5 core staff, 10+ senior consultants and a network of 25+ experts.
-            </p>
+            <h3 class="font-display text-3xl font-medium">{work.servicesTitle}</h3>
+            <p class="mt-4 max-w-sm leading-relaxed text-white/65">{work.servicesSummary}</p>
           </div>
           <ul class="divide-y divide-white/10 border-y border-white/10">
-            {services.map((s) => (
+            {work.services.map((service) => (
               <li class="reveal grid gap-2 py-6 sm:grid-cols-[1fr_1.2fr] sm:gap-8">
-                <h4 class="font-semibold text-white">{s.title}</h4>
-                <p class="text-sm leading-relaxed text-white/60">{s.text}</p>
+                <h4 class="font-semibold text-white">{service.title}</h4>
+                <p class="text-sm leading-relaxed text-white/60">{service.summary}</p>
               </li>
             ))}
           </ul>
@@ -318,36 +288,39 @@ const base = import.meta.env.BASE_URL;
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="reveal flex flex-wrap items-end justify-between gap-6">
           <div class="max-w-2xl">
-            <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">Select experience</p>
+            <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">
+              {experience.intro.eyebrow}
+            </p>
             <h2 class="mt-4 font-display text-4xl leading-tight font-medium text-forest-950 sm:text-5xl">
-              Trusted by partners across the continent.
+              {experience.intro.title}
             </h2>
           </div>
-          <p class="max-w-sm text-ink/65">
-            Proposal development, strategic communications, organisational capacity strengthening and
-            governance systems.
-          </p>
+          <p class="max-w-sm text-ink/65">{experience.summary}</p>
         </div>
         <div class="mt-14 grid gap-6 md:grid-cols-2">
-          {experience.map((e, i) => (
+          {experience.items.map((item, index) => (
             <article
-              class={`reveal flex flex-col rounded-3xl p-8 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${e.highlight ? 'bg-forest-800 text-white ring-forest-800 md:row-span-1' : 'bg-white ring-black/5 hover:shadow-forest-900/5'}`}
-              style={`transition-delay:${(i % 2) * 0.08}s`}
+              class={`reveal flex flex-col rounded-3xl p-8 ring-1 transition hover:-translate-y-1 hover:shadow-xl ${item.highlight ? 'bg-forest-800 text-white ring-forest-800 md:row-span-1' : 'bg-white ring-black/5 hover:shadow-forest-900/5'}`}
+              style={revealDelay(index % 2, 0.08)}
             >
               <div class="flex items-center justify-between gap-4">
                 <span
-                  class={`rounded-full px-3 py-1 text-xs font-semibold ${e.highlight ? 'bg-gold-500 text-forest-950' : 'bg-forest-50 text-forest-700'}`}
+                  class={`rounded-full px-3 py-1 text-xs font-semibold ${item.highlight ? 'bg-gold-500 text-forest-950' : 'bg-forest-50 text-forest-700'}`}
                 >
-                  {e.tag}
+                  {item.tag}
                 </span>
-                <span class={`text-sm ${e.highlight ? 'text-white/60' : 'text-ink/50'}`}>{e.place}</span>
+                <span class={`text-sm ${item.highlight ? 'text-white/60' : 'text-ink/50'}`}>
+                  {item.place}
+                </span>
               </div>
               <h3
-                class={`mt-8 font-display text-2xl font-medium ${e.highlight ? 'text-white' : 'text-forest-950'}`}
+                class={`mt-8 font-display text-2xl font-medium ${item.highlight ? 'text-white' : 'text-forest-950'}`}
               >
-                {e.title}
+                {item.title}
               </h3>
-              <p class={`mt-3 leading-relaxed ${e.highlight ? 'text-white/75' : 'text-ink/70'}`}>{e.text}</p>
+              <p class={`mt-3 leading-relaxed ${item.highlight ? 'text-white/75' : 'text-ink/70'}`}>
+                {item.summary}
+              </p>
             </article>
           ))}
         </div>
@@ -355,20 +328,20 @@ const base = import.meta.env.BASE_URL;
         <!-- Partners -->
         <div class="reveal mt-20 rounded-3xl bg-white p-8 ring-1 ring-black/5 sm:p-10">
           <p class="text-center text-sm font-semibold uppercase tracking-[.18em] text-ink/50">
-            Partners and networks
+            {partners.title}
           </p>
           <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-            {partners.map((p) => (
+            {partners.items.map((partner) => (
               <li class="flex items-center">
-                {p.logo ? (
+                {partner.logo ? (
                   <img
-                    src={`${base}${p.logo}`}
-                    alt={p.name}
+                    src={assetUrl(partner.logo)}
+                    alt={partner.name}
                     class="h-16 w-auto max-w-[140px] object-contain grayscale transition hover:grayscale-0 opacity-80 hover:opacity-100"
                   />
                 ) : (
                   <span class="max-w-[14rem] text-center font-display text-lg text-forest-900/70">
-                    {p.name}
+                    {partner.name}
                   </span>
                 )}
               </li>
@@ -382,38 +355,36 @@ const base = import.meta.env.BASE_URL;
     <section id="team" class="bg-forest-50/70 py-20 sm:py-28">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="reveal max-w-2xl">
-          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">Our core team</p>
+          <p class="text-sm font-semibold uppercase tracking-[.18em] text-gold-600">{team.intro.eyebrow}</p>
           <h2 class="mt-4 font-display text-4xl leading-tight font-medium text-forest-950 sm:text-5xl">
-            Decades of experience leading donor-funded health programmes.
+            {team.intro.title}
           </h2>
         </div>
         <div class="mt-14 grid gap-6 lg:grid-cols-3">
-          {team.map((m, i) => (
+          {team.members.map((member, index) => (
             <article
               class="reveal flex flex-col rounded-3xl bg-white p-8 ring-1 ring-black/5"
-              style={`transition-delay:${i * 0.08}s`}
+              style={revealDelay(index, 0.08)}
             >
               <div class="flex items-center gap-4">
                 <span class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 font-display text-xl text-gold-400">
-                  {initials(m.name)}
+                  {initials(member.name)}
                 </span>
                 <div>
-                  <h3 class="font-display text-xl font-medium leading-snug text-forest-950">{m.name}</h3>
-                  <p class="text-sm font-medium text-forest-700">{m.role}</p>
+                  <h3 class="font-display text-xl font-medium leading-snug text-forest-950">{member.name}</h3>
+                  <p class="text-sm font-medium text-forest-700">{member.role}</p>
                 </div>
               </div>
-              <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-ink/45">{m.credentials}</p>
-              <p class="mt-5 leading-relaxed text-ink/70">{m.bio}</p>
+              <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-ink/45">
+                {member.credentials}
+              </p>
+              <p class="mt-5 leading-relaxed text-ink/70">{member.bio}</p>
             </article>
           ))}
         </div>
         <div class="reveal mt-10 rounded-3xl border border-forest-700/15 p-8 sm:flex sm:items-center sm:gap-10">
-          <h3 class="font-display text-2xl font-medium text-forest-950 sm:w-1/3">Governance</h3>
-          <p class="mt-3 leading-relaxed text-ink/70 sm:mt-0">
-            Ayana UHI is governed by an experienced Board of Trustees of senior leaders from global health,
-            research, development and healthcare institutions, providing strategic oversight, accountability
-            and technical guidance.
-          </p>
+          <h3 class="font-display text-2xl font-medium text-forest-950 sm:w-1/3">{team.governance.title}</h3>
+          <p class="mt-3 leading-relaxed text-ink/70 sm:mt-0">{team.governance.text}</p>
         </div>
       </div>
     </section>
@@ -428,13 +399,8 @@ const base = import.meta.env.BASE_URL;
           ></div>
           <div class="relative grid gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
             <div>
-              <h2 class="font-display text-4xl leading-tight font-medium sm:text-5xl">
-                Let’s strengthen health systems together.
-              </h2>
-              <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-                Whether you are a government agency, donor, or implementing partner, we would be glad to
-                explore how Ayana UHI can support your programme.
-              </p>
+              <h2 class="font-display text-4xl leading-tight font-medium sm:text-5xl">{contact.title}</h2>
+              <p class="mt-5 max-w-xl text-lg leading-relaxed text-white/70">{contact.text}</p>
             </div>
             <ul class="space-y-3">
               <li>
@@ -457,7 +423,9 @@ const base = import.meta.env.BASE_URL;
                     </svg>
                   </span>
                   <span>
-                    <span class="block text-xs uppercase tracking-wider text-white/55">Call us</span>
+                    <span class="block text-xs uppercase tracking-wider text-white/55">
+                      {contact.phoneLabel}
+                    </span>
                     <span class="font-semibold">{site.phone}</span>
                   </span>
                 </a>
@@ -475,8 +443,10 @@ const base = import.meta.env.BASE_URL;
                     </svg>
                   </span>
                   <span>
-                    <span class="block text-xs uppercase tracking-wider text-white/55">Follow us</span>
-                    <span class="font-semibold">LinkedIn</span>
+                    <span class="block text-xs uppercase tracking-wider text-white/55">
+                      {contact.linkedinLabel}
+                    </span>
+                    <span class="font-semibold">{contact.linkedinText}</span>
                   </span>
                 </a>
               </li>
@@ -497,7 +467,9 @@ const base = import.meta.env.BASE_URL;
                   </svg>
                 </span>
                 <span>
-                  <span class="block text-xs uppercase tracking-wider text-white/55">Visit</span>
+                  <span class="block text-xs uppercase tracking-wider text-white/55">
+                    {contact.locationLabel}
+                  </span>
                   <span class="font-semibold">{site.location}</span>
                 </span>
               </li>
@@ -512,7 +484,7 @@ const base = import.meta.env.BASE_URL;
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-sm text-ink/55 sm:flex-row sm:px-8">
       <div class="flex items-center gap-3">
         <img
-          src={`${base}images/ayana-logo.png`}
+          src={assetUrl(site.logo)}
           alt=""
           width="32"
           height="32"

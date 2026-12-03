@@ -1,15 +1,15 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import { assetUrl } from '../lib/asset-url';
 
 interface Props {
   title?: string;
   description?: string;
 }
-const { title = `${site.name} | Public health solutions for Africa`, description = site.description } =
-  Astro.props;
+const { title = site.defaultTitle, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('images/ayana-logo.png', Astro.site);
+const ogImage = new URL(site.logo, Astro.site);
 ---
 
 <!doctype html>
@@ -20,8 +20,8 @@ const ogImage = new URL('images/ayana-logo.png', Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/images/ayana-logo.png" />
-    <meta name="theme-color" content="#0b5330" />
+    <link rel="icon" type="image/png" href={assetUrl(site.logo)} />
+    <meta name="theme-color" content={site.themeColor} />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -40,7 +40,11 @@ const ogImage = new URL('images/ayana-logo.png', Astro.site);
         alternateName: site.short,
         description: site.description,
         telephone: site.phone,
-        address: { '@type': 'PostalAddress', addressLocality: 'Abuja', addressCountry: 'NG' },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: site.address.city,
+          addressCountry: site.address.countryCode,
+        },
         url: Astro.site?.toString(),
         logo: ogImage.toString(),
       })}
