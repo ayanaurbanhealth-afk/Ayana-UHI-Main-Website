@@ -51,10 +51,14 @@ export const about = {
     'Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja. We work to improve health outcomes and address health inequities through technical assistance, health systems strengthening, programme management, research and learning, and strategic partnerships across Africa.',
     'We bring together experienced public health professionals, researchers, programme managers and development practitioners to design and implement innovative, evidence-based solutions in both urban and rural settings.',
   ],
-  mission:
-    'To advance public health through collaborative partnerships, interdisciplinary research, innovation and technical assistance that strengthen health systems and improve community wellbeing.',
-  vision:
-    'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.',
+  mission: {
+    title: 'Our mission',
+    text: 'To advance public health through collaborative partnerships, interdisciplinary research, innovation and technical assistance that strengthen health systems and improve community wellbeing.',
+  },
+  vision: {
+    title: 'Our vision',
+    text: 'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.',
+  },
 };
 
 export const work = {
