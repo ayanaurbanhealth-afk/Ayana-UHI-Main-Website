@@ -4,39 +4,35 @@ import Icon from '../ui/Icon.astro';
 import { hero, stats } from '../../data/home';
 ---
 
-<section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28">
+<section class="relative overflow-hidden bg-linear-to-b from-accent-tint to-paper pt-32 pb-20 sm:pt-40 lg:pb-28">
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -right-40 -top-40 h-[38rem] w-[38rem] rounded-full bg-gold-100/70 blur-3xl"
-  ></div>
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -left-32 top-64 h-80 w-80 rounded-full bg-forest-100/60 blur-3xl"
+    class="pointer-events-none absolute -right-40 -top-40 h-[38rem] w-[38rem] rounded-full bg-accent/10 blur-3xl"
   ></div>
   <Container class="relative grid items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
     <div class="reveal">
-      <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-forest-700/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-forest-700">
-        <span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> {hero.badge}
+      <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-primary">
+        <span class="h-1.5 w-1.5 rounded-full bg-highlight"></span> {hero.badge}
       </p>
-      <h1 class="font-display text-[2.6rem] leading-[1.05] font-medium text-forest-950 sm:text-6xl lg:text-[4.4rem]">
+      <h1 class="font-display text-[2.6rem] leading-[1.05] font-medium text-primary sm:text-6xl lg:text-[4.4rem]">
         {hero.headline.before}{' '}
-        <em class="font-normal text-forest-700 not-italic underline decoration-gold-400 decoration-[6px] underline-offset-[10px]">
+        <em class="font-normal not-italic underline decoration-highlight decoration-[6px] underline-offset-[10px]">
           {hero.headline.emphasis}
         </em>{' '}
         {hero.headline.after}
       </h1>
-      <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">{hero.intro}</p>
+      <p class="mt-7 max-w-xl text-lg leading-relaxed text-body">{hero.intro}</p>
       <div class="mt-10 flex flex-wrap gap-4">
         <a
           href={hero.primaryAction.href}
-          class="group/btn inline-flex items-center gap-2 rounded-full bg-forest-800 px-7 py-3.5 font-semibold text-white shadow-lg shadow-forest-900/15 transition hover:bg-forest-700"
+          class="group/btn inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-white shadow-lg shadow-primary/15 transition hover:bg-primary-strong active:bg-primary-strong"
         >
           {hero.primaryAction.label}
           <Icon name="arrowRight" size={18} class="transition group-hover/btn:translate-x-0.5" />
         </a>
         <a
           href={hero.secondaryAction.href}
-          class="inline-flex items-center rounded-full border border-forest-900/15 bg-white px-7 py-3.5 font-semibold text-forest-900 transition hover:border-forest-700/40"
+          class="inline-flex items-center rounded-full border border-primary bg-white px-7 py-3.5 font-semibold text-primary transition hover:bg-accent-tint active:bg-accent-tint"
         >
           {hero.secondaryAction.label}
         </a>
@@ -44,10 +40,10 @@ import { hero, stats } from '../../data/home';
     </div>
 
     <div class="reveal relative" style="transition-delay:.15s">
-      <div class="grain relative overflow-hidden rounded-[2rem] bg-forest-900 p-8 text-white shadow-2xl shadow-forest-950/25 sm:p-10">
+      <div class="grain relative overflow-hidden rounded-[2rem] bg-primary p-8 text-white shadow-2xl shadow-primary-strong/25 sm:p-10">
         <svg
           aria-hidden="true"
-          class="absolute -right-16 -top-16 h-72 w-72 text-gold-500/25"
+          class="absolute -right-16 -top-16 h-72 w-72 text-accent/30"
           viewBox="0 0 200 200"
           fill="none"
           stroke="currentColor"
@@ -58,30 +54,30 @@ import { hero, stats } from '../../data/home';
           <circle cx="100" cy="100" r="80" />
           <circle cx="100" cy="100" r="99" />
         </svg>
-        <p class="relative text-xs font-semibold uppercase tracking-[.2em] text-gold-400">
+        <p class="relative text-xs font-semibold uppercase tracking-[.2em] text-highlight">
           {hero.featured.label}
         </p>
         <p class="relative mt-4 font-display text-2xl leading-snug sm:text-3xl">
-          {hero.featured.text.before} <span class="text-gold-400">{hero.featured.text.emphasis}</span>{' '}
+          {hero.featured.text.before} <span class="text-highlight">{hero.featured.text.emphasis}</span>{' '}
           {hero.featured.text.after}
         </p>
         <dl class="relative mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
           {stats.map((stat) => (
-            <div class="flex flex-col bg-forest-900/90 p-5">
+            <div class="flex flex-col bg-primary/90 p-5">
               {/* The label comes first for screen readers; order-* keeps the number visually on top. */}
-              <dt class="order-2 mt-1 text-[13px] leading-snug text-white/65">{stat.label}</dt>
+              <dt class="order-2 mt-1 text-[13px] leading-snug text-white/80">{stat.label}</dt>
               <dd class="order-1 font-display text-4xl font-medium text-white">{stat.value}</dd>
             </div>
           ))}
         </dl>
       </div>
-      <div class="absolute -bottom-6 -left-6 hidden rounded-2xl bg-white p-4 shadow-xl ring-1 ring-black/5 sm:flex sm:items-center sm:gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-full bg-gold-100 text-gold-600">
+      <div class="absolute -bottom-6 -left-6 hidden rounded-2xl bg-white p-4 shadow-xl ring-1 ring-primary/10 sm:flex sm:items-center sm:gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-highlight-tint text-highlight-strong">
           <Icon name="heart" size={20} />
         </span>
         <span class="text-sm leading-tight">
-          <span class="block font-semibold text-forest-900">{hero.locationBadge.title}</span>
-          <span class="text-ink/60">{hero.locationBadge.subtitle}</span>
+          <span class="block font-semibold text-primary">{hero.locationBadge.title}</span>
+          <span class="text-muted">{hero.locationBadge.subtitle}</span>
         </span>
       </div>
     </div>

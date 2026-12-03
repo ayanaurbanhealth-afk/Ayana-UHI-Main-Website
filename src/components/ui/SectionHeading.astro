@@ -15,7 +15,9 @@ const onDark = tone === 'dark';
   <p
     class:list={[
       'text-sm font-semibold uppercase tracking-[.18em]',
-      onDark ? 'text-gold-400' : 'text-gold-600',
+      onDark
+        ? 'text-highlight'
+        : 'text-primary before:mr-3 before:inline-block before:h-0.5 before:w-8 before:bg-highlight before:align-middle',
     ]}
   >
     {intro.eyebrow}
@@ -23,7 +25,7 @@ const onDark = tone === 'dark';
   <h2
     class:list={[
       'mt-4 font-display text-4xl leading-tight font-medium sm:text-5xl',
-      !onDark && 'text-forest-950',
+      !onDark && 'text-primary',
     ]}
   >
     {intro.title}

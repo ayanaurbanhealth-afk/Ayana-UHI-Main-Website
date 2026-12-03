@@ -9,18 +9,18 @@ import Partners from './Partners.astro';
 // Highlighted cards use the dark brand style; the rest are white.
 const cardStyles = {
   highlight: {
-    card: 'bg-forest-800 text-white ring-forest-800 md:row-span-1',
-    tag: 'bg-gold-500 text-forest-950',
-    place: 'text-white/60',
+    card: 'bg-primary text-white ring-primary md:row-span-1',
+    tag: 'bg-highlight text-primary-strong',
+    place: 'text-white/75',
     title: 'text-white',
     summary: 'text-white/75',
   },
   standard: {
-    card: 'bg-white ring-black/5 hover:shadow-forest-900/5',
-    tag: 'bg-forest-50 text-forest-700',
-    place: 'text-ink/50',
-    title: 'text-forest-950',
-    summary: 'text-ink/70',
+    card: 'bg-white ring-primary/10 hover:shadow-primary/5',
+    tag: 'bg-accent-tint text-primary',
+    place: 'text-muted',
+    title: 'text-primary',
+    summary: 'text-body',
   },
 };
 ---
@@ -29,7 +29,7 @@ const cardStyles = {
   <Container>
     <div class="reveal flex flex-wrap items-end justify-between gap-6">
       <SectionHeading intro={experience.intro} class="max-w-2xl" />
-      <p class="max-w-sm text-ink/65">{experience.summary}</p>
+      <p class="max-w-sm text-body">{experience.summary}</p>
     </div>
     <div class="mt-14 grid gap-6 md:grid-cols-2">
       {experience.items.map((item, index) => {

@@ -14,8 +14,8 @@ export const site = {
   description:
     'Ayana Urban Health Initiative is a Nigerian non-profit consulting organisation in Abuja improving health outcomes through technical assistance, health systems strengthening, programme management, research and partnerships across Africa.',
   logo: 'images/ayana-logo.png',
-  /** Browser UI colour. Keep in sync with --color-forest-800 in styles/global.css. */
-  themeColor: '#0b5330',
+  /** Browser UI colour (navy). Keep in sync with --color-primary in styles/global.css. */
+  themeColor: '#1d2d5c',
   phone,
   phoneHref: toTelHref(phone),
   // TODO before launch: replace with Ayana's LinkedIn page (this is a search URL). See REFACTOR_AUDIT.md B8.

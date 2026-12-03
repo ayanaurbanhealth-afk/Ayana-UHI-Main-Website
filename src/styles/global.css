@@ -2,29 +2,38 @@
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/inter';
 
-/* Brand tokens: green and gold from Ayana's corporate profile, sky and navy from the logo. */
+/* Brand tokens. Colours come from the Ayana logo: navy leads, sky and gold are accents.
+   Components use these ROLE names (bg-primary, text-body…), never raw hex values.
+   Contrast ratios are WCAG 2.x and are recorded in DESIGN.md. */
 @theme {
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
 
-  --color-forest-50: #eef6f1;
-  --color-forest-100: #d6eadd;
-  --color-forest-600: #157a47;
-  --color-forest-700: #0f6b3c;
-  --color-forest-800: #0b5330;
-  --color-forest-900: #083b23;
-  --color-forest-950: #052617;
-
-  --color-gold-100: #fbf1d6;
-  --color-gold-400: #e8b93c;
-  --color-gold-500: #d9a21f;
-  --color-gold-600: #b98614;
-
-  --color-sky-brand: #58a4c4;
-  --color-navy-brand: #1d2d5c;
-
+  /* Navy: headings, buttons, links, dark surfaces. White on it is 13.27:1. */
+  --color-primary: #1d2d5c;
+  /* Deep navy: hover and pressed states of primary elements. */
+  --color-primary-strong: #142044;
+  /* Sky: decoration only. It is 2.79:1 on white, too low for text or control borders. */
+  --color-accent: #58a4c4;
+  /* Pale sky: tinted cards, sections and the hero wash. */
+  --color-accent-tint: #eef5f9;
+  /* Gold: highlights, underlines, and labels on navy (7.23:1). Not for text on light surfaces. */
+  --color-highlight: #e8b93c;
+  /* Pale gold: highlight-tinted cards and icon chips. */
+  --color-highlight-tint: #fbf1d6;
+  /* Darker gold: decorative icons on white. */
+  --color-highlight-strong: #b98614;
+  /* Warm paper: page background. */
   --color-paper: #fbfaf6;
-  --color-ink: #14211b;
+  /* Slate: body text (11.69:1 on paper). */
+  --color-body: #28364b;
+  /* Secondary text: captions, credentials, footer. At least 5.16:1 on every light surface. */
+  --color-muted: #5b6678;
+  /* Forest: labelled success states only (e.g. "Message sent"). */
+  --color-success: #0f6b3c;
+
+  /* Hairline under the header once the page scrolls: primary at 8%. */
+  --shadow-header: 0 1px 0 rgb(29 45 92 / 0.08);
 }
 
 html {
@@ -34,6 +43,22 @@ html {
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keyboard focus: 2px outline, 3px offset. Navy on light surfaces, white inside .surface-dark. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--color-primary));
+  outline-offset: 3px;
+}
+.surface-dark {
+  --focus-ring: var(--color-white);
+}
+
+/* Links inside running text are always underlined, so they don't rely on colour alone. */
+:where(p) a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .font-display {

@@ -7,32 +7,32 @@ import { initials } from '../../lib/initials';
 import { revealDelay } from '../../lib/reveal-delay';
 ---
 
-<Section id="team" class="bg-forest-50/70">
+<Section id="team" class="bg-accent-tint">
   <Container>
     <SectionHeading intro={team.intro} class="reveal max-w-2xl" />
     <div class="mt-14 grid gap-6 lg:grid-cols-3">
       {team.members.map((member, index) => (
         <article
-          class="reveal flex flex-col rounded-3xl bg-white p-8 ring-1 ring-black/5"
+          class="reveal flex flex-col rounded-3xl bg-white p-8 ring-1 ring-primary/10"
           style={revealDelay(index, 0.08)}
         >
           <div class="flex items-center gap-4">
-            <span class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-forest-700 to-forest-900 font-display text-xl text-gold-400">
+            <span class="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-primary to-primary-strong font-display text-xl text-highlight">
               {initials(member.name)}
             </span>
             <div>
-              <h3 class="font-display text-xl font-medium leading-snug text-forest-950">{member.name}</h3>
-              <p class="text-sm font-medium text-forest-700">{member.role}</p>
+              <h3 class="font-display text-xl font-medium leading-snug text-primary">{member.name}</h3>
+              <p class="text-sm font-medium text-body">{member.role}</p>
             </div>
           </div>
-          <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-ink/45">{member.credentials}</p>
-          <p class="mt-5 leading-relaxed text-ink/70">{member.bio}</p>
+          <p class="mt-2 text-xs font-semibold uppercase tracking-wider text-muted">{member.credentials}</p>
+          <p class="mt-5 leading-relaxed text-body">{member.bio}</p>
         </article>
       ))}
     </div>
-    <div class="reveal mt-10 rounded-3xl border border-forest-700/15 p-8 sm:flex sm:items-center sm:gap-10">
-      <h3 class="font-display text-2xl font-medium text-forest-950 sm:w-1/3">{team.governance.title}</h3>
-      <p class="mt-3 leading-relaxed text-ink/70 sm:mt-0">{team.governance.text}</p>
+    <div class="reveal mt-10 rounded-3xl border border-primary/15 bg-white p-8 sm:flex sm:items-center sm:gap-10">
+      <h3 class="font-display text-2xl font-medium text-primary sm:w-1/3">{team.governance.title}</h3>
+      <p class="mt-3 leading-relaxed text-body sm:mt-0">{team.governance.text}</p>
     </div>
   </Container>
 </Section>
