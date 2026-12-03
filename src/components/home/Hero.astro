@@ -67,10 +67,10 @@ import { hero, stats } from '../../data/home';
         </p>
         <dl class="relative mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
           {stats.map((stat) => (
-            <div class="bg-forest-900/90 p-5">
-              <dt class="sr-only">{stat.label}</dt>
-              <dd class="font-display text-4xl font-medium text-white">{stat.value}</dd>
-              <dd class="mt-1 text-[13px] leading-snug text-white/65">{stat.label}</dd>
+            <div class="flex flex-col bg-forest-900/90 p-5">
+              {/* The label comes first for screen readers; order-* keeps the number visually on top. */}
+              <dt class="order-2 mt-1 text-[13px] leading-snug text-white/65">{stat.label}</dt>
+              <dd class="order-1 font-display text-4xl font-medium text-white">{stat.value}</dd>
             </div>
           ))}
         </dl>
