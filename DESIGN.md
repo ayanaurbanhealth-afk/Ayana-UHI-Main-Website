@@ -190,9 +190,22 @@ Captions carry no figure numbers.
 
 - `contact.php` (the enquiry handler on the host) is not written yet, so the form is switched off.
 - The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
-- The owner chooses between the approved Brief 01 logo and navy and the proposed vector logo and
-  ink navy.
+- The official logo is a compressed JPEG. Ask for the vector original (AI, EPS, SVG or PDF) for print
+  and for sharper web files.
 - Update Ayana’s LinkedIn profile link in `src/data/site.ts`. It appears in the homepage contact section, on the contact page and in the footer.
+
+## Logo
+
+The official logo the client sent on 4 Dec 2026 replaces the redrawn vector version. Its symbol and
+text were separated (originals in `brand/ayana-official`, outside the repo) and rebuilt as a
+horizontal lockup: symbol on the left, two lines of text on the right.
+
+- `ayana-logo-horizontal.png`: full-colour text, for paper and white.
+- `ayana-logo-horizontal-reverse.png`: the same with white text, for the hero photo and the ink
+  footer. The official blue text is hard to read on navy, so dark backgrounds always get white text.
+  The symbol keeps its colours.
+- Icons: 32 px and 192 px symbol, a 180 px iPhone icon on white, and a 1200 x 630 link preview.
+- The globe's baked-in drop shadow is removed everywhere. Don't add shadows, outlines or effects.
 
 ## Homepage header
 

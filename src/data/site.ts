@@ -12,12 +12,23 @@ export const site = {
   defaultTitle: 'Ayana Urban Health Initiative | Public health consultancy, Abuja',
   description:
     'Ayana Urban Health Initiative is a non-profit public health consultancy in Abuja. We help governments, donors and local organisations design, fund, run and evaluate health programmes across Africa.',
+  /**
+   * Logo files, all made from the official logo the client sent on 4 Dec 2026 (the source and the
+   * separated parts are kept outside the repo in brand/ayana-official). Horizontal lockups are
+   * 550 x 150 px.
+   */
   logo: {
-    onLight: 'images/brand/ayana-logo-horizontal.svg',
-    onDark: 'images/brand/ayana-logo-horizontal-reverse.svg',
-    mark: 'images/brand/ayana-mark.svg',
-    /** Raster logo for link previews (social sites don't accept SVG). */
-    social: 'images/ayana-logo.png',
+    /** Symbol and full-colour text, for light backgrounds. */
+    onLight: 'images/brand/ayana-logo-horizontal.png',
+    /** Symbol and white text, for the hero photo and the navy footer. */
+    onDark: 'images/brand/ayana-logo-horizontal-reverse.png',
+    /** Browser tab icons (symbol only). */
+    icon: 'images/brand/ayana-icon-32.png',
+    iconLarge: 'images/brand/ayana-icon-192.png',
+    /** iPhone home-screen icon (symbol on white; iOS doesn't allow transparency). */
+    appleTouchIcon: 'images/brand/ayana-apple-touch-icon.png',
+    /** Link preview for WhatsApp, LinkedIn and X: 1200 x 630, full logo on white. */
+    social: 'images/brand/ayana-logo-social.png',
   },
   /**
    * Browser bar colour. White to match the phone background (--color-paper below 1024px in

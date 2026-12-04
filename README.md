@@ -40,7 +40,7 @@ src/
 ├─ lib/              Small pure helpers (phone links, asset URLs, enquiry-form validation)
 ├─ scripts/          Browser behaviour: sticky header, mobile menu, enquiry form, footer year
 └─ styles/global.css Design tokens (Tailwind @theme). Rules in DESIGN.md
-public/images/       Logos (brand/ holds the vector logo) and partner logos, served as-is
+public/images/       Logos (brand/ holds the official logo files and icons) and partner logos, served as-is
 tests/
 ├─ characterization/ Snapshots of the built pages: catch any unintended visible change
 └─ unit/             Tests for src/lib
