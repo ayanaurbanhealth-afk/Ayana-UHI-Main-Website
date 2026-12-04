@@ -80,7 +80,6 @@ Create `src/components/home/<Name>.astro`, put its copy in `src/data/home.ts`, a
 
 ## Before going live
 
-- Replace the LinkedIn search URL in `src/data/site.ts` with Ayana's actual page.
 - Add an email address to the contact section once Ayana has one on their domain.
 
 Open issues and suspected bugs are listed in `REFACTOR_AUDIT.md`.

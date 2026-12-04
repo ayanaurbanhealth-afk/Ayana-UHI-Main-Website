@@ -39,7 +39,7 @@ export interface Engagement {
   organisation: string;
   place: string;
   service: string;
-  summary: string;
+  description: string;
 }
 
 export interface Partner {

@@ -10,7 +10,7 @@ const channels = [
   ...(site.emailConfirmed
     ? [{ label: contact.channels.email, value: site.email, href: site.emailHref }]
     : []),
-  { label: contact.channels.office, value: site.location },
+  { label: site.linkedin.label, value: site.name, href: site.linkedin.href },
 ];
 ---
 
@@ -21,16 +21,12 @@ const channels = [
       <div class="grid gap-y-1 border-b border-rule py-5 sm:grid-cols-[--spacing(28)_1fr] sm:items-baseline">
         <dt class="label text-ink-soft">{channel.label}</dt>
         <dd class="font-display text-h3 break-words">
-          {channel.href ? (
-            <a
-              href={channel.href}
-              class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
-            >
-              {channel.value}
-            </a>
-          ) : (
-            channel.value
-          )}
+          <a
+            href={channel.href}
+            class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
+          >
+            {channel.value}
+          </a>
         </dd>
       </div>
     ))}

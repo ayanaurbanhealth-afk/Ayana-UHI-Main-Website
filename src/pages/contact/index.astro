@@ -8,12 +8,13 @@ import { contactPage as page } from '../../data/contact';
 import { site } from '../../data/site';
 
 const { fields } = page;
+const directIntro = site.emailConfirmed ? page.introDirect : page.introPhone;
 
 // Phone first; email only once the mailbox is confirmed.
 const channels = [
   { label: page.phoneLabel, value: site.phone, href: site.phoneHref },
   ...(site.emailConfirmed ? [{ label: page.emailLabel, value: site.email, href: site.emailHref }] : []),
-  { label: page.officeLabel, value: site.location, href: undefined },
+  { label: site.linkedin.label, value: site.name, href: site.linkedin.href },
 ];
 ---
 
@@ -26,25 +27,21 @@ const channels = [
         <h1 id="contact-title" class="font-display text-h2 font-normal">
           {page.heading}
         </h1>
-        <p class="mt-6 text-lede text-ink-soft">{site.formEnabled ? page.intro : page.introPhone}</p>
+        <p class="mt-6 text-lede text-ink-soft">{site.formEnabled ? page.intro : directIntro}</p>
 
-        {/* While the form is off (site.formEnabled), the phone is the way in. */}
+        {/* While the form is off (site.formEnabled), show the direct contact options. */}
         {!site.formEnabled && (
           <dl class="mt-10 border-t border-ink">
             {channels.map((channel) => (
               <div class="border-b border-rule py-5">
                 <dt class="label text-ink-soft">{channel.label}</dt>
                 <dd class="mt-1 font-display text-h3 break-words">
-                  {channel.href ? (
-                    <a
-                      href={channel.href}
-                      class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
-                    >
-                      {channel.value}
-                    </a>
-                  ) : (
-                    channel.value
-                  )}
+                  <a
+                    href={channel.href}
+                    class="inline-flex min-h-11 max-w-full items-center [overflow-wrap:anywhere] underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
+                  >
+                    {channel.value}
+                  </a>
                 </dd>
               </div>
             ))}

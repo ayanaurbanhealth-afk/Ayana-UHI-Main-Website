@@ -7,8 +7,9 @@ import { assetUrl } from '../../lib/asset-url';
 /** Pass the current page's path so its nav link is marked aria-current. */
 interface Props {
   currentPath?: string;
+  overlay?: boolean;
 }
-const { currentPath = '/' } = Astro.props;
+const { currentPath = '/', overlay = false } = Astro.props;
 const isCurrent = (href: string) => href === currentPath;
 const navLink =
   'inline-flex min-h-11 items-center text-small font-medium text-ink underline-offset-4 decoration-1 transition-colors hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2';
@@ -16,7 +17,10 @@ const navLink =
 
 <header
   data-header
-  class="sticky top-0 z-50 border-b border-transparent bg-paper transition-colors data-[scrolled]:border-rule"
+  class:list={[
+    'sticky top-0 z-50 border-b border-transparent bg-paper transition-colors duration-180 motion-reduce:transition-none data-[scrolled]:border-rule',
+    { 'header-overlay': overlay },
+  ]}
 >
   <a
     href="#main"
@@ -26,18 +30,37 @@ const navLink =
   </a>
   <Container class="flex h-header items-center justify-between gap-6">
     <a href="/" class="-my-2 shrink-0 py-2" aria-label={`${site.name}, home`}>
-      <img src={assetUrl(site.logo.onLight)} alt="" width="138" height="44" class="h-10 w-auto sm:h-11" />
+      <img
+        src={assetUrl(site.logo.onLight)}
+        alt=""
+        width="138"
+        height="44"
+        class="logo-on-paper h-10 w-auto sm:h-11"
+      />
+      {overlay && (
+        <img
+          src={assetUrl(site.logo.onDark)}
+          alt=""
+          width="138"
+          height="44"
+          class="logo-on-aerial hidden h-10 w-auto sm:h-11"
+        />
+      )}
     </a>
     <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
       {mainNav.map((link) => (
-        <a href={link.href} class={navLink} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+        <a
+          href={link.href}
+          class:list={[navLink, 'header-link']}
+          aria-current={isCurrent(link.href) ? 'page' : undefined}
+        >
           {link.label}
         </a>
       ))}
       <a
         href={primaryCta.href}
         aria-current={isCurrent(primaryCta.href) ? 'page' : undefined}
-        class="inline-flex min-h-11 items-center rounded-xs bg-ink px-4 text-small font-semibold text-paper transition-colors hover:bg-ink-strong active:translate-y-px aria-[current=page]:bg-paper-sunk aria-[current=page]:text-ink"
+        class="header-cta inline-flex min-h-11 items-center rounded-xs bg-ink px-4 text-small font-semibold text-paper transition-colors hover:bg-ink-strong active:translate-y-px aria-[current=page]:bg-paper-sunk aria-[current=page]:text-ink"
       >
         {primaryCta.label}
       </a>
@@ -68,3 +91,44 @@ const navLink =
     </Container>
   </nav>
 </header>
+
+<style>
+  .header-overlay {
+    margin-bottom: calc(-1 * (var(--spacing-header) + 1px));
+  }
+
+  .header-overlay [data-menu] {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    max-height: calc(100dvh - var(--spacing-header));
+    overflow-y: auto;
+  }
+
+  .header-overlay:not([data-scrolled], :has([data-menu-toggle][aria-expanded='true'])) {
+    --focus-ring: var(--color-on-ink);
+    background-color: transparent;
+
+    .logo-on-paper {
+      display: none;
+    }
+
+    .logo-on-aerial {
+      display: block;
+    }
+
+    .header-link,
+    [data-menu-toggle] {
+      color: var(--color-on-ink);
+    }
+
+    .header-cta {
+      color: var(--color-ink);
+      background-color: var(--color-paper);
+    }
+
+    .header-cta:hover {
+      background-color: var(--color-gold);
+    }
+  }
+</style>

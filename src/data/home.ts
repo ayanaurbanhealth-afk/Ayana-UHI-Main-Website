@@ -29,7 +29,7 @@ export const hero = {
   secondaryAction: { href: '#work', label: 'Explore our work' } satisfies Link,
   // Photo slots: add `photo: { src, alt, caption, credit }` to show a real photo. See DESIGN.md.
   figure: {
-    brief: 'Community health work in Nigeria: health workers with community members, in the place they live.',
+    brief: 'An aerial view of a neighbourhood.',
     ratio: 'landscape',
     photo: mockup.hero,
   } satisfies PhotoSlot,
@@ -64,8 +64,8 @@ export const about = {
     text: 'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.',
   },
   figure: {
-    brief: 'Abuja, where Ayana is based: the city, the team at work, or the office.',
-    ratio: 'portrait',
+    brief: 'A landscape scene of community health work.',
+    ratio: 'landscape',
     photo: mockup.about,
   } satisfies PhotoSlot,
   /** True in the "street" mock-up layout: About shows no photo or placeholder at all. */
@@ -134,12 +134,7 @@ export const record = {
     name: 'LOCATE HIV',
     summary:
       'Ayana provided technical leadership on the LOCATE HIV funding proposal. CDC/PEPFAR funded the project for a five-year implementation period.',
-    // A short evidence sentence beside the claim; the full source opens on request.
     evidence: 'Recorded in Ayana’s organisational profile, under Select experience.',
-    source: {
-      label: 'Read the source entry',
-      text: 'Ayana UHI organisational profile, Select experience: technical leadership for the LOCATE HIV project proposal, funded by CDC/PEPFAR for a five-year implementation period.',
-    },
     facts: [
       { term: 'Service', detail: 'Proposal development' },
       { term: 'Country', detail: 'Nigeria' },
@@ -158,20 +153,23 @@ export const record = {
     {
       organisation: 'ECEWS',
       place: 'Nigeria',
-      service: 'Strategic communications',
-      summary: 'Raised the organisation’s visibility and sharpened how it presents itself to partners.',
+      service: 'Strategic communications support',
+      description:
+        'Ayana UHI delivered strategic communications technical services that strengthened ECEWS’ brand visibility, institutional profile and external positioning among partners and stakeholders.',
     },
     {
       organisation: 'NM House',
       place: 'Yaoundé, Cameroon',
-      service: 'Capacity strengthening',
-      summary: 'Leadership and governance systems that improved organisational effectiveness.',
+      service: 'Organisational capacity strengthening',
+      description:
+        'Ayana UHI provided organisational capacity strengthening support focused on leadership and governance systems. The engagement contributed to improved organisational effectiveness and strengthened internal capacity.',
     },
     {
       organisation: 'ChildPlus Africa',
       place: 'Nigeria',
-      service: 'Organisational development',
-      summary: 'Governance improvements and partner-facing communications.',
+      service: 'Organisational development and strategic communications',
+      description:
+        'Ayana UHI supported organisational capacity strengthening, leadership and governance improvement, and strategic communications services that enhanced ChildPlus Africa’s visibility, institutional profile and partner-facing communications.',
     },
   ] satisfies Engagement[],
 };
@@ -180,10 +178,10 @@ export const partners = {
   title: 'Organisations we have worked with',
   items: [
     { name: 'ECEWS', logo: 'images/partners/ecews.png' },
-    { name: 'NM House', logo: 'images/partners/nm-house.png' },
-    { name: 'ChildPlus Africa', logo: 'images/partners/childplus-africa.png' },
     { name: 'Entre-Nous Connect' },
+    { name: 'NM House', logo: 'images/partners/nm-house.png' },
     { name: 'Community Life Advancement Project (CLAP)' },
+    { name: 'ChildPlus Africa', logo: 'images/partners/childplus-africa.png' },
   ] satisfies Partner[],
 };
 
@@ -237,5 +235,5 @@ export const contact = {
   } satisfies SectionIntro,
   text: 'Planning a programme, writing a proposal or commissioning an evaluation? Tell us who funds it, where it is, the timeline and what you need.',
   formAction: { href: '/contact/', label: 'Use the enquiry form' } satisfies Link,
-  channels: { email: 'Email', phone: 'Phone', office: 'Office' },
+  channels: { email: 'Email', phone: 'Phone' },
 };

@@ -6,27 +6,92 @@ import { assetUrl } from '../../lib/asset-url';
 
 <section aria-labelledby="partners-title" class="py-section-tight">
   <Container class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
-    <h2 id="partners-title" class="label border-t-2 border-ink pt-3 text-ink-soft lg:col-span-3">
+    <h2 id="partners-title" class="label text-ink-soft lg:col-span-3">
       {partners.title}
     </h2>
-    <ul class="grid grid-cols-2 border-t border-l border-rule sm:grid-cols-3 lg:col-span-9 lg:grid-cols-5">
-      {partners.items.map((partner) => (
-        <li class="grid min-h-32 place-items-center border-r border-b border-rule bg-surface p-5 text-center">
-          {partner.logo ? (
-            <img
-              src={assetUrl(partner.logo)}
-              alt={partner.name}
-              width="96"
-              height="96"
-              loading="lazy"
-              decoding="async"
-              class="size-20 object-contain"
-            />
-          ) : (
-            <span class="font-display text-h4 leading-tight">{partner.name}</span>
-          )}
-        </li>
-      ))}
-    </ul>
+    <div class="min-w-0 lg:col-span-9">
+      <div class="partner-window">
+        <div class="partner-track">
+          {[false, true].map((copy) => (
+            <ul
+              class:list={[
+                'partner-list grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5',
+                { 'partner-copy': copy },
+              ]}
+              aria-hidden={copy ? 'true' : undefined}
+            >
+              {partners.items.map((partner) => (
+                <li class="grid min-h-28 place-items-center px-4 py-3 text-center">
+                  {partner.logo ? (
+                    <img
+                      src={assetUrl(partner.logo)}
+                      alt={copy ? '' : partner.name}
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                      decoding="async"
+                      class:list={[
+                        'size-20 object-contain',
+                        { 'mix-blend-multiply': partner.logo !== 'images/partners/childplus-africa.png' },
+                      ]}
+                    />
+                  ) : (
+                    <span class="max-w-[18ch] font-sans text-sm leading-snug font-semibold text-balance text-ink">
+                      {partner.name}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
   </Container>
 </section>
+
+<style>
+  .partner-copy {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .partner-window {
+      container-type: inline-size;
+      overflow: hidden;
+      background-color: var(--color-paper);
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 1.5rem,
+        black calc(100% - 1.5rem),
+        transparent
+      );
+    }
+
+    .partner-track {
+      display: flex;
+      width: max-content;
+      animation: partner-scroll 40s linear infinite;
+    }
+
+    .partner-list {
+      display: grid;
+      width: max(100cqw, 50rem);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      flex: none;
+    }
+
+    @keyframes partner-scroll {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .partner-window:hover .partner-track {
+      animation-play-state: paused;
+    }
+  }
+</style>

@@ -1,11 +1,12 @@
 ---
 import Figure from '../ui/Figure.astro';
-import Icon from '../ui/Icon.astro';
 import Section from '../ui/Section.astro';
 import Partners from './Partners.astro';
 import { record } from '../../data/home';
+import type { PhotoSlot } from '../../data/types';
 
 const { featured, columns } = record;
+const photoSlot: PhotoSlot = featured.figure;
 ---
 
 {/* "Explore our work" in the hero lands here. */}
@@ -21,17 +22,6 @@ const { featured, columns } = record;
       </h3>
       <p class="mt-6 max-w-measure text-lede">{featured.summary}</p>
       <p class="mt-4 max-w-measure text-small text-on-ink-soft">{featured.evidence}</p>
-      <details class="group mt-2 max-w-measure text-small">
-        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 underline decoration-1 underline-offset-4 hover:decoration-2 [&::-webkit-details-marker]:hidden">
-          {featured.source.label}
-          <Icon
-            name="arrowDown"
-            size={16}
-            class="transition-transform group-open:rotate-180 motion-reduce:transition-none"
-          />
-        </summary>
-        <p class="mt-2 border-l-2 border-gold pl-4 text-on-ink-soft">{featured.source.text}</p>
-      </details>
     </div>
     <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-5 text-small lg:col-span-3 lg:grid-cols-1">
       {featured.facts.map((fact) => (
@@ -41,12 +31,14 @@ const { featured, columns } = record;
         </div>
       ))}
     </dl>
-    <Figure
-      photoSlot={featured.figure}
-      tone="ink"
-      sizes="(min-width: 1024px) 45vw, 100vw"
-      class="lg:col-span-6"
-    />
+    {photoSlot.photo && (
+      <Figure
+        photoSlot={photoSlot}
+        tone="ink"
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        class="lg:col-span-6"
+      />
+    )}
   </article>
 
   <table class="mt-20 w-full text-left text-small">
@@ -77,8 +69,8 @@ const { featured, columns } = record;
             {item.place}
           </td>
           <td class="block align-top md:table-cell md:py-5 md:pt-6">
-            <span class="font-semibold">{item.service}.</span>{' '}
-            <span class="text-on-ink-soft">{item.summary}</span>
+            <p class="font-semibold">{item.service}</p>
+            <p class="mt-2 text-on-ink-soft">{item.description}</p>
           </td>
         </tr>
       ))}

@@ -25,7 +25,10 @@ export const site = {
   phoneHref: toTelHref(phone),
   email,
   emailHref: `mailto:${email}`,
-  // TODO before launch: add Ayana's LinkedIn company page here and in the footer. See REFACTOR_AUDIT.md B8.
+  linkedin: {
+    label: 'LinkedIn',
+    href: 'https://ng.linkedin.com/in/ayana-urban-health-initiative-47a0931a1',
+  } satisfies Link,
   address,
   location: `${address.city}, ${address.country}`,
   /** Where the enquiry form posts. The PHP handler on the host is still to be written. */
@@ -36,7 +39,7 @@ export const site = {
    */
   showPhotoPlaceholders: true,
   /** Show the email address on the site only once the mailbox is confirmed to receive mail. */
-  emailConfirmed: false,
+  emailConfirmed: true,
   /** Show the enquiry form only once contact.php is on the host and delivery has been tested. */
   formEnabled: false,
 };

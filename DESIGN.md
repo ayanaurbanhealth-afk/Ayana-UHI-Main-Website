@@ -10,9 +10,9 @@ build. Use the token names below, never raw values.
 
 ## The idea in one line
 
-**Evidence beside every claim.** A claim carries a short evidence sentence right next to it, and
-the full source opens on request (a `<details>` "Read the source entry"). The evidence is the
-design, but nobody has to read footnotes to browse.
+**Evidence beside the claim.** The LOCATE HIV feature credits Ayana’s organisational profile in a short sentence beside the project summary.
+
+The Other engagements table uses the full descriptions from page 3 of Ayana’s organisational profile. Keep the service heading separate from the description so readers can scan each row.
 
 ## The homepage answers three questions
 
@@ -119,12 +119,12 @@ photo should show.
 
 Captions carry no figure numbers.
 
-| Slot                      | Where                                           | Ratio |
-| ------------------------- | ----------------------------------------------- | ----- |
-| `hero.figure`             | Its own space below the opening actions         | 3:2   |
-| `about.figure`            | About, the margin column                        | 4:5   |
-| `record.featured.figure`  | Our work, under LOCATE HIV (only its own photo) | 3:2   |
-| `team.members[].portrait` | Our people, above each name (128px wide)        | 4:5   |
+| Slot                      | Where                                                     | Ratio            |
+| ------------------------- | --------------------------------------------------------- | ---------------- |
+| `hero.figure`             | Full-width background behind the opening copy and actions | Responsive cover |
+| `about.figure`            | About, between paragraphs or beside them on desktop       | 3:2              |
+| `record.featured.figure`  | Our work, under LOCATE HIV when a photo is supplied       | 3:2              |
+| `team.members[].portrait` | Our people, above each name (128px wide)                  | 4:5              |
 
 - **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
   add `photo: { src, alt, caption, credit }` to the slot. Astro makes WebP versions in four sizes.
@@ -134,13 +134,13 @@ Captions carry no figure numbers.
   (`src/data/site.ts`). Set it to `false` before launch: empty slots then render nothing.
 - **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
   `figure` entry in `home.ts`.
-- **Portraits are all or nothing.** They show only when every team member has one.
+- **Portraits are all or nothing.** They show only when every team member has one. Until then, the People section shows text bios.
 - **Consent:** written consent from anyone identifiable. In HIV and maternal health settings, never
   show patients' faces. Credit the photographer.
 - **Stand-in photos (temporary):** until the client sends real photos, credited outside photos
   (Pexels, Wikimedia Commons) may fill the hero and About slots, for review. They live in
   `src/data/photo-mockups.ts` and `src/assets/photos/mockup/`; the `photoMockup` switch there
-  picks a layout (`community`, `street` or `none`). Replace them with the client's photos before
+  picks a layout (`neighbourhood` by default, or `community`, `street` and `none`). Replace them with the client's photos before
   launch, and never caption a stand-in as Ayana's own work.
 - **Stand-ins show with no text under them** (`hideCaption: true`, owner request 4 Dec 2026).
   Pexels photos need no credit. Any other licence (the CC BY-SA Abuja aerial) is credited in one
@@ -155,6 +155,7 @@ Captions carry no figure numbers.
 - No gradients, glows, blurred blobs, glass effects, grain or drop shadows.
 - No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most).
 - No decorative icons. The only icons are menu, close and arrows.
+- Partner logos and names scroll on the page background in a 40-second loop with soft edges. Hovering pauses the strip. Reduced motion shows a static layout. Organisations without logos use semibold Public Sans and sit between logos in the loop.
 - No fade-up-on-scroll or staggered animations.
 - No gold text on paper, and no second accent colour.
 - Real photos of the team and the work come first. Credited stand-ins are allowed for now (see
@@ -167,7 +168,7 @@ Captions carry no figure numbers.
 
 - `emailConfirmed`: `false` hides the email address everywhere (contact section, contact page,
   footer, search-engine data). Turn it on once the mailbox is confirmed to receive mail.
-- `formEnabled`: `false` hides the enquiry form; the contact page leads with the phone number.
+- `formEnabled`: `false` hides the enquiry form; the contact page leads with the phone number and shows the email when enabled.
   Turn it on once `contact.php` is on the host and a test message arrives.
 
 ## Open items
@@ -176,4 +177,8 @@ Captions carry no figure numbers.
 - The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
 - The owner chooses between the approved Brief 01 logo and navy and the proposed vector logo and
   ink navy.
-- The LinkedIn company page is not known yet, so it's left out of the footer.
+- Update Ayana’s LinkedIn profile link in `src/data/site.ts`. It appears in the homepage contact section, on the contact page and in the footer.
+
+## Homepage header
+
+The homepage starts with light navigation and the reverse logo over the aerial. The header becomes solid paper after 24 px of scrolling or when the mobile menu opens. The contact page starts with the paper header. Reduced motion disables the header colour transition.

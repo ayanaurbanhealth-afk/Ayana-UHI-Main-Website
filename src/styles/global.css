@@ -196,3 +196,19 @@
     text-decoration: none;
   }
 }
+
+.hero-background::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, rgb(18 28 59 / 84%), rgb(18 28 59 / 74%));
+}
+
+@media (min-width: 64rem) {
+  .hero-background::before {
+    background:
+      linear-gradient(to bottom, rgb(18 28 59 / 80%), transparent 8rem),
+      linear-gradient(90deg, rgb(18 28 59 / 92%), rgb(18 28 59 / 82%) 57%, rgb(18 28 59 / 24%));
+  }
+}

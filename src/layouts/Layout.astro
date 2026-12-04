@@ -10,8 +10,9 @@ import Header from '../components/layout/Header.astro';
 interface Props {
   title?: string;
   description?: string;
+  overlayHeader?: boolean;
 }
-const { title = site.defaultTitle, description = site.description } = Astro.props;
+const { title = site.defaultTitle, description = site.description, overlayHeader = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(site.logo.social, Astro.site);
 ---
@@ -60,7 +61,7 @@ const ogImage = new URL(site.logo.social, Astro.site);
     />
   </head>
   <body class="bg-paper font-sans text-ink">
-    <Header currentPath={Astro.url.pathname} />
+    <Header currentPath={Astro.url.pathname} overlay={overlayHeader} />
     <main id="main" tabindex="-1" class="focus:outline-none">
       <slot />
     </main>

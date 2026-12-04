@@ -13,8 +13,8 @@ export const contactPage = {
   /** Shown while the form is off: the phone is the way in. */
   introPhone:
     'Call us to talk it through: who funds the work, where it is, the timeline, and the help you need.',
+  introDirect: 'Call or email us with a few details: where the work is, the timeline, and the help you need.',
   phoneLabel: 'Phone',
-  officeLabel: 'Office',
   emailLabel: 'Email',
   fields: {
     name: { label: 'Your name' },
