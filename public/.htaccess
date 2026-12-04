@@ -1,0 +1,6 @@
+# Apache rules for the live site (WhoGoHost / DirectAdmin). Astro copies this file into dist/ as is.
+
+# Hide every file or folder whose name starts with a dot, such as the deploy tool's
+# .ftp-deploy-sync-state.json. Visitors get "not found". /.well-known/ stays open because
+# the free SSL certificate (Let's Encrypt) uses it for renewals.
+RedirectMatch 404 "/\.(?!well-known/)"
