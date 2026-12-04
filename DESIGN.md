@@ -67,6 +67,11 @@ page), the source-entry rule, the featured-engagement rule and text selection. I
 
 Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 
+**Phones and tablets (below 1024px):** `paper` becomes white `#FFFFFF` and `paper-sunk` a light grey
+`#F3F4F6` (owner request, 4 Dec 2026: the cream read as off-white on phones). Desktop keeps the warm
+paper. Text colours are unchanged and contrast goes up: ink 16.73 white · 15.21 grey, ink-soft
+7.70 · 6.99, link 6.96 · 6.32, success 6.51 · 5.91. The browser bar (`themeColor`) is white.
+
 ## Layout
 
 - A 12-column grid inside `Container` (max `80rem`; 20/32/48px side padding).

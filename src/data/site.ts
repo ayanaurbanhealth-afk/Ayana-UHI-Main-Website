@@ -19,8 +19,11 @@ export const site = {
     /** Raster logo for link previews (social sites don't accept SVG). */
     social: 'images/ayana-logo.png',
   },
-  /** Browser UI colour. Keep in sync with --color-paper in styles/global.css. */
-  themeColor: '#f6f3ec',
+  /**
+   * Browser bar colour. White to match the phone background (--color-paper below 1024px in
+   * styles/global.css). Desktop browsers ignore it.
+   */
+  themeColor: '#ffffff',
   phone,
   phoneHref: toTelHref(phone),
   email,

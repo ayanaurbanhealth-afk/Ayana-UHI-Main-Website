@@ -92,6 +92,16 @@
 
 /* ── Base ───────────────────────────────────────────────────────────────────── */
 @layer base {
+  /* Phones and tablets (below 1024px, where the compact menu shows) get a white page with
+     light-grey bands instead of warm paper. Desktop keeps paper. Text colours don't change, and
+     contrast only goes up (ink-soft 7.70:1 on white, 6.99:1 on the grey band). */
+  @media (max-width: 63.99rem) {
+    :root {
+      --color-paper: #ffffff;
+      --color-paper-sunk: #f3f4f6;
+    }
+  }
+
   html {
     scroll-padding-top: calc(var(--spacing-header) + var(--spacing) * 4);
     text-size-adjust: 100%;
