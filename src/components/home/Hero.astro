@@ -33,7 +33,10 @@ const photo = hero.figure.photo;
         <p class="hero-rise mt-6 max-w-lede text-lede text-on-ink" style="--rise-order: 1">
           {hero.intro}
         </p>
-        <div class="hero-rise mt-8 flex flex-wrap items-center gap-x-8 gap-y-3" style="--rise-order: 2">
+        <div
+          class="hero-rise mt-8 flex flex-col items-start gap-y-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8"
+          style="--rise-order: 2"
+        >
           <Button href={hero.primaryAction.href} arrow="none">
             {hero.primaryAction.label}
           </Button>
