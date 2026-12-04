@@ -223,29 +223,54 @@
   }
 }
 
-/* ── Opening-screen entrance (owner request, 4 Dec 2026) ──────────────────────
-   Plays once when the homepage loads, never on scroll: the photo settles from a slight zoom while
-   the headline, sentence, buttons and team figures rise into place one after another.
-   Transform and opacity only, so nothing shifts the layout. Off when reduced motion is on. */
+/* ── Motion: opening entrance and section reveals (owner request, 4 Dec 2026) ──────────────
+   Slow and soft on purpose: long durations, a gentle expo ease-out, short travel. Transform and
+   opacity only, so nothing shifts the layout. All of it is off when reduced motion is on.
+   DESIGN.md explains the rules. */
+:root {
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-duration: 1.2s;
+  --reveal-travel: 1.5rem;
+}
+
+/* Homepage opening screen: plays once on load. The photo settles from a slight zoom while the
+   headline, sentence, buttons and team figures rise in, one after another. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-photo {
-    animation: hero-settle 1.6s var(--ease-out) both;
+    animation: hero-settle 2.8s var(--ease-reveal) both;
   }
   .hero-rise {
-    animation: hero-rise 700ms var(--ease-out) both;
-    animation-delay: calc(var(--rise-order, 0) * 110ms + 80ms);
+    animation: hero-rise var(--reveal-duration) var(--ease-reveal) both;
+    animation-delay: calc(var(--rise-order, 0) * 180ms + 150ms);
   }
 }
 
 @keyframes hero-settle {
   from {
-    transform: scale(1.06);
+    transform: scale(1.08);
   }
 }
 
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(0.875rem);
+    transform: translateY(var(--reveal-travel));
+  }
+}
+
+/* Section reveals: each block rises in as it scrolls into view. `[data-reveal]` marks one
+   block, `[data-reveal-group]` marks every direct child. The `reveal-ready` class is set by an
+   inline script in the page head only when motion is allowed, so without JavaScript (or when
+   printing) everything is simply visible. scripts/reveal.ts adds `is-revealed`. */
+@media screen {
+  .reveal-ready :is([data-reveal], [data-reveal-group] > *) {
+    transition:
+      opacity var(--reveal-duration) var(--ease-reveal),
+      transform var(--reveal-duration) var(--ease-reveal);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready :is([data-reveal], [data-reveal-group] > *):not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(var(--reveal-travel));
   }
 }

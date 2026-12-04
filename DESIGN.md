@@ -100,13 +100,17 @@ paper. Text colours are unchanged and contrast goes up: ink 16.73 white · 15.21
 - **Focus:** a 2px outline with a 3px offset on everything focusable, ink on light, paper on
   `.surface-ink`. Never remove it.
 - **Motion:** colour and position transitions only, 180ms, `ease-out` (`cubic-bezier(.22,1,.36,1)`).
-  Arrow nudges on hover; buttons press 1px. Smooth scrolling only when reduced motion is off. No
-  scroll-triggered reveals.
-- **Opening entrance (homepage only, owner request 4 Dec 2026):** when the page loads, the hero
-  photo settles from a 6% zoom (1.6s) and the headline, sentence, buttons and team figures rise
-  14px and fade in, 110ms apart (700ms each). It plays once per page load and never on scroll.
-  Transform and opacity only. Classes `.hero-photo` and `.hero-rise` (`--rise-order` sets the
-  sequence) in `global.css`. Off when reduced motion is on.
+  Arrow nudges on hover; buttons press 1px. Smooth scrolling only when reduced motion is off.
+- **Entrance and reveals (owner request, 4 Dec 2026).** Motion should feel slow and calm, never
+  busy: `--ease-reveal` (`cubic-bezier(.16,1,.3,1)`), `--reveal-duration` 1.2s, `--reveal-travel`
+  24px, transform and opacity only, all in `global.css`. Off when reduced motion is on.
+  - _Homepage opening:_ on load the hero photo settles from an 8% zoom (2.8s) while the headline,
+    sentence, buttons and team figures rise in 180ms apart (`.hero-photo`, `.hero-rise`,
+    `--rise-order`).
+  - _Sections:_ blocks rise in once as they scroll into view, 140ms apart when several enter
+    together. `data-reveal` marks one block, `data-reveal-group` marks its direct children.
+    `Section.astro` sets both, so new sections get it automatically. `scripts/reveal.ts` runs
+    it; without JavaScript, or in print, everything simply shows.
 - **Links** in running text, the footer and the contact details are always underlined.
 - **Touch targets** are at least 44 × 44 px (`min-h-11`, `min-w-11` where a label is short).
 
@@ -166,7 +170,8 @@ Captions carry no figure numbers.
 - No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most).
 - No decorative icons. The only icons are menu, close and arrows.
 - Partner logos and names scroll on the page background in a 40-second loop with soft edges. Hovering pauses the strip. Reduced motion shows a static layout. Organisations without logos use semibold Public Sans and sit between logos in the loop.
-- No fade-up-on-scroll or staggered animations, apart from the one opening entrance above.
+- No motion beyond the entrance and reveals above: no bouncing, parallax, looping effects or
+  animated numbers. The partner strip is the one loop.
 - No gold text on paper, and no second accent colour.
 - Real photos of the team and the work come first. Credited stand-ins are allowed for now (see
   Photos), never presented as Ayana's own.

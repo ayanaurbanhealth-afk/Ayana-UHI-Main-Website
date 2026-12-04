@@ -34,7 +34,9 @@ const photo = hero.figure.photo;
           {hero.intro}
         </p>
         <div class="hero-rise mt-8 flex flex-wrap items-center gap-x-8 gap-y-3" style="--rise-order: 2">
-          <Button href={hero.primaryAction.href}>{hero.primaryAction.label}</Button>
+          <Button href={hero.primaryAction.href} arrow="none">
+            {hero.primaryAction.label}
+          </Button>
           <Button href={hero.secondaryAction.href} variant="quiet" arrow="down">
             {hero.secondaryAction.label}
           </Button>

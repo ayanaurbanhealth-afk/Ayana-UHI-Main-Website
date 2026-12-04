@@ -33,6 +33,23 @@ const ogImage = new URL(site.logo.social, Astro.site);
     <meta name="theme-color" content={site.themeColor} />
 
     <meta property="og:type" content="website" />
+    {/* Section reveals (styles/global.css): hide blocks before the first paint, but only when motion is
+        allowed and the browser can run scripts/reveal.ts. If that script hasn't started within 3 s,
+        show everything. */}
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (
+          !('IntersectionObserver' in window) ||
+          !matchMedia('(prefers-reduced-motion: no-preference)').matches
+        )
+          return;
+        root.classList.add('reveal-ready');
+        setTimeout(function () {
+          if (!root.classList.contains('reveal-live')) root.classList.remove('reveal-ready');
+        }, 3000);
+      })();
+    </script>
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -69,11 +86,13 @@ const ogImage = new URL(site.logo.social, Astro.site);
     <script>
       import { initCurrentYear } from '../scripts/current-year';
       import { initMobileMenu } from '../scripts/mobile-menu';
+      import { initReveal } from '../scripts/reveal';
       import { initStickyHeader } from '../scripts/sticky-header';
 
       initStickyHeader();
       initMobileMenu();
       initCurrentYear();
+      initReveal();
     </script>
   </body>
 </html>

@@ -26,10 +26,10 @@ const labelTone = tone === 'ink' ? 'text-on-ink-soft' : 'text-ink-soft';
 
 <section id={id} aria-labelledby={headingId} class:list={['py-section', tones[tone], className]}>
   <Container class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
-    <div class="lg:col-span-3">
+    <div class="lg:col-span-3" data-reveal>
       <p class:list={['label border-t-2 pt-3', ruleTone, labelTone]}>{intro.label}</p>
     </div>
-    <div class="lg:col-span-9">
+    <div class="lg:col-span-9" data-reveal-group>
       <h2 id={headingId} class="max-w-3xl font-display text-h2 font-normal">
         {intro.title}
       </h2>

@@ -2,10 +2,15 @@
 /** Max-width page column with the standard side padding. Children usually sit on the 12-column grid. */
 interface Props {
   class?: string;
+  /** Reveal each direct child as it scrolls into view (see "Section reveals" in global.css). */
+  revealGroup?: boolean;
 }
-const { class: className } = Astro.props;
+const { class: className, revealGroup = false } = Astro.props;
 ---
 
-<div class:list={['mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12', className]}>
+<div
+  class:list={['mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12', className]}
+  data-reveal-group={revealGroup || undefined}
+>
   <slot />
 </div>
