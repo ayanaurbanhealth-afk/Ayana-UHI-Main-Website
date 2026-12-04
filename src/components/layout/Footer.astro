@@ -2,6 +2,11 @@
 import Container from '../ui/Container.astro';
 import { mainNav, primaryCta, site } from '../../data/site';
 import { assetUrl } from '../../lib/asset-url';
+import { mockupCredits } from '../../data/photo-mockups';
+
+// Stand-in photos appear only on the homepage, so their credits do too.
+const trim = (path: string) => path.replace(/\/$/, '');
+const photoCredits = trim(Astro.url.pathname) === trim(import.meta.env.BASE_URL) ? mockupCredits : [];
 ---
 
 <footer class="surface-ink pt-section-tight pb-10">
@@ -47,8 +52,29 @@ import { assetUrl } from '../../lib/asset-url';
       </ul>
     </nav>
     <p class="border-t border-rule-on-ink pt-6 text-caption text-on-ink-soft lg:col-span-12">
-      © <span data-current-year>{new Date().getFullYear()}</span>
-      {site.name}. Non-profit public health consultancy, {site.location}.
+      © <span data-current-year>{new Date().getFullYear()}</span> {site.name}. Non-profit public health
+      consultancy, {site.location}.
+      {photoCredits.map((photo) => (
+        <>
+          {' '}
+          Photo: {photo.caption.replace(/\.$/, '')}, by{' '}
+          <a href={photo.sourceUrl} class="underline decoration-1 underline-offset-4 hover:decoration-2">
+            {photo.credit}
+          </a>
+          {photo.licence && (
+            <>
+              ,{' '}
+              <a
+                href={photo.licence.url}
+                class="underline decoration-1 underline-offset-4 hover:decoration-2"
+              >
+                {photo.licence.name}
+              </a>
+            </>
+          )}
+          {photo.cropped && ', cropped'}.
+        </>
+      ))}
     </p>
   </Container>
 </footer>

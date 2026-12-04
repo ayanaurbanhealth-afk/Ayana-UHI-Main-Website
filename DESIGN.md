@@ -142,6 +142,11 @@ Captions carry no figure numbers.
   `src/data/photo-mockups.ts` and `src/assets/photos/mockup/`; the `photoMockup` switch there
   picks a layout (`community`, `street` or `none`). Replace them with the client's photos before
   launch, and never caption a stand-in as Ayana's own work.
+- **Stand-ins show with no text under them** (`hideCaption: true`, owner request 4 Dec 2026).
+  Pexels photos need no credit. Any other licence (the CC BY-SA Abuja aerial) is credited in one
+  line in the footer, generated from `mockupCredits`. Because a visitor will read an uncaptioned
+  photo as Ayana's own work, uncaptioned stand-ins are for review only and must not go live.
+  Real photos keep their captions.
 - **Never:** overlays, tints, text on images, rounded corners, stand-ins for the team portraits,
   or a generic photo in the LOCATE HIV slot. Only a photo from that work belongs there.
 

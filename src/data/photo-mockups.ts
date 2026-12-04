@@ -17,6 +17,8 @@ import type { Photo } from './types';
 export type PhotoMockupLayout = 'community' | 'street' | 'none';
 export const photoMockup = 'community' as PhotoMockupLayout;
 
+// Stand-ins show with no text under them (owner request, 4 December 2026). The Pexels licence needs
+// no credit; the CC BY-SA photo is credited in the footer instead (see `mockupCredits`).
 const pexelsLicence = { name: 'Pexels licence', url: 'https://www.pexels.com/license/' };
 
 const photos = {
@@ -28,6 +30,7 @@ const photos = {
     sourceUrl:
       'https://www.pexels.com/photo/healthcare-workers-visiting-a-rural-community-in-nigeria-37285163/',
     licence: pexelsLicence,
+    hideCaption: true,
   },
   abujaAerial: {
     src: abujaAerial,
@@ -37,6 +40,7 @@ const photos = {
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Abuja,_Nigeria.jpg',
     licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     cropped: true,
+    hideCaption: true,
   },
   abujaStreet: {
     src: abujaStreet,
@@ -45,6 +49,7 @@ const photos = {
     credit: 'Mukhtar Shuaib Mukhtar',
     sourceUrl: 'https://www.pexels.com/photo/aerial-view-of-busy-street-in-abuja-nigeria-37352207/',
     licence: pexelsLicence,
+    hideCaption: true,
   },
 } satisfies Record<string, Photo>;
 
@@ -55,3 +60,8 @@ const layouts: Record<PhotoMockupLayout, { hero?: Photo; about?: Photo; aboutTex
 };
 
 export const mockup = layouts[photoMockup];
+
+/** Stand-ins on the page whose licence requires a credit (anything not under the Pexels licence). */
+export const mockupCredits = [mockup.hero, mockup.about].filter(
+  (photo): photo is Photo => !!photo && photo.licence !== pexelsLicence,
+);

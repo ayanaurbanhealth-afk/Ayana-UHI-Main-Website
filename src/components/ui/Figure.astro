@@ -6,7 +6,7 @@ import { site } from '../../data/site';
 /**
  * A captioned photograph. No figure numbers on the homepage (owner direction, 4 Dec 2026).
  * - With a photo: the image (compressed by Astro, fixed ratio so the page doesn't jump) and a
- *   caption with the place, date and photographer.
+ *   caption with the place, date and photographer, unless the photo sets `hideCaption`.
  * - Without a photo: a dashed "photo to come" frame showing the brief, but only while
  *   `site.showPhotoPlaceholders` is true. Otherwise it renders nothing.
  * Rules: square corners, no overlays, no text on the image, no stock photography.
@@ -45,27 +45,29 @@ const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object
       loading={eager ? 'eager' : 'lazy'}
       class:list={['w-full object-cover', ratio, focusClass[slot.photo.focus ?? 'center']]}
     />
-    <figcaption class:list={['mt-3 text-small', onInk ? 'text-on-ink-soft' : 'text-ink-soft']}>
-      {slot.photo.caption} Photograph by{' '}
-      {slot.photo.sourceUrl ? (
-        <a href={slot.photo.sourceUrl} class="prose-link">
-          {slot.photo.credit}
-        </a>
-      ) : (
-        slot.photo.credit
-      )}
-      .{slot.photo.cropped && ' Cropped from the original.'}
-      {slot.photo.licence && (
-        <>
-          {' '}
-          Licence:{' '}
-          <a href={slot.photo.licence.url} class="prose-link">
-            {slot.photo.licence.name}
+    {!slot.photo.hideCaption && (
+      <figcaption class:list={['mt-3 text-small', onInk ? 'text-on-ink-soft' : 'text-ink-soft']}>
+        {slot.photo.caption} Photograph by{' '}
+        {slot.photo.sourceUrl ? (
+          <a href={slot.photo.sourceUrl} class="prose-link">
+            {slot.photo.credit}
           </a>
-          .
-        </>
-      )}
-    </figcaption>
+        ) : (
+          slot.photo.credit
+        )}
+        .{slot.photo.cropped && ' Cropped from the original.'}
+        {slot.photo.licence && (
+          <>
+            {' '}
+            Licence:{' '}
+            <a href={slot.photo.licence.url} class="prose-link">
+              {slot.photo.licence.name}
+            </a>
+            .
+          </>
+        )}
+      </figcaption>
+    )}
   </figure>
 ) : (
   site.showPhotoPlaceholders && (
