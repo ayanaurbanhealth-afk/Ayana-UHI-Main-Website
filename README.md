@@ -86,6 +86,29 @@ Open issues and suspected bugs are listed in `REFACTOR_AUDIT.md`.
 
 ## Deploy to WhoGoHost
 
-**Manual:** run `npm run build`, then upload everything inside `dist/` to `public_html` using cPanel File Manager or FTP.
+The host runs DirectAdmin. The website folder is `domains/ayanaurbanhealth.com/public_html/` inside
+the account's home folder.
 
-**Automatic:** in GitHub, add the secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. After that, `.github/workflows/deploy.yml` checks, builds and uploads the site on every push to `main`.
+**Automatic (normal route):** `.github/workflows/deploy.yml` checks, builds and uploads the site on
+every push to `main`. It can also be started by hand: **Actions → Deploy to WhoGoHost → Run
+workflow**. It needs, in GitHub **Settings → Secrets and variables → Actions**:
+
+| Name             | Kind     | Value                                                                        |
+| ---------------- | -------- | ---------------------------------------------------------------------------- |
+| `FTP_SERVER`     | Secret   | The FTP hostname or IP address, without `ftp://`                             |
+| `FTP_USERNAME`   | Secret   | An FTP login from DirectAdmin (**Account Manager → FTP Management**)         |
+| `FTP_PASSWORD`   | Secret   | That login's password                                                        |
+| `FTP_SERVER_DIR` | Variable | Optional. The website folder as the FTP login sees it, ending in `/`         |
+| `FTP_PROTOCOL`   | Variable | Optional. `ftp` (default) or `ftps`, once an upload over FTPS has been tried |
+
+`FTP_SERVER_DIR` defaults to `domains/ayanaurbanhealth.com/public_html/`, which is right for the
+main account login. To check it for another login, connect with an FTP client such as FileZilla:
+if you land where `public_html` is listed, set it to `public_html/`; if you land inside the website
+folder itself, set it to `./`. With a wrong folder the upload still succeeds, but the files land
+in the wrong place and the live site doesn't change.
+
+Only files the workflow uploaded are tracked. The first time, delete the host's starter page from
+the website folder by hand.
+
+**Manual (fallback):** run `npm run build`, then upload everything inside `dist/` (not the folder
+itself) into the website folder with DirectAdmin's **File Manager** or an FTP client.

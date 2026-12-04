@@ -1,6 +1,12 @@
-# Checks and builds the site, then uploads it to WhoGoHost (cPanel) over FTP on every push to main.
-# Add these in GitHub > Settings > Secrets and variables > Actions:
-#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Checks and builds the site, then uploads it to WhoGoHost (DirectAdmin) over FTP on every push to main.
+#
+# In GitHub > Settings > Secrets and variables > Actions:
+#   Secrets (required):  FTP_SERVER (hostname or IP, no ftp://), FTP_USERNAME, FTP_PASSWORD
+#   Variables (optional):
+#     FTP_SERVER_DIR  The website folder as seen by the FTP login, ending in "/".
+#                     Default: domains/ayanaurbanhealth.com/public_html/ (the DirectAdmin main
+#                     account login). A domain FTP account may need public_html/ or ./ instead.
+#     FTP_PROTOCOL    ftp (default) or ftps. Switch to ftps once a test upload over FTPS works.
 name: Deploy to WhoGoHost
 on:
   push:
@@ -26,5 +32,6 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftp' }}
           local-dir: ./dist/
-          server-dir: ./public_html/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'domains/ayanaurbanhealth.com/public_html/' }}
