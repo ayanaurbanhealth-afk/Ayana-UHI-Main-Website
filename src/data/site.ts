@@ -3,33 +3,53 @@ import { toTelHref } from '../lib/phone';
 import type { Link } from './types';
 
 const phone = '+234 803 325 5081';
+const email = 'info@ayanaurbanhealth.com';
 const address = { city: 'Abuja', country: 'Nigeria', countryCode: 'NG' };
 
 export const site = {
   name: 'Ayana Urban Health Initiative',
   short: 'Ayana UHI',
-  /** Second line under the short name in the header logo lock-up. */
-  logoSubtitle: 'Urban Health Initiative',
-  defaultTitle: 'Ayana Urban Health Initiative | Public health solutions for Africa',
+  defaultTitle: 'Ayana Urban Health Initiative | Public health consultancy, Abuja',
   description:
-    'Ayana Urban Health Initiative is a Nigerian non-profit consulting organisation in Abuja improving health outcomes through technical assistance, health systems strengthening, programme management, research and partnerships across Africa.',
-  logo: 'images/ayana-logo.png',
-  /** Browser UI colour (navy). Keep in sync with --color-primary in styles/global.css. */
-  themeColor: '#1d2d5c',
+    'Ayana Urban Health Initiative is a non-profit public health consultancy in Abuja. We help governments, donors and local organisations design, fund, run and evaluate health programmes across Africa.',
+  logo: {
+    onLight: 'images/brand/ayana-logo-horizontal.svg',
+    onDark: 'images/brand/ayana-logo-horizontal-reverse.svg',
+    mark: 'images/brand/ayana-mark.svg',
+    /** Raster logo for link previews (social sites don't accept SVG). */
+    social: 'images/ayana-logo.png',
+  },
+  /** Browser UI colour. Keep in sync with --color-paper in styles/global.css. */
+  themeColor: '#f6f3ec',
   phone,
   phoneHref: toTelHref(phone),
-  // TODO before launch: replace with Ayana's LinkedIn page (this is a search URL). See REFACTOR_AUDIT.md B8.
-  linkedin: 'https://www.linkedin.com/search/results/all/?keywords=Ayana%20Urban%20Health%20Initiative',
+  email,
+  emailHref: `mailto:${email}`,
+  linkedin: {
+    label: 'LinkedIn',
+    href: 'https://ng.linkedin.com/in/ayana-urban-health-initiative-47a0931a1',
+  } satisfies Link,
   address,
   location: `${address.city}, ${address.country}`,
+  /** Where the enquiry form posts. The PHP handler on the host is still to be written. */
+  formEndpoint: '/contact.php',
+  /**
+   * Photo slots without a photo show a dashed 'photo to come' frame while this is true, so you can
+   * see where photos would go. Set it to false to hide every empty slot (filled slots still show).
+   */
+  showPhotoPlaceholders: true,
+  /** Show the email address on the site only once the mailbox is confirmed to receive mail. */
+  emailConfirmed: true,
+  /** Show the enquiry form only once contact.php is on the host and delivery has been tested. */
+  formEnabled: false,
 };
 
-/** Header navigation. In-page anchors for now; use "/#about"-style links once there are other pages. */
+/** Header navigation. Home-page anchors are written as "/#id" so they work from every page. */
 export const mainNav: Link[] = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'What we do' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#team', label: 'Team' },
+  { href: '/#about', label: 'About' },
+  { href: '/#practice', label: 'What we do' },
+  { href: '/#work', label: 'Our work' },
+  { href: '/#people', label: 'Our people' },
 ];
 
-export const primaryCta: Link = { href: '#contact', label: 'Partner with us' };
+export const primaryCta: Link = { href: '/contact/', label: 'Partner with us' };

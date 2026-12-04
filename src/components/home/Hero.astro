@@ -1,85 +1,60 @@
 ---
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
-import Icon from '../ui/Icon.astro';
-import { hero, stats } from '../../data/home';
+import { figures, hero } from '../../data/home';
+
+const photo = hero.figure.photo;
 ---
 
-<section class="relative overflow-hidden bg-linear-to-b from-accent-tint to-paper pt-32 pb-20 sm:pt-40 lg:pb-28">
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute -right-40 -top-40 h-[38rem] w-[38rem] rounded-full bg-accent/10 blur-3xl"
-  ></div>
-  <Container class="relative grid items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
-    <div class="reveal">
-      <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-primary">
-        <span class="h-1.5 w-1.5 rounded-full bg-highlight"></span> {hero.badge}
-      </p>
-      <h1 class="font-display text-[2.6rem] leading-[1.05] font-medium text-primary sm:text-6xl lg:text-[4.4rem]">
-        {hero.headline.before}{' '}
-        <em class="font-normal not-italic underline decoration-highlight decoration-[6px] underline-offset-[10px]">
-          {hero.headline.emphasis}
-        </em>{' '}
-        {hero.headline.after}
-      </h1>
-      <p class="mt-7 max-w-xl text-lg leading-relaxed text-body">{hero.intro}</p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a
-          href={hero.primaryAction.href}
-          class="group/btn inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-white shadow-lg shadow-primary/15 transition hover:bg-primary-strong active:bg-primary-strong"
-        >
-          {hero.primaryAction.label}
-          <Icon name="arrowRight" size={18} class="transition group-hover/btn:translate-x-0.5" />
-        </a>
-        <a
-          href={hero.secondaryAction.href}
-          class="inline-flex items-center rounded-full border border-primary bg-white px-7 py-3.5 font-semibold text-primary transition hover:bg-accent-tint active:bg-accent-tint"
-        >
-          {hero.secondaryAction.label}
-        </a>
+{/* Answers "What does Ayana do?" and offers both routes on the first screen. */}
+<section aria-labelledby="hero-title">
+  <div class="hero-background surface-ink relative isolate overflow-hidden pt-[calc(var(--spacing-header)+1px)]">
+    {photo && (
+      <Image
+        src={photo.src}
+        alt=""
+        widths={[480, 800, 1200, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 z-[-2] h-full w-full object-cover object-[45%_50%]"
+      />
+    )}
+    <Container class="py-14 sm:py-20 lg:py-28">
+      <div class="max-w-2xl">
+        <h1 id="hero-title" class="font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.04] font-normal">
+          {hero.headline.before} <span class="text-gold">{hero.headline.emphasis}</span>
+          {hero.headline.after && ` ${hero.headline.after}`}
+        </h1>
+        <p class="mt-6 max-w-lede text-lede text-on-ink">{hero.intro}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Button href={hero.primaryAction.href}>{hero.primaryAction.label}</Button>
+          <Button href={hero.secondaryAction.href} variant="quiet" arrow="down">
+            {hero.secondaryAction.label}
+          </Button>
+        </div>
       </div>
-    </div>
+    </Container>
+  </div>
 
-    <div class="reveal relative" style="transition-delay:.15s">
-      <div class="grain relative overflow-hidden rounded-[2rem] bg-primary p-8 text-white shadow-2xl shadow-primary-strong/25 sm:p-10">
-        <svg
-          aria-hidden="true"
-          class="absolute -right-16 -top-16 h-72 w-72 text-accent/30"
-          viewBox="0 0 200 200"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.2"
-        >
-          <circle cx="100" cy="100" r="30" />
-          <circle cx="100" cy="100" r="55" />
-          <circle cx="100" cy="100" r="80" />
-          <circle cx="100" cy="100" r="99" />
-        </svg>
-        <p class="relative text-xs font-semibold uppercase tracking-[.2em] text-highlight">
-          {hero.featured.label}
-        </p>
-        <p class="relative mt-4 font-display text-2xl leading-snug sm:text-3xl">
-          {hero.featured.text.before} <span class="text-highlight">{hero.featured.text.emphasis}</span>{' '}
-          {hero.featured.text.after}
-        </p>
-        <dl class="relative mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
-          {stats.map((stat) => (
-            <div class="flex flex-col bg-primary/90 p-5">
-              {/* The label comes first for screen readers; order-* keeps the number visually on top. */}
-              <dt class="order-2 mt-1 text-[13px] leading-snug text-white/80">{stat.label}</dt>
-              <dd class="order-1 font-display text-4xl font-medium text-white">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <div class="absolute -bottom-6 -left-6 hidden rounded-2xl bg-white p-4 shadow-xl ring-1 ring-primary/10 sm:flex sm:items-center sm:gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-full bg-highlight-tint text-highlight-strong">
-          <Icon name="heart" size={20} />
-        </span>
-        <span class="text-sm leading-tight">
-          <span class="block font-semibold text-primary">{hero.locationBadge.title}</span>
-          <span class="text-muted">{hero.locationBadge.subtitle}</span>
-        </span>
-      </div>
-    </div>
+  <Container class="pt-8 pb-section-tight sm:pt-10">
+    <figure>
+      <figcaption class="label mb-3 text-ink-soft">{figures.caption}</figcaption>
+      <dl class="grid grid-cols-2 border-t border-ink sm:grid-cols-4">
+        {figures.items.map((figure, index) => (
+          <div
+            class:list={[
+              'flex flex-col gap-2 border-b border-rule py-5 pr-4 sm:border-b-0',
+              index > 0 && 'sm:border-l sm:pl-5',
+              index % 2 === 1 && 'border-l pl-5 sm:pl-5',
+            ]}
+          >
+            <dt class="order-2 text-small text-ink-soft">{figure.label}</dt>
+            <dd class="order-1 font-display text-figure tabular-nums">{figure.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </figure>
   </Container>
 </section>

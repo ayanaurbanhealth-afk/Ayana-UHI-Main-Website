@@ -1,49 +1,184 @@
-# Ayana UHI design system
+# Ayana UHI design system: "The Brief"
 
-The rules every visual decision follows. When something isn't covered, decide, then record it here.
-Tokens live in the `@theme` block of `src/styles/global.css`; components use the token names, never raw values.
+The site reads like a well-made technical brief: quiet, dense with facts, and every claim backed up.
+Our readers are programme officers, procurement leads and ministry staff deciding whether to trust
+us with a programme, so the design earns trust through evidence, not decoration.
+
+Tokens live in the `@theme` block of `src/styles/global.css`. Tailwind's default colours, radii,
+shadows and blurs are switched off there, so `bg-blue-500`, `rounded-2xl` or `shadow-xl` won't
+build. Use the token names below, never raw values.
+
+## The idea in one line
+
+**Evidence beside the claim.** The LOCATE HIV feature credits Ayana’s organisational profile in a short sentence beside the project summary.
+
+The Other engagements table uses the full descriptions from page 3 of Ayana’s organisational profile. Keep the service heading separate from the description so readers can scan each row.
+
+## The homepage answers three questions
+
+Owner direction, 4 December 2026. A first-time visitor should get these without reading the whole
+page:
+
+1. **What does Ayana do?** One plain headline and one short sentence.
+2. **Where can I see its work?** "Explore our work" goes to the Our work section, which opens
+   with LOCATE HIV.
+3. **How do I start a conversation?** "Partner with us" (a solid button, visible on the first
+   screen at 360–390 px) goes to the contact page, where the phone number comes first.
+
+## Typography
+
+| Role             | Font        | Token / class                  |
+| ---------------- | ----------- | ------------------------------ |
+| Display, quotes  | Newsreader  | `font-display` (optical sizes) |
+| Body, UI, labels | Public Sans | `font-sans` (default)          |
+
+Scale (ratio 1.25, base 17px): `text-caption` 13 · `text-small` 15 · `text-body` 17 ·
+`text-lede` 21 · `text-h4` 22 · `text-h3` 24→30 · `text-h2` 32→48 · `text-h1` 40→80 ·
+`text-figure` 36→52. Each step carries its own line height.
+
+- Headings use Newsreader at **regular weight (400)**. Hierarchy comes from size, not boldness.
+- Running text is capped at `max-w-measure` (40rem ≈ 68 characters). The hero lede uses `max-w-lede`.
+- `.label` is the only uppercase style: section names, table heads and small captions. Never for
+  headings or buttons.
+- Numbers in figures and tables use `tabular-nums`.
 
 ## Colour
 
-Navy leads; sky and gold are accents. All three come from the Ayana logo (Brief 01, 3 Dec 2026).
+One accent, gold, used as a **fill behind ink**: the highlighter stroke (`.highlight`, once per
+page), the source-entry rule, the featured-engagement rule and text selection. It is never text on paper.
 
-| Role (Tailwind name) | Hex       | Use                                                         |
-| -------------------- | --------- | ----------------------------------------------------------- |
-| `primary`            | `#1D2D5C` | Headings, buttons, nav, links, dark surfaces                |
-| `primary-strong`     | `#142044` | Hover and pressed states of primary elements                |
-| `accent`             | `#58A4C4` | Decoration only (rings, glows). Never text or control edges |
-| `accent-tint`        | `#EEF5F9` | Tinted cards and sections, the hero wash                    |
-| `highlight`          | `#E8B93C` | Underlines, rules, small labels on navy, icon chips         |
-| `highlight-tint`     | `#FBF1D6` | Highlight-tinted cards (Mission)                            |
-| `highlight-strong`   | `#B98614` | Decorative icons on white                                   |
-| `paper`              | `#FBFAF6` | Page background                                             |
-| `body`               | `#28364B` | Body text                                                   |
-| `muted`              | `#5B6678` | Captions, credentials, footer text                          |
-| `white`              | `#FFFFFF` | Text and icons on dark surfaces                             |
-| `success`            | `#0F6B3C` | Labelled success states only (e.g. "Message sent")          |
+| Token         | Hex       | Use                                  | Contrast                    |
+| ------------- | --------- | ------------------------------------ | --------------------------- |
+| `ink`         | `#121C3B` | Headings, body, primary button       | 15.10 paper · 13.57 sunk    |
+| `ink-strong`  | `#0A1129` | Hover/pressed on ink fills           |                             |
+| `ink-soft`    | `#4A5368` | Secondary text                       | 6.95 paper · 6.24 sunk      |
+| `paper`       | `#F6F3EC` | Page background                      |                             |
+| `paper-sunk`  | `#ECE7DC` | Alternate band (What we do, Contact) |                             |
+| `surface`     | `#FFFFFF` | Form fields, status boxes            |                             |
+| `rule`        | `#D5D0C4` | Decorative hairlines only            | 1.39 (never a control edge) |
+| `field`       | `#6B7183` | Form-field borders                   | 4.87 on surface             |
+| `gold`        | `#F2B523` | The accent (see above)               | ink on gold 9.09            |
+| `link`        | `#1F5F82` | Inline links                         | 6.28 paper · 5.64 sunk      |
+| `on-ink`      | `#F6F3EC` | Text on ink                          | 15.10                       |
+| `on-ink-soft` | `#B8BED0` | Secondary text on ink                | 9.02                        |
+| `rule-on-ink` | `#2E3858` | Hairlines on ink                     |                             |
+| `danger`      | `#A42A1D` | Errors                               | 7.17 surface · 6.47 paper   |
+| `success`     | `#1E6B3E` | Confirmations                        | 6.51 surface · 5.87 paper   |
 
-### Contrast (WCAG 2.x)
+Measured on 3 Dec 2026: the lowest text contrast on the home page is 6.24:1.
 
-| Pair                                                  | Ratio                        |
-| ----------------------------------------------------- | ---------------------------- |
-| White on primary                                      | 13.27:1                      |
-| Primary on paper / on accent-tint                     | 12.71:1 / 12.05:1            |
-| Body on paper / on white                              | 11.69:1 / 12.21:1            |
-| Muted on paper / white / accent-tint / highlight-tint | 5.56 / 5.81 / 5.27 / 5.16 :1 |
-| Highlight on primary                                  | 7.23:1                       |
-| White at 75% on primary                               | 8.14:1                       |
-| Accent on white                                       | 2.79:1 (decoration only)     |
+## Layout
 
-Rules that follow from these numbers:
+- A 12-column grid inside `Container` (max `80rem`; 20/32/48px side padding).
+- **Sections** (`Section.astro`) put a plain name ("What we do", "Our work", "Our people") in the
+  left margin (columns 1–3) and the title and content in columns 4–12. No numbers, nothing pinned.
+  Content can use a 9-column sub-grid.
+- Rules, not boxes: content is separated by a 1px ink rule at the top of a group and `rule`
+  hairlines between items.
+- The services list is compact; the LOCATE HIV feature gets generous space around it so the two
+  read differently.
+- Section rhythm: `py-section` (64→128px), with `py-section-tight` for short bands. Bands alternate
+  paper → sunk → ink so the page has a pulse. **One** ink band in the body (Our work), plus
+  the footer.
+- Spacing is Tailwind's 4px scale. Avoid arbitrary values; if you need one, add a token.
 
-- **No gold text on light surfaces.** Gold on paper is 1.76:1, and even `highlight-strong` is only 3.10:1. Light-surface eyebrows are navy with a short gold rule in front.
-- **No text below 75% white on navy.** Smaller alphas fail 4.5:1 on the translucent cards inside navy panels.
-- **No opacity-faded text on light surfaces.** Use `body` or `muted` instead of `text-…/60`-style fades.
+## Components
 
-## Interaction states
+| Component   | States                                                                                                                                                          |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`    | primary (ink fill) / quiet (underlined text + arrow). Hover, active (1px press), focus ring, disabled, loading (`aria-busy`, label swaps to "Sending…")         |
+| `Field`     | default, hover (border → ink), focus ring, invalid (`aria-invalid`: 2px danger border + message above the control), disabled. Optional fields say "(optional)". |
+| `Sidenote`  | plain margin note (team facts, contact page); paper or ink tone. No numbered notes on the homepage.                                                             |
+| Nav links   | hover underline; `aria-current="page"` gets a 2px underline                                                                                                     |
+| Form status | hidden (empty) · error (`role="alert"`) · success (`role="status"`); takes focus after a submit                                                                 |
 
-- **Primary button:** `primary` fill, white text; hover and pressed use `primary-strong`.
-- **Secondary button:** white fill, `primary` text, 1px `primary` border; hover and pressed use `accent-tint`.
-- **Nav links:** `primary`; hover turns `primary-strong` and underlined.
-- **Inline links:** any link inside a `<p>` is underlined (global rule), so meaning never relies on colour alone.
-- **Keyboard focus:** a 2px solid outline with a 3px offset, on every focusable element. It is `primary` on light surfaces and white inside `.surface-dark`. Add `.surface-dark` to any navy section or panel that contains focusable elements.
+- **Focus:** a 2px outline with a 3px offset on everything focusable, ink on light, paper on
+  `.surface-ink`. Never remove it.
+- **Motion:** colour and position transitions only, 180ms, `ease-out` (`cubic-bezier(.22,1,.36,1)`).
+  Arrow nudges on hover; buttons press 1px. Smooth scrolling only when reduced motion is off. No
+  scroll-triggered reveals.
+- **Links** in running text, the footer and the contact details are always underlined.
+- **Touch targets** are at least 44 × 44 px (`min-h-11`, `min-w-11` where a label is short).
+
+## Copy
+
+- Say what Ayana does, for whom, with what evidence. Name funders, places and years.
+- Every claim must be one Ayana can back up. If a number or outcome isn't in the source documents,
+  don't write it.
+- Mission and vision are quoted word for word from the organisational profile.
+- Use plain verbs. No "innovative", "seamless", "cutting-edge", "empower", "leverage" or "unlock".
+- **Hero order** (owner direction, 4 Dec 2026): headline, one short sentence, "Partner with us"
+  and "Explore our work", then the photo (if any) and the team figures. Individual experience
+  belongs in the person's bio, not the hero.
+
+## Photos
+
+Photos are figures in a report: few, real, captioned with place, date and photographer
+(`Figure.astro`). Every spot is a `PhotoSlot` in `src/data/home.ts`, with a `brief` saying what the
+photo should show.
+
+Captions carry no figure numbers.
+
+| Slot                      | Where                                                     | Ratio            |
+| ------------------------- | --------------------------------------------------------- | ---------------- |
+| `hero.figure`             | Full-width background behind the opening copy and actions | Responsive cover |
+| `about.figure`            | About, between paragraphs or beside them on desktop       | 3:2              |
+| `record.featured.figure`  | Our work, under LOCATE HIV when a photo is supplied       | 3:2              |
+| `team.members[].portrait` | Our people, above each name (128px wide)                  | 4:5              |
+
+- **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
+  add `photo: { src, alt, caption, credit }` to the slot. Astro makes WebP versions in four sizes.
+  The caption reads "{caption} Photograph by {credit}."; for outside photos also add `sourceUrl`
+  (the credit links to it), `licence` and, if the frame crops it, `cropped: true`.
+- **Empty slots** show a dashed "photo to come" frame while `site.showPhotoPlaceholders` is `true`
+  (`src/data/site.ts`). Set it to `false` before launch: empty slots then render nothing.
+- **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
+  `figure` entry in `home.ts`.
+- **Portraits are all or nothing.** They show only when every team member has one. Until then, the People section shows text bios.
+- **Consent:** written consent from anyone identifiable. In HIV and maternal health settings, never
+  show patients' faces. Credit the photographer.
+- **Stand-in photos (temporary):** until the client sends real photos, credited outside photos
+  (Pexels, Wikimedia Commons) may fill the hero and About slots, for review. They live in
+  `src/data/photo-mockups.ts` and `src/assets/photos/mockup/`; the `photoMockup` switch there
+  picks a layout (`neighbourhood` by default, or `community`, `street` and `none`). Replace them with the client's photos before
+  launch, and never caption a stand-in as Ayana's own work.
+- **Stand-ins show with no text under them** (`hideCaption: true`, owner request 4 Dec 2026).
+  Pexels photos need no credit. Any other licence (the CC BY-SA Abuja aerial) is credited in one
+  line in the footer, generated from `mockupCredits`. Because a visitor will read an uncaptioned
+  photo as Ayana's own work, uncaptioned stand-ins are for review only and must not go live.
+  Real photos keep their captions.
+- **Never:** overlays, tints, text on images, rounded corners, stand-ins for the team portraits,
+  or a generic photo in the LOCATE HIV slot. Only a photo from that work belongs there.
+
+## Don't
+
+- No gradients, glows, blurred blobs, glass effects, grain or drop shadows.
+- No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most).
+- No decorative icons. The only icons are menu, close and arrows.
+- Partner logos and names scroll on the page background in a 40-second loop with soft edges. Hovering pauses the strip. Reduced motion shows a static layout. Organisations without logos use semibold Public Sans and sit between logos in the loop.
+- No fade-up-on-scroll or staggered animations.
+- No gold text on paper, and no second accent colour.
+- Real photos of the team and the work come first. Credited stand-ins are allowed for now (see
+  Photos), never presented as Ayana's own.
+- No centred section layouts. Text aligns to the grid's left edge.
+- No new uppercase styles beyond `.label`.
+- No section numbers, datelines, "Fig." prefixes or numbered footnotes on the homepage.
+
+## Switches (`src/data/site.ts`)
+
+- `emailConfirmed`: `false` hides the email address everywhere (contact section, contact page,
+  footer, search-engine data). Turn it on once the mailbox is confirmed to receive mail.
+- `formEnabled`: `false` hides the enquiry form; the contact page leads with the phone number and shows the email when enabled.
+  Turn it on once `contact.php` is on the host and a test message arrives.
+
+## Open items
+
+- `contact.php` (the enquiry handler on the host) is not written yet, so the form is switched off.
+- The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
+- The owner chooses between the approved Brief 01 logo and navy and the proposed vector logo and
+  ink navy.
+- Update Ayana’s LinkedIn profile link in `src/data/site.ts`. It appears in the homepage contact section, on the contact page and in the footer.
+
+## Homepage header
+
+The homepage starts with light navigation and the reverse logo over the aerial. The header becomes solid paper after 24 px of scrolling or when the mobile menu opens. The contact page starts with the paper header. Reduced motion disables the header colour transition.

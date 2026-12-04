@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import publicSansLatin from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
 import { site } from '../data/site';
 import { assetUrl } from '../lib/asset-url';
 import Footer from '../components/layout/Footer.astro';
@@ -8,10 +10,11 @@ import Header from '../components/layout/Header.astro';
 interface Props {
   title?: string;
   description?: string;
+  overlayHeader?: boolean;
 }
-const { title = site.defaultTitle, description = site.description } = Astro.props;
+const { title = site.defaultTitle, description = site.description, overlayHeader = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(site.logo, Astro.site);
+const ogImage = new URL(site.logo.social, Astro.site);
 ---
 
 <!doctype html>
@@ -22,7 +25,11 @@ const ogImage = new URL(site.logo, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href={assetUrl(site.logo)} />
+    {/* The two Latin font files the first screen needs; preloading them avoids a visible font swap. */}
+    <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={publicSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href={assetUrl(site.logo.mark)} />
+    <link rel="icon" type="image/png" href={assetUrl(site.logo.social)} />
     <meta name="theme-color" content={site.themeColor} />
 
     <meta property="og:type" content="website" />
@@ -42,6 +49,7 @@ const ogImage = new URL(site.logo, Astro.site);
         alternateName: site.short,
         description: site.description,
         telephone: site.phone,
+        email: site.emailConfirmed ? site.email : undefined,
         address: {
           '@type': 'PostalAddress',
           addressLocality: site.address.city,
@@ -51,27 +59,18 @@ const ogImage = new URL(site.logo, Astro.site);
         logo: ogImage.toString(),
       })}
     />
-    {/* The "js" class hides .reveal content until the reveal script shows it. Only add it when that
-        script can actually run (module scripts + IntersectionObserver), or the page would stay blank. */}
-    <script is:inline>
-      if ('noModule' in HTMLScriptElement.prototype && 'IntersectionObserver' in window) {
-        document.documentElement.classList.add('js');
-      }
-    </script>
   </head>
-  <body class="bg-paper font-sans text-body">
-    <Header />
-    <main id="top">
+  <body class="bg-paper font-sans text-ink">
+    <Header currentPath={Astro.url.pathname} overlay={overlayHeader} />
+    <main id="main" tabindex="-1" class="focus:outline-none">
       <slot />
     </main>
     <Footer />
     <script>
       import { initCurrentYear } from '../scripts/current-year';
       import { initMobileMenu } from '../scripts/mobile-menu';
-      import { initRevealOnScroll } from '../scripts/reveal-on-scroll';
       import { initStickyHeader } from '../scripts/sticky-header';
 
-      initRevealOnScroll();
       initStickyHeader();
       initMobileMenu();
       initCurrentYear();

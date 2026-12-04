@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+
+/**
+ * The site's two actions.
+ * - primary: ink fill. Hover/pressed ink-strong, pressed also nudges down 1px.
+ * - quiet: underlined text with an arrow, for secondary actions next to a primary one.
+ * Renders an <a> when `href` is given, otherwise a <button>. Pass `loading` for a busy submit
+ * button (it becomes disabled and announces itself with aria-busy); `disabled` greys it out.
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'quiet';
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  loading?: boolean;
+  /** Arrow after the label: right for "go somewhere", down for in-page jumps, none to hide. */
+  arrow?: 'right' | 'down' | 'none';
+  class?: string;
+  [key: `data-${string}`]: string | boolean | undefined;
+}
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  disabled = false,
+  loading = false,
+  arrow = 'right',
+  class: className,
+  ...rest
+} = Astro.props;
+
+const base =
+  'group/button inline-flex items-center gap-3 font-semibold transition-colors select-none aria-disabled:pointer-events-none';
+const variants = {
+  primary:
+    'min-h-12 rounded-xs bg-ink px-6 text-paper hover:bg-ink-strong active:translate-y-px active:bg-ink-strong ' +
+    'disabled:bg-rule disabled:text-ink-soft aria-busy:cursor-progress aria-busy:bg-ink-strong ' +
+    '[.surface-ink_&]:bg-paper [.surface-ink_&]:text-ink [.surface-ink_&]:hover:bg-gold',
+  quiet:
+    'min-h-12 text-ink underline decoration-1 underline-offset-4 hover:decoration-2 active:translate-y-px ' +
+    '[.surface-ink_&]:text-on-ink',
+};
+const classes = [base, variants[variant], className];
+const arrowIcon = arrow === 'down' ? 'arrowDown' : 'arrowRight';
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  disabled={href ? undefined : disabled || loading}
+  aria-busy={loading ? 'true' : undefined}
+  class:list={classes}
+  {...rest}
+>
+  <span data-button-label>
+    <slot />
+  </span>
+  {arrow !== 'none' && (
+    <Icon
+      name={arrowIcon}
+      size={18}
+      class:list={[
+        'transition-transform motion-reduce:transition-none',
+        arrow === 'down' ? 'group-hover/button:translate-y-0.5' : 'group-hover/button:translate-x-1',
+      ]}
+    />
+  )}
+</Tag>

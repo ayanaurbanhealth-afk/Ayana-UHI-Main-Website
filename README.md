@@ -1,6 +1,6 @@
 # Ayana Urban Health Initiative website
 
-A static site built with [Astro](https://astro.build) and Tailwind CSS. The fonts (Fraunces and Inter) are self-hosted, so the site makes no outside font requests.
+A static site built with [Astro](https://astro.build) and Tailwind CSS. The fonts (Newsreader and Public Sans) are self-hosted, so the site makes no outside font requests.
 
 ## Run locally
 
@@ -26,22 +26,23 @@ npm run build      # writes the finished site to dist/
 
 ```
 src/
-├─ pages/            One file per URL. index.astro = "/". Each page only lists its sections.
+├─ pages/            One file per URL. index.astro = "/", contact/index.astro = "/contact/".
 ├─ layouts/          Layout.astro: <head>/SEO, header, <main>, footer and the client scripts. Used by every page.
 ├─ components/
 │  ├─ layout/        Header and Footer (site-wide)
-│  ├─ home/          The home page sections: Hero, About, Work, Experience, Partners, Team, Contact
-│  └─ ui/            Reusable building blocks: Container, Section, SectionHeading, Icon (+ icons.ts)
+│  ├─ home/          The home page sections: Hero, About, Practice, Record, Partners, Team, Contact
+│  └─ ui/            Reusable building blocks: Container, Section, Sidenote, Button, Field, Icon (+ icons.ts)
 ├─ data/             ALL text and facts. Components read from here; never type copy into markup.
 │  ├─ site.ts        Organisation facts (name, phone, address, logo), main nav, primary CTA
 │  ├─ home.ts        Home page copy, in page order
+│  ├─ contact.ts     Contact page copy and form messages
 │  └─ types.ts       The shape of the content (the contract a future CMS must match)
-├─ lib/              Small pure helpers (initials, phone links, asset URLs, reveal delays)
-├─ scripts/          Browser behaviour: scroll reveal, sticky header, mobile menu
-└─ styles/global.css Brand colours and fonts (Tailwind @theme), reveal animation
-public/images/       Logo and partner logos, served as-is
+├─ lib/              Small pure helpers (phone links, asset URLs, enquiry-form validation)
+├─ scripts/          Browser behaviour: sticky header, mobile menu, enquiry form, footer year
+└─ styles/global.css Design tokens (Tailwind @theme). Rules in DESIGN.md
+public/images/       Logos (brand/ holds the vector logo) and partner logos, served as-is
 tests/
-├─ characterization/ Snapshot of the built page: catches any unintended visible change
+├─ characterization/ Snapshots of the built pages: catch any unintended visible change
 └─ unit/             Tests for src/lib
 ```
 
@@ -54,7 +55,7 @@ tests/
 ## Adding a page
 
 1. Create the copy in `src/data/<page>.ts`, using the types in `src/data/types.ts` (add new types there if needed).
-2. Create the sections in `src/components/<page>/`. Build them from `Section`, `Container` and `SectionHeading`.
+2. Create the sections in `src/components/<page>/`. Build them from `Section`, `Container` and `Sidenote`, following DESIGN.md.
 3. Create `src/pages/<page>.astro`:
 
    ```astro
@@ -79,7 +80,6 @@ Create `src/components/home/<Name>.astro`, put its copy in `src/data/home.ts`, a
 
 ## Before going live
 
-- Replace the LinkedIn search URL in `src/data/site.ts` with Ayana's actual page.
 - Add an email address to the contact section once Ayana has one on their domain.
 
 Open issues and suspected bugs are listed in `REFACTOR_AUDIT.md`.

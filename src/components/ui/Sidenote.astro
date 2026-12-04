@@ -1,0 +1,37 @@
+---
+/**
+ * A margin note that backs up a claim, like a footnote in a report. Pair it with a
+ * `<a class="note-ref" href="#note-…">` marker in the text. On small screens it falls
+ * in line under the text it belongs to.
+ */
+interface Props {
+  id?: string;
+  /** Footnote number; omit for an unnumbered note. */
+  n?: number;
+  title?: string;
+  tone?: 'paper' | 'ink';
+  class?: string;
+}
+const { id, n, title, tone = 'paper', class: className } = Astro.props;
+const onInk = tone === 'ink';
+---
+
+<aside
+  id={id}
+  class:list={[
+    'border-l-2 border-gold pl-4 text-small',
+    onInk ? 'text-on-ink-soft' : 'text-ink-soft',
+    className,
+  ]}
+>
+  {(n !== undefined || title) && (
+    <p class:list={['label mb-1', onInk ? 'text-on-ink' : 'text-ink']}>
+      {n !== undefined && <span class="tabular-nums">Note {n}</span>}
+      {n !== undefined && title && <span aria-hidden="true"> · </span>}
+      {title}
+    </p>
+  )}
+  <p>
+    <slot />
+  </p>
+</aside>
