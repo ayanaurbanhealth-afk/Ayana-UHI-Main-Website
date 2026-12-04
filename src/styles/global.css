@@ -222,3 +222,30 @@
       linear-gradient(90deg, rgb(18 28 59 / 92%), rgb(18 28 59 / 82%) 57%, rgb(18 28 59 / 24%));
   }
 }
+
+/* ── Opening-screen entrance (owner request, 4 Dec 2026) ──────────────────────
+   Plays once when the homepage loads, never on scroll: the photo settles from a slight zoom while
+   the headline, sentence, buttons and team figures rise into place one after another.
+   Transform and opacity only, so nothing shifts the layout. Off when reduced motion is on. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo {
+    animation: hero-settle 1.6s var(--ease-out) both;
+  }
+  .hero-rise {
+    animation: hero-rise 700ms var(--ease-out) both;
+    animation-delay: calc(var(--rise-order, 0) * 110ms + 80ms);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+}

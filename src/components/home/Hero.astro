@@ -18,17 +18,22 @@ const photo = hero.figure.photo;
         sizes="100vw"
         loading="eager"
         fetchpriority="high"
-        class="absolute inset-0 z-[-2] h-full w-full object-cover object-[45%_50%]"
+        class="hero-photo absolute inset-0 z-[-2] h-full w-full object-cover object-[45%_50%]"
       />
     )}
     <Container class="py-14 sm:py-20 lg:py-28">
       <div class="max-w-2xl">
-        <h1 id="hero-title" class="font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.04] font-normal">
+        <h1
+          id="hero-title"
+          class="hero-rise font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.04] font-normal"
+        >
           {hero.headline.before} <span class="text-gold">{hero.headline.emphasis}</span>
           {hero.headline.after && ` ${hero.headline.after}`}
         </h1>
-        <p class="mt-6 max-w-lede text-lede text-on-ink">{hero.intro}</p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <p class="hero-rise mt-6 max-w-lede text-lede text-on-ink" style="--rise-order: 1">
+          {hero.intro}
+        </p>
+        <div class="hero-rise mt-8 flex flex-wrap items-center gap-x-8 gap-y-3" style="--rise-order: 2">
           <Button href={hero.primaryAction.href}>{hero.primaryAction.label}</Button>
           <Button href={hero.secondaryAction.href} variant="quiet" arrow="down">
             {hero.secondaryAction.label}
@@ -41,7 +46,7 @@ const photo = hero.figure.photo;
   <Container class="pt-8 pb-section-tight sm:pt-10">
     <figure>
       <figcaption class="label mb-3 text-ink-soft">{figures.caption}</figcaption>
-      <dl class="grid grid-cols-2 border-t border-ink sm:grid-cols-4">
+      <dl class="hero-rise grid grid-cols-2 border-t border-ink sm:grid-cols-4" style="--rise-order: 3">
         {figures.items.map((figure, index) => (
           <div
             class:list={[

@@ -102,6 +102,11 @@ paper. Text colours are unchanged and contrast goes up: ink 16.73 white · 15.21
 - **Motion:** colour and position transitions only, 180ms, `ease-out` (`cubic-bezier(.22,1,.36,1)`).
   Arrow nudges on hover; buttons press 1px. Smooth scrolling only when reduced motion is off. No
   scroll-triggered reveals.
+- **Opening entrance (homepage only, owner request 4 Dec 2026):** when the page loads, the hero
+  photo settles from a 6% zoom (1.6s) and the headline, sentence, buttons and team figures rise
+  14px and fade in, 110ms apart (700ms each). It plays once per page load and never on scroll.
+  Transform and opacity only. Classes `.hero-photo` and `.hero-rise` (`--rise-order` sets the
+  sequence) in `global.css`. Off when reduced motion is on.
 - **Links** in running text, the footer and the contact details are always underlined.
 - **Touch targets** are at least 44 × 44 px (`min-h-11`, `min-w-11` where a label is short).
 
@@ -161,7 +166,7 @@ Captions carry no figure numbers.
 - No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most).
 - No decorative icons. The only icons are menu, close and arrows.
 - Partner logos and names scroll on the page background in a 40-second loop with soft edges. Hovering pauses the strip. Reduced motion shows a static layout. Organisations without logos use semibold Public Sans and sit between logos in the loop.
-- No fade-up-on-scroll or staggered animations.
+- No fade-up-on-scroll or staggered animations, apart from the one opening entrance above.
 - No gold text on paper, and no second accent colour.
 - Real photos of the team and the work come first. Credited stand-ins are allowed for now (see
   Photos), never presented as Ayana's own.
