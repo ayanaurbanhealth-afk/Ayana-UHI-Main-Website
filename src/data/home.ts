@@ -22,7 +22,7 @@ export const hero = {
   // one secondary link, so a first-time visitor sees what Ayana does and where to go next.
   headline: {
     before: 'We help',
-    emphasis: 'design and evaluate',
+    emphasis: 'design, implement and evaluate',
     after: 'public health programmes across Africa.',
   } satisfies EmphasizedText,
   intro: `${site.name} is a non-profit public health consultancy based in Nigeria, working with governments, donors and local organisations.`,
