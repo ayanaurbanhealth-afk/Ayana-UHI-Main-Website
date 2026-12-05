@@ -125,7 +125,7 @@ const trustees: Person[] = [
   {
     name: 'Dr Nwokedi Austin Ndulue',
     credentials: 'MBBS, DipRH, MSc Public Health',
-    position: 'International development and public health leader',
+    position: 'Founding Partner, Ayana Urban Health Initiative',
     bio: [
       'Dr Nwokedi Austin Ndulue (MBBS, DipRH, MSc Public Health) is a senior international development and public health leader with over 20 years of experience managing complex donor-funded programmes across Africa. His expertise spans health systems strengthening, RMNCH, HIV/AIDS, climate change, monitoring, evaluation and learning, governance, strategic partnerships and organizational performance. He has led multi-million-dollar initiatives funded by PEPFAR-USAID, CDC, European Union and other international partners, working closely with governments, donors, civil society and private sector stakeholders. Dr Ndulue is recognized for driving programme excellence, strengthening systems, leading organizational change and delivering sustainable results in complex and resource-constrained environments.',
     ],
