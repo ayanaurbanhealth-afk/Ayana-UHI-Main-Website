@@ -85,3 +85,9 @@ const storyHtml = readFileSync(join(root, 'dist', 'news', 'ecews-25-years', 'ind
 test('news story page HTML matches snapshot', () => {
   matchesSnapshot('news-story.html', normalizeHtml(storyHtml));
 });
+
+const peopleHtml = readFileSync(join(root, 'dist', 'people', 'index.html'), 'utf8');
+
+test('people page HTML matches snapshot', () => {
+  matchesSnapshot('people.html', normalizeHtml(peopleHtml));
+});

@@ -65,7 +65,7 @@ export const mainNav: Link[] = [
   { href: '/#about', label: 'About' },
   { href: '/#practice', label: 'What we do' },
   { href: '/#work', label: 'Our work' },
-  { href: '/#people', label: 'Our people' },
+  { href: '/people/', label: 'Our people' },
   { href: '/news/', label: 'News' },
 ];
 
