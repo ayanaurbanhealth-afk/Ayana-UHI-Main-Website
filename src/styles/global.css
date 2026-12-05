@@ -291,6 +291,22 @@
   .news-body li::marker {
     color: var(--color-ink-soft);
   }
+  /* Section headings inside a story: the display serif, with more room above than below. */
+  .news-body > h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+    font-weight: 400;
+    color: var(--color-ink);
+    margin-top: 2em;
+  }
+  .news-body > h2:first-child,
+  .news-body > .float-quote + h2 {
+    margin-top: 0;
+  }
+  .news-body > h2 + * {
+    margin-top: 0.6em;
+  }
 }
 
 /* ── News cards: one quiet hover. A thin blue line draws under the title; the photo lifts a touch. */

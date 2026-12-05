@@ -1,7 +1,7 @@
 ---
 title: 'Building Healthy Cities: Beyond Housing to Inclusive and Sustainable Urban Development'
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
-order: 4
+order: 6
 # Story type, shown in the details line and used by the news page filters.
 type: Perspective
 # Only what the story itself says.

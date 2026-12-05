@@ -1,7 +1,7 @@
 ---
 title: "Waste is More Than a Sanitation Problem—It's a Public Health Challenge"
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
-order: 3
+order: 5
 # Story type, shown in the details line and used by the news page filters.
 type: Perspective
 # Only what the story itself says.

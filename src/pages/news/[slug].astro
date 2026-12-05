@@ -85,6 +85,17 @@ const glance = [
         <h1 id="story-title" class="max-w-4xl font-display text-h2 font-normal text-balance">
           {story.data.title}
         </h1>
+        {/* Headline figures from the story, e.g. "2 days · 11 participants · 4 methods". */}
+        {story.data.figures && (
+          <dl class="mt-8 grid gap-6 border-t border-ink pt-6 sm:grid-cols-3 sm:gap-8">
+            {story.data.figures.map((figure) => (
+              <div>
+                <dt class="font-display text-h3 font-normal">{figure.value}</dt>
+                <dd class="mt-1 text-small text-ink-soft">{figure.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </header>
 
       {/* At a glance: beside the story on desktop (sticky), under the title on phones. */}
@@ -142,11 +153,14 @@ const glance = [
               {(placement.get(index) ?? []).map((photoIndex) => {
                 const photo = gallery[photoIndex];
                 const viewerIndex = photoIndex + 1;
+                // Tall phone photos are capped at most of the screen height, so they don't
+                // push the text a whole screen away.
+                const tall = photo.src.height > photo.src.width;
                 return (
                   <figure class="story-photo">
                     <button
                       type="button"
-                      class="photo-open block w-full cursor-zoom-in"
+                      class:list={['photo-open block cursor-zoom-in', tall ? 'w-fit' : 'w-full']}
                       data-viewer-open={String(viewerIndex)}
                       aria-label={`View photo ${viewerIndex + 1} of ${photos.length} full screen: ${photo.alt}`}
                     >
@@ -155,7 +169,7 @@ const glance = [
                         alt={photo.alt}
                         widths={[480, 800, 1200]}
                         sizes="(min-width: 1024px) 40rem, 100vw"
-                        class="w-full"
+                        class:list={[tall ? 'max-h-[75vh] w-auto' : 'w-full']}
                       />
                     </button>
                     {photo.caption && (
