@@ -22,6 +22,10 @@ interface Props {
   eager?: boolean;
   /** On wide screens, fill the height of the grid row (the photo crops to fit) instead of keeping its ratio. */
   fill?: boolean;
+  /** Image widths to generate; the default suits most slots. Larger ones for big, cropped photos. */
+  widths?: number[];
+  /** Compression quality, 1-100. Higher for photos where detail matters. */
+  quality?: number;
   class?: string;
 }
 const {
@@ -31,6 +35,8 @@ const {
   eager = false,
   compact = false,
   fill = false,
+  widths = [400, 800, 1200, 1600],
+  quality,
   class: className,
 } = Astro.props;
 const ratio = slot.ratio === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
@@ -44,7 +50,8 @@ const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object
       src={slot.photo.src}
       alt={slot.photo.alt}
       sizes={sizes}
-      widths={[400, 800, 1200, 1600]}
+      widths={widths}
+      quality={quality}
       loading={eager ? 'eager' : 'lazy'}
       class:list={[
         'w-full object-cover',

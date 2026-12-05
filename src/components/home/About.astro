@@ -9,10 +9,14 @@ import { about } from '../../data/home';
     <p class:list={['text-lede', !about.textOnly && 'lg:col-start-2 lg:row-start-1']}>
       {about.paragraphs[0]}
     </p>
+    {/* On desktop the photo fills the text height, so it is shown wider than its column: the sizes and
+      widths reflect that so the browser picks a sharp version. */}
     {!about.textOnly && (
       <Figure
         photoSlot={about.figure}
-        sizes="(min-width: 1024px) 40vw, 100vw"
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        widths={[640, 960, 1280, 1600, 2048, 2304]}
+        quality={84}
         fill
         class="lg:col-start-1 lg:row-span-2 lg:row-start-1"
       />
