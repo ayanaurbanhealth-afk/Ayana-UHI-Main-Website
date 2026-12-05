@@ -7,15 +7,7 @@ import Container from '../../components/ui/Container.astro';
 import Icon from '../../components/ui/Icon.astro';
 import NewsDetails from '../../components/news/NewsDetails.astro';
 import { newsPage as page } from '../../data/news';
-import {
-  getNews,
-  newsDate,
-  newsHref,
-  newsQuote,
-  newsSummary,
-  readingMinutes,
-  type NewsStory,
-} from '../../lib/news';
+import { getNews, newsDate, newsHref, newsQuote, newsSummary, type NewsStory } from '../../lib/news';
 
 export async function getStaticPaths() {
   const stories = await getNews();
@@ -60,8 +52,6 @@ const glance = [
   { term: 'Partner', detail: partner },
   { term: 'Place', detail: place },
   { term: 'Date', detail: date },
-  { term: 'Reading time', detail: `${readingMinutes(story)} min` },
-  { term: 'Photos', detail: String(photos.length) },
 ].filter((row): row is { term: string; detail: string } => Boolean(row.detail));
 ---
 

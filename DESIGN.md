@@ -216,7 +216,7 @@ The homepage starts with light navigation and the reverse logo over the aerial. 
 News supports trust; it never leads. On the homepage it sits near the end, before Contact.
 
 - **Details line** on story pages: type (Milestone, Partnership, Perspective) · partner ·
-  place · date (only when known) · reading time. Type, partner and place come from the story;
+  place · date (only when known). Type, partner and place come from the story;
   never add a place the story doesn't state.
 - **Pulled quote:** one per story, copied word for word from the story (a test checks this), set in
   Newsreader italic with a 2px gold rule. Shown on the story page only. A quote starting
