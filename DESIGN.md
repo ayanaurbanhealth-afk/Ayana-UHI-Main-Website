@@ -210,3 +210,36 @@ horizontal lockup: symbol on the left, two lines of text on the right.
 ## Homepage header
 
 The homepage starts with light navigation and the reverse logo over the aerial. The header becomes solid paper after 24 px of scrolling or when the mobile menu opens. The contact page starts with the paper header. Reduced motion disables the header colour transition.
+
+## News
+
+News supports trust; it never leads. On the homepage it sits near the end, before Contact.
+
+- **Details line** on story pages: type (Milestone, Partnership, Perspective) · partner ·
+  place · date (only when known). Type, partner and place come from the story;
+  never add a place the story doesn't state.
+- **Pulled quote:** one per story, copied word for word from the story (a test checks this), set in
+  Newsreader italic with a 2px gold rule. Shown on the story page only. A quote starting
+  mid-sentence gets a leading "…".
+- **One focus at a time.** On the news page, only the latest story gets the featured treatment: a navy panel with
+  a small gold dash and label, the title, a short summary and a type/place/date line on the
+  left, the photo on the right (photo on top on phones). Every other story is a plain card:
+  photo, type (with a grey dash that echoes the featured label), title and date when known. No
+  summaries or quotes in lists.
+- **Homepage:** kept compact: the three newest stories as equal cards in a grid (two on tablets,
+  so no card sits alone), then a solid "All news" button to the news page. No featured panel
+  here. Hidden when there are fewer than three stories.
+- **News page:** a "News" label with a full-width rule on top, then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
+  cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
+- **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
+  count) and the quote in the left margin (sticky on desktop; under the title on phones). Share
+  links sit in that margin on desktop; on phones and tablets they come after the story and its
+  photos. Drop cap on the first paragraph. The main photo sits above the text; the other photos
+  are spread between paragraphs (never before the first or after the last). A story with two
+  or more photos ends with a photo strip (all photos, swipe or arrows) for readers who just want
+  to look through them. Any photo opens a full-screen viewer (arrows, swipe, Esc). A 3px gold
+  reading-progress line runs across the top.
+- **Titles are the links** and cover the whole card. No "Read more", no carousels, no coloured
+  badges. Hover: a thin blue line draws under the title (link blue on paper, a lighter blue on
+  the navy panel) and the photo lifts slightly (off with reduced motion). Blue is on trial;
+  gold was the earlier choice.

@@ -14,6 +14,7 @@ export const icons = {
   close: { attributes: stroke, body: '<path d="M5 5l14 14M19 5 5 19"></path>' },
   arrowRight: { attributes: stroke, body: '<path d="M4 12h15M13 6l6 6-6 6"></path>' },
   arrowDown: { attributes: stroke, body: '<path d="M12 4v15M6 13l6 6 6-6"></path>' },
+  arrowLeft: { attributes: stroke, body: '<path d="M20 12H5M11 6l-6 6 6 6"></path>' },
 } as const;
 
 export type IconName = keyof typeof icons;

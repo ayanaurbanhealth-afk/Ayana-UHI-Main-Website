@@ -10,7 +10,9 @@ interface Props {
   overlay?: boolean;
 }
 const { currentPath = '/', overlay = false } = Astro.props;
-const isCurrent = (href: string) => href === currentPath;
+// A page link is current on that page and on pages below it (News stays marked on a story).
+const isCurrent = (href: string) =>
+  href === currentPath || (!href.includes('#') && href !== '/' && currentPath.startsWith(href));
 const navLink =
   'inline-flex min-h-11 items-center text-small font-medium text-ink underline-offset-4 decoration-1 transition-colors hover:underline aria-[current=page]:underline aria-[current=page]:decoration-2';
 ---

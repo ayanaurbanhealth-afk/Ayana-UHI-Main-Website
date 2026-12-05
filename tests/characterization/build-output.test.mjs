@@ -73,3 +73,15 @@ const contactHtml = readFileSync(join(root, 'dist', 'contact', 'index.html'), 'u
 test('contact page HTML matches snapshot', () => {
   matchesSnapshot('contact.html', normalizeHtml(contactHtml));
 });
+
+const newsHtml = readFileSync(join(root, 'dist', 'news', 'index.html'), 'utf8');
+
+test('news page HTML matches snapshot', () => {
+  matchesSnapshot('news.html', normalizeHtml(newsHtml));
+});
+
+const storyHtml = readFileSync(join(root, 'dist', 'news', 'ecews-25-years', 'index.html'), 'utf8');
+
+test('news story page HTML matches snapshot', () => {
+  matchesSnapshot('news-story.html', normalizeHtml(storyHtml));
+});

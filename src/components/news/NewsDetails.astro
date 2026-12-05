@@ -1,0 +1,31 @@
+---
+import { newsDetails, type NewsStory } from '../../lib/news';
+
+/** The details line above a story title: "Partnership · NM House · Yaoundé, Cameroon". */
+interface Props {
+  story: NewsStory;
+  tone?: 'paper' | 'ink';
+  /** Short version for small entries: just the type and the place. */
+  short?: boolean;
+  class?: string;
+}
+const { story, tone = 'paper', short = false, class: className } = Astro.props;
+const [type, ...details] = newsDetails(story);
+const rest = short ? [story.data.place].filter(Boolean) : details;
+---
+
+<p
+  class:list={[
+    'flex flex-wrap items-center gap-x-2 gap-y-1 text-caption',
+    tone === 'ink' ? 'text-on-ink-soft' : 'text-ink-soft',
+    className,
+  ]}
+>
+  <span class:list={['label', tone === 'ink' ? 'text-on-ink' : 'text-ink']}>{type}</span>
+  {rest.map((part) => (
+    <>
+      <span aria-hidden="true">·</span>
+      <span>{part}</span>
+    </>
+  ))}
+</p>

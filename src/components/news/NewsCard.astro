@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import { newsDate, newsHref, newsSummary, type NewsStory } from '../../lib/news';
+
+/**
+ * One story in a list. The title is the only link and stretches over the whole card, so the photo
+ * is clickable too (no "Read more"). Hover draws a thin blue line under the title.
+ * - spotlight: the featured story. A navy panel with the text on the left and the photo on the
+ *   right (stacked on phones). One title, one summary, one details line.
+ * - card: every other story. Photo on top, then the type and the title. Nothing else, so a reader
+ *   can take in one story at a time.
+ */
+interface Props {
+  story: NewsStory;
+  variant?: 'spotlight' | 'card';
+  headingLevel?: 'h2' | 'h3';
+  eager?: boolean;
+  /** The small label above the spotlight title. */
+  label?: string;
+}
+const {
+  story,
+  variant = 'card',
+  headingLevel: Heading = 'h3',
+  eager = false,
+  label = 'Featured story',
+} = Astro.props;
+const photo = story.data.photos[0];
+const date = newsDate(story);
+const details = [story.data.type, story.data.place, date].filter(Boolean);
+---
+
+{variant === 'spotlight' ? (
+  <article
+    class="news-card news-card--ink group relative grid bg-ink text-on-ink lg:grid-cols-12"
+    data-news-type={story.data.type}
+  >
+    <div class="order-2 flex flex-col justify-center p-7 sm:p-10 lg:order-1 lg:col-span-5 lg:p-12">
+      <p class="label flex items-center gap-3 text-on-ink-soft">
+        <span class="h-px w-6 bg-gold" aria-hidden="true"></span>
+        {label}
+      </p>
+      <Heading class="mt-5 font-display text-h3 font-normal text-balance">
+        <a href={newsHref(story)} class="news-title-link after:absolute after:inset-0">
+          {story.data.title}
+        </a>
+      </Heading>
+      <p class="mt-5 max-w-measure text-small text-on-ink-soft">{newsSummary(story, 160)}</p>
+      <p class="mt-8 flex flex-wrap gap-x-5 gap-y-1 border-t border-rule-on-ink pt-5 text-caption text-on-ink-soft">
+        {details.map((part) => (
+          <span>{part}</span>
+        ))}
+      </p>
+    </div>
+    <div class="relative order-1 overflow-hidden lg:order-2 lg:col-span-7 lg:min-h-[28rem]">
+      <Image
+        src={photo.src}
+        alt=""
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        loading={eager ? 'eager' : 'lazy'}
+        class="news-photo aspect-3/2 w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+      />
+    </div>
+  </article>
+) : (
+  <article class="news-card group relative flex flex-col" data-news-type={story.data.type}>
+    <div class="overflow-hidden bg-paper-sunk">
+      <Image
+        src={photo.src}
+        alt=""
+        widths={[400, 640, 960]}
+        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+        loading={eager ? 'eager' : 'lazy'}
+        class="news-photo aspect-3/2 w-full object-cover"
+      />
+    </div>
+    <p class="label mt-5 flex items-center gap-3 text-ink-soft">
+      <span class="h-px w-6 bg-ink-soft" aria-hidden="true"></span>
+      {story.data.type}
+    </p>
+    <Heading class="mt-2 font-display text-h4 font-normal text-balance">
+      <a href={newsHref(story)} class="news-title-link after:absolute after:inset-0">
+        {story.data.title}
+      </a>
+    </Heading>
+    {date && <p class="mt-3 text-caption text-ink-soft">{date}</p>}
+  </article>
+)}

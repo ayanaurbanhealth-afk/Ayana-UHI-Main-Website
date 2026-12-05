@@ -66,6 +66,7 @@ export const mainNav: Link[] = [
   { href: '/#practice', label: 'What we do' },
   { href: '/#work', label: 'Our work' },
   { href: '/#people', label: 'Our people' },
+  { href: '/news/', label: 'News' },
 ];
 
 export const primaryCta: Link = { href: '/contact/', label: 'Partner with us' };

@@ -1,0 +1,45 @@
+---
+/**
+ * "Share this story": LinkedIn, WhatsApp and Copy link. Used twice on a story page: in the side
+ * panel on desktop, and after the story text on phones and tablets.
+ */
+interface Props {
+  title: string;
+  pageUrl: string;
+  /** Side panel: links stacked in a column. */
+  stacked?: boolean;
+  /** After the story: a dark rule above the label. */
+  ruled?: boolean;
+  class?: string;
+}
+const { title, pageUrl, stacked = false, ruled = false, class: className } = Astro.props;
+const share = [
+  {
+    label: 'LinkedIn',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
+  },
+  { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${title} ${pageUrl}`)}` },
+];
+const linkClass =
+  'inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2';
+---
+
+<div class={className}>
+  <p class:list={['label text-ink-soft', ruled && 'border-t border-ink pt-3']}>Share this story</p>
+  <ul class:list={['mt-2 flex flex-wrap gap-x-6 text-small', stacked && 'flex-col']}>
+    {share.map((link) => (
+      <li>
+        <a href={link.href} target="_blank" rel="noopener" class={linkClass}>
+          {link.label}
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+    <li data-copy>
+      <button type="button" class={linkClass} data-copy-link={pageUrl}>
+        Copy link
+      </button>
+      <span class="ml-2 text-ink-soft" aria-live="polite" data-copy-status></span>
+    </li>
+  </ul>
+</div>
