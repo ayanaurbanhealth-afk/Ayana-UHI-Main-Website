@@ -15,64 +15,49 @@ const filters = newsTypes
 
 <Layout title={page.title} description={page.description}>
   <section aria-labelledby="news-title" class="pt-10 pb-section sm:pt-16">
-    <Container class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-8" revealGroup>
-      <p class="label border-t-4 border-ink pt-3 text-ink-soft lg:col-span-12">{page.label}</p>
-
-      <div class="lg:col-span-9 lg:col-start-4">
-        <h1 id="news-title" class="font-display text-h2 font-normal">
+    <Container revealGroup>
+      <div>
+        <h1 id="news-title" class="font-display text-h1 font-normal">
           {page.heading}
         </h1>
-        <p class="mt-4 font-display text-h4 text-ink-soft italic">{page.tagline}</p>
-        <p class="mt-6 max-w-measure text-ink-soft">{page.intro}</p>
+        <p class="mt-5 max-w-measure text-lede text-ink-soft">{page.intro}</p>
       </div>
 
       {lead && (
-        <div class="border-t border-ink pt-8 lg:col-span-12" data-news-lead>
-          <div class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
-            <p class="label text-ink-soft lg:col-span-3">Latest</p>
-            <div class="lg:col-span-9">
-              <NewsCard story={lead} variant="feature" headingLevel="h2" eager />
-            </div>
-          </div>
+        <div class="mt-12 sm:mt-16" data-news-lead>
+          <NewsCard story={lead} variant="spotlight" headingLevel="h2" eager />
         </div>
       )}
 
-      <div class="lg:col-span-12" data-news-register>
-        <div class="grid gap-y-6 border-t border-ink pt-8 lg:grid-cols-12 lg:gap-x-8">
-          <div class="lg:col-span-3">
-            <h2 class="label text-ink-soft">All stories</h2>
-            {/* Filters need JavaScript, so they stay hidden until the script turns them on. */}
-            <div
-              role="group"
-              aria-label="Show stories of one type"
-              class="mt-4 flex flex-wrap gap-x-5 gap-y-1 lg:flex-col"
-              data-news-filters
-              hidden
-            >
-              <button type="button" class="news-filter" aria-pressed="true" data-filter="all">
-                All <span class="text-ink-soft">{stories.length}</span>
+      <div class="mt-16 sm:mt-20" data-news-register>
+        <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-ink pt-6">
+          <h2 class="font-display text-h3 font-normal">All stories</h2>
+          {/* Filters need JavaScript, so they stay hidden until the script turns them on. */}
+          <div
+            role="group"
+            aria-label="Show stories of one type"
+            class="flex flex-wrap gap-x-6 gap-y-1"
+            data-news-filters
+            hidden
+          >
+            <button type="button" class="news-filter" aria-pressed="true" data-filter="all">
+              All <span class="text-ink-soft">{stories.length}</span>
+            </button>
+            {filters.map((filter) => (
+              <button type="button" class="news-filter" aria-pressed="false" data-filter={filter.type}>
+                {filter.label} <span class="text-ink-soft">{filter.count}</span>
               </button>
-              {filters.map((filter) => (
-                <button type="button" class="news-filter" aria-pressed="false" data-filter={filter.type}>
-                  {filter.label} <span class="text-ink-soft">{filter.count}</span>
-                </button>
-              ))}
-            </div>
-            <p class="sr-only" aria-live="polite" data-news-status></p>
-          </div>
-          <ul class="divide-y divide-rule lg:col-span-9">
-            {stories.map((story, index) => (
-              <li
-                class="py-8 first:pt-0"
-                data-news-item
-                data-type={story.data.type}
-                data-is-lead={index === 0 || undefined}
-              >
-                <NewsCard story={story} variant="row" headingLevel="h3" showQuote={false} />
-              </li>
             ))}
-          </ul>
+          </div>
+          <p class="sr-only" aria-live="polite" data-news-status></p>
         </div>
+        <ul class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {stories.map((story, index) => (
+            <li data-news-item data-type={story.data.type} data-is-lead={index === 0 || undefined}>
+              <NewsCard story={story} variant="card" />
+            </li>
+          ))}
+        </ul>
       </div>
     </Container>
   </section>

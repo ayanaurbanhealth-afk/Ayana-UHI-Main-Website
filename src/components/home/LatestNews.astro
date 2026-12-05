@@ -5,7 +5,7 @@ import NewsCard from '../news/NewsCard.astro';
 import { latestNews, newsPage } from '../../data/news';
 import { getNews } from '../../lib/news';
 
-// A front page, not a row of equal cards: the newest story leads, the next two sit beside it.
+// The newest story is featured in a navy panel; the next two sit below it as plain cards.
 // Hidden until there are enough stories to look active.
 const stories = await getNews();
 const show = stories.length >= latestNews.minimumStories;
@@ -14,23 +14,19 @@ const [lead, ...others] = stories.slice(0, latestNews.count);
 
 {show && lead && (
   <Section id="news" intro={{ label: latestNews.label, title: latestNews.title }}>
-    <div class="mt-10 grid gap-y-12 lg:grid-cols-9 lg:gap-x-10">
-      <div class="lg:col-span-5">
-        <NewsCard story={lead} variant="lead" />
-      </div>
-      <div class="lg:col-span-4">
-        <ul class="divide-y divide-rule border-t border-ink lg:border-t-0 lg:border-l lg:border-rule lg:pl-10">
-          {others.map((story) => (
-            <li class="py-6 first:pt-6 lg:first:pt-0">
-              <NewsCard story={story} variant="compact" />
-            </li>
-          ))}
-        </ul>
-        <div class="mt-6 lg:pl-10">
-          <Button href="/news/" variant="quiet">
-            {newsPage.allNews}
-          </Button>
-        </div>
+    <div class="mt-10">
+      <NewsCard story={lead} variant="spotlight" label="Latest story" />
+      <ul class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2">
+        {others.map((story) => (
+          <li>
+            <NewsCard story={story} variant="card" />
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10">
+        <Button href="/news/" variant="quiet">
+          {newsPage.allNews}
+        </Button>
       </div>
     </div>
   </Section>

@@ -37,6 +37,7 @@
   /* Links on light surfaces */
   --color-link: #1f5f82; /* 6.28:1 paper, 5.64:1 paper-sunk */
   --color-link-strong: #154660;
+  --color-link-on-ink: #8cc4e8; /* hover line on the navy news panel */
 
   /* On the ink surface (footer, track record) */
   --color-on-ink: #f6f3ec; /* 15.10:1 */
@@ -292,10 +293,10 @@
   }
 }
 
-/* ── News cards: one quiet hover. A thin gold line draws under the title; the photo lifts a touch. */
+/* ── News cards: one quiet hover. A thin blue line draws under the title; the photo lifts a touch. */
 @layer components {
   .news-title-link {
-    background-image: linear-gradient(var(--color-gold), var(--color-gold));
+    background-image: linear-gradient(var(--color-link), var(--color-link));
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 0% 2px;
@@ -305,6 +306,13 @@
   .news-card:hover .news-title-link,
   .news-title-link:focus-visible {
     background-size: 100% 2px;
+  }
+  /* On the navy featured panel the line is a lighter blue so it stays visible. */
+  .news-card--ink {
+    --focus-ring: var(--color-on-ink);
+  }
+  .news-card--ink .news-title-link {
+    background-image: linear-gradient(var(--color-link-on-ink), var(--color-link-on-ink));
   }
   .news-title-link:focus-visible {
     outline: none;
@@ -346,7 +354,7 @@
     text-decoration-color: var(--color-rule);
   }
   .news-filter[aria-pressed='true'] {
-    text-decoration-color: var(--color-gold);
+    text-decoration-color: var(--color-link);
   }
 }
 

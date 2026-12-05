@@ -215,18 +215,25 @@ The homepage starts with light navigation and the reverse logo over the aerial. 
 
 News supports trust; it never leads. On the homepage it sits near the end, before Contact.
 
-- **Details line** above every title: type (Milestone, Partnership, Perspective) · partner ·
+- **Details line** on story pages: type (Milestone, Partnership, Perspective) · partner ·
   place · date (only when known) · reading time. Type, partner and place come from the story;
   never add a place the story doesn't state.
 - **Pulled quote:** one per story, copied word for word from the story (a test checks this), set in
-  Newsreader italic with a 2px gold rule. A quote starting mid-sentence gets a leading "…".
-- **Homepage:** a front page, not equal cards: the lead story large, the next two as compact
-  entries beside it. Hidden when there are fewer than three stories.
-- **News page:** the latest story beside its photo, then a register of all stories with quiet
-  filter tabs (gold underline when active). Filters appear only with JavaScript.
+  Newsreader italic with a 2px gold rule. Shown on the story page only. A quote starting
+  mid-sentence gets a leading "…".
+- **One focus at a time.** Only the latest story gets the featured treatment: a navy panel with
+  a small gold dash and label, the title, a short summary and a type/place/date line on the
+  left, the photo on the right (photo on top on phones). Every other story is a plain card:
+  photo, type (with a grey dash that echoes the featured label), title and date when known. No
+  summaries or quotes in lists.
+- **Homepage:** the featured panel, then the next two stories as cards. Hidden when there are
+  fewer than three stories.
+- **News page:** title and Ayana's intro, the featured panel, then "All stories" as a grid of
+  cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Story page:** "At a glance" facts, the quote and share links in the left margin (sticky on
   desktop; under the title on phones). Drop cap on the first paragraph. Photos open a full-screen
   viewer (arrows, swipe, Esc). A 3px gold reading-progress line runs across the top.
 - **Titles are the links** and cover the whole card. No "Read more", no carousels, no coloured
-  badges. Hover: a thin gold line draws under the title and the photo lifts slightly (off with
-  reduced motion).
+  badges. Hover: a thin blue line draws under the title (link blue on paper, a lighter blue on
+  the navy panel) and the photo lifts slightly (off with reduced motion). Blue is on trial;
+  gold was the earlier choice.
