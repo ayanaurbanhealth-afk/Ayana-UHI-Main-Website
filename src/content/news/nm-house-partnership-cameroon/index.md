@@ -1,7 +1,7 @@
 ---
 title: 'A New Partnership for Children and Communities in Cameroon'
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
-order: 5
+order: 7
 # Story type, shown in the details line and used by the news page filters.
 type: Partnership
 partner: 'NM House'

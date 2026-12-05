@@ -11,6 +11,10 @@ export async function getNews(): Promise<NewsStory[]> {
   });
 }
 
+/** The story in the news page's featured panel: the one marked `featured: true`, else the newest. */
+export const featuredStory = (stories: NewsStory[]) =>
+  stories.find((story) => story.data.featured) ?? stories[0];
+
 /** Page address of a story. */
 export const newsHref = (story: NewsStory) => `/news/${story.id}/`;
 
@@ -20,10 +24,12 @@ export const newsHref = (story: NewsStory) => `/news/${story.id}/`;
  */
 export function newsSummary(story: NewsStory, maxLength = 180): string {
   if (story.data.summary) return story.data.summary;
+  // The first real paragraph: skip headings (#) and list items (-, *, 1.).
   const first =
     (story.body ?? '')
       .trim()
-      .split(/\n\s*\n/)[0]
+      .split(/\n\s*\n/)
+      .find((chunk) => !/^\s*(#|[-*] |\d+\. )/.test(chunk))
       ?.replace(/\s+/g, ' ')
       .trim() ?? '';
   if (first.length <= maxLength) return first;
@@ -38,6 +44,7 @@ export const newsDate = (story: NewsStory) =>
 export const newsTypes = [
   { type: 'Milestone', label: 'Milestones' },
   { type: 'Partnership', label: 'Partnerships' },
+  { type: 'Engagement', label: 'Engagements' },
   { type: 'Perspective', label: 'Perspectives' },
 ] as const;
 
@@ -67,24 +74,20 @@ export function storyBlocks(story: NewsStory): string[] {
 }
 
 /**
- * Where each extra photo goes in the text: spread evenly, only after a paragraph, never before
- * the first paragraph or after the last block (the story opens and closes with words).
- * Returns, for each block index, the photo indexes to show after it.
+ * Where the extra photos go in the text: at most one after each paragraph or list, spread evenly,
+ * never before the first paragraph and never after the last block (the story opens and closes with
+ * words). Photos beyond the number of places stay out of the text; the photo strip at the end of
+ * the story shows every photo. Returns, for each block index, the photo indexes to show after it.
  */
 export function photoPlacement(blocks: string[], photoCount: number): Map<number, number[]> {
   const placement = new Map<number, number[]>();
   const slots = blocks
     .map((block, index) => ({ block, index }))
-    .filter(({ block, index }) => block.startsWith('<p') && index < blocks.length - 1)
+    .filter(({ block, index }) => /^<(p|ul|ol)\b/.test(block) && index < blocks.length - 1)
     .map(({ index }) => index);
-  if (!slots.length) {
-    if (photoCount) placement.set(blocks.length - 1, [...Array(photoCount).keys()]);
-    return placement;
-  }
-  for (let photo = 0; photo < photoCount; photo++) {
-    const slot =
-      slots[Math.min(slots.length - 1, Math.floor(((photo + 1) * slots.length) / (photoCount + 1)))];
-    placement.set(slot, [...(placement.get(slot) ?? []), photo]);
+  const inline = Math.min(photoCount, slots.length);
+  for (let photo = 0; photo < inline; photo++) {
+    placement.set(slots[Math.floor(((photo + 1) * slots.length) / (inline + 1))], [photo]);
   }
   return placement;
 }

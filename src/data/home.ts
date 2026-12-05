@@ -1,6 +1,7 @@
 // All copy for the home page, in page order. Edit text here, not in the components.
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
 import ayanaAerial from '../assets/photos/ayana-aerial-rooftops.jpg';
+import dinoNsima from '../assets/team/dino-nsima.jpg';
 import { mockup } from './photo-mockups';
 import { site } from './site';
 import type {
@@ -25,7 +26,7 @@ export const hero = {
     emphasis: 'design, implement and evaluate',
     after: 'public health programmes across Africa.',
   } satisfies EmphasizedText,
-  intro: `${site.name} is a non-profit public health consultancy based in Nigeria, working with governments, donors and local organisations.`,
+  intro: `${site.short} is a Nigeria-based public health nonprofit partnering with governments, donors and local organisations to advance healthier communities.`,
   primaryAction: { href: '/contact/', label: 'Partner with us' } satisfies Link,
   secondaryAction: { href: '#work', label: 'Explore our work' } satisfies Link,
   // Photo slots: add `photo: { src, alt, caption, credit }` to show a real photo. See DESIGN.md.
@@ -54,8 +55,8 @@ export const about = {
   paragraphs: [
     // Ayana's own introduction, word for word (Stories of Change document, 4 Dec 2026).
     'At Ayana, we are building healthy communities and tackling health inequities in rural and urban settings in Africa. Through a dedicated team of global health experts, Ayana works to develop an adaptive mindset that fosters innovative solutions to global health issues and environmental challenges.',
-    `${site.name} (${site.short}) is a non-profit consulting organisation. We give governments, donors and civil-society organisations the technical support to design health programmes, run them, and measure whether they worked, in cities and in rural communities.`,
-    'Our core team is small. For each engagement we draw on senior consultants and a wider network of researchers, programme managers and development practitioners.',
+    `${site.name} (${site.short}) is a non-profit consulting organisation. We partner with governments, donors and civil-society organisations to design, deliver and measure health programmes that create lasting impact in urban and rural communities.`,
+    'Our core team is lean and agile. For each engagement, we bring together senior consultants and a trusted network of researchers, programme managers and development practitioners.',
   ],
   // Mission and vision are kept word for word from the organisational profile.
   mission: {
@@ -141,9 +142,8 @@ export const record = {
   } satisfies SectionIntro,
   featured: {
     label: 'Featured',
-    name: 'LOCATE HIV',
-    summary:
-      'Ayana provided technical leadership on the LOCATE HIV funding proposal. CDC/PEPFAR funded the project for a five-year implementation period.',
+    name: 'ECEWS LOCATE HIV Project',
+    summary: 'Ayana provided technical leadership on the LOCATE HIV proposal development.',
     facts: [
       { term: 'Service', detail: 'Proposal development' },
       { term: 'Country', detail: 'Nigeria' },
@@ -213,6 +213,24 @@ export const team = {
       bio: 'International development and public health leader with more than 20 years managing complex donor-funded programmes across Africa.',
       note: 'Has led multi-million-dollar initiatives funded by USAID, CDC and PEPFAR.',
       portrait,
+    },
+    {
+      // Added 5 Dec 2026. Part of the management team. Bio and note summarised from his own profile.
+      name: 'Mr Dino Nsima',
+      role: 'Strategic Information and Business Insight Lead',
+      bio: 'Monitoring, evaluation, research and learning professional with over a decade of experience across public health, humanitarian response, education and governance.',
+      note: 'Applies digital technology and AI-powered automation to data collection, analysis, reporting and visualisation.',
+      portrait: {
+        ...portrait,
+        photo: {
+          src: dinoNsima,
+          alt: 'Portrait of Mr Dino Nsima.',
+          caption: 'Portrait supplied by Ayana Urban Health Initiative.',
+          credit: 'Ayana Urban Health Initiative',
+          hideCaption: true,
+          focus: 'top',
+        },
+      },
     },
     {
       name: 'Dr Kenechukwu Michael Dibor',

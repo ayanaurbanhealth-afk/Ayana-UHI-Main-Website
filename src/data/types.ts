@@ -51,7 +51,8 @@ export interface Partner {
 export interface TeamMember {
   name: string;
   role: string;
-  credentials: string;
+  /** Degrees, when known. */
+  credentials?: string;
   bio: string;
   /** The single most relevant fact, set as a margin note. */
   note: string;

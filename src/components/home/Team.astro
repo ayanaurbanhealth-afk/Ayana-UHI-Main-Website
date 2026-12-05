@@ -18,7 +18,7 @@ const allHavePortraits = team.members.every((member) => member.portrait.photo);
           {allHavePortraits && <Figure photoSlot={member.portrait} sizes="128px" class="mb-5 w-32" />}
           <h3 class="font-display text-h4">{member.name}</h3>
           <p class="mt-1 text-small">{member.role}</p>
-          <p class="label mt-2 text-ink-soft">{member.credentials}</p>
+          {member.credentials && <p class="label mt-2 text-ink-soft">{member.credentials}</p>}
         </div>
         <p class="text-ink-soft lg:col-span-3">{member.bio}</p>
         <Sidenote class="self-start lg:col-span-3">{member.note}</Sidenote>

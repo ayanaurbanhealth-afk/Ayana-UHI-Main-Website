@@ -3,10 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import Container from '../../components/ui/Container.astro';
 import NewsCard from '../../components/news/NewsCard.astro';
 import { newsPage as page } from '../../data/news';
-import { getNews, newsTypes } from '../../lib/news';
+import { featuredStory, getNews, newsTypes } from '../../lib/news';
 
 const stories = await getNews();
-const [lead] = stories;
+const lead = featuredStory(stories);
 // Only offer a filter for a type that has stories.
 const filters = newsTypes
   .map(({ type, label }) => ({ type, label, count: stories.filter((s) => s.data.type === type).length }))
@@ -54,8 +54,8 @@ const filters = newsTypes
           <p class="sr-only" aria-live="polite" data-news-status></p>
         </div>
         <ul class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {stories.map((story, index) => (
-            <li data-news-item data-type={story.data.type} data-is-lead={index === 0 || undefined}>
+          {stories.map((story) => (
+            <li data-news-item data-type={story.data.type} data-is-lead={story.id === lead?.id || undefined}>
               <NewsCard story={story} variant="card" />
             </li>
           ))}

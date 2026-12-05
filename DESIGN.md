@@ -215,7 +215,7 @@ The homepage starts with light navigation and the reverse logo over the aerial. 
 
 News supports trust; it never leads. On the homepage it sits near the end, before Contact.
 
-- **Details line** on story pages: type (Milestone, Partnership, Perspective) · partner ·
+- **Details line** on story pages: type (Milestone, Partnership, Engagement, Perspective) · partner ·
   place · date (only when known). Type, partner and place come from the story;
   never add a place the story doesn't state.
 - **Pulled quote:** one per story, copied word for word from the story (a test checks this), set in
@@ -229,6 +229,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **Homepage:** kept compact: the three newest stories as equal cards in a grid (two on tablets,
   so no card sits alone), then a solid "All news" button to the news page. No featured panel
   here. Hidden when there are fewer than three stories.
+- **Featured story:** the news page features the story marked `featured: true` in its details (currently TA Connect), or the newest story if none is marked.
 - **News page:** a "News" label with a full-width rule on top, then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
@@ -243,6 +244,8 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   badges. Hover: a thin blue line draws under the title (link blue on paper, a lighter blue on
   the navy panel) and the photo lifts slightly (off with reduced motion). Blue is on trial;
   gold was the earlier choice.
+
+- **Story extras (optional):** `figures` in a story's details shows a row of headline figures under the title (e.g. 2 days · 11 participants · 4 methods). Section headings (`##`) and bullet lists in the story text are styled. At most one photo sits after each paragraph or list; the rest appear only in the photo strip. Tall phone photos in the text are capped at 75% of the screen height.
 
 ## Our people page
 

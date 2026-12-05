@@ -64,13 +64,18 @@ const sharedPhotos: Record<string, Person['photo']> = {
   'Dr Nwokedi Austin Ndulue': { src: nwokediAustinNdulue, focus: '50% 25%' },
 };
 
+// Square crops of tall portraits: "top" keeps the head and shoulders in frame.
+const focusPosition = { top: '50% 15%', center: '50% 50%', bottom: '50% 85%' };
+
 const consultants: Person[] = team.members.map((member) => ({
   name: member.name,
   credentials: member.credentials,
   position: member.role,
   bio: [member.bio],
   note: member.note,
-  photo: member.portrait.photo ? { src: member.portrait.photo.src } : sharedPhotos[member.name],
+  photo: member.portrait.photo
+    ? { src: member.portrait.photo.src, focus: focusPosition[member.portrait.photo.focus ?? 'center'] }
+    : sharedPhotos[member.name],
 }));
 
 const trustees: Person[] = [
