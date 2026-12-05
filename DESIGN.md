@@ -230,8 +230,9 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   fewer than three stories.
 - **News page:** a "News" label with a full-width rule on top, then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
-- **Story page:** "At a glance" facts, the quote and share links in the left margin (sticky on
-  desktop; under the title on phones). Drop cap on the first paragraph. Photos open a full-screen
+- **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
+  count) and the quote in the left margin (sticky on desktop; under the title on phones). Share
+  links sit in that margin on desktop and after the story text on phones and tablets. Drop cap on the first paragraph. Photos open a full-screen
   viewer (arrows, swipe, Esc). A 3px gold reading-progress line runs across the top.
 - **Titles are the links** and cover the whole card. No "Read more", no carousels, no coloured
   badges. Hover: a thin blue line draws under the title (link blue on paper, a lighter blue on

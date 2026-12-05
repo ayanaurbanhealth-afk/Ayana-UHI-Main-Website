@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import ShareLinks from '../../components/news/ShareLinks.astro';
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/ui/Button.astro';
@@ -40,13 +41,6 @@ const viewerPhotos = await Promise.all(
 );
 
 const pageUrl = new URL(newsHref(story), Astro.site).toString();
-const share = [
-  {
-    label: 'LinkedIn',
-    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
-  },
-  { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${story.data.title} ${pageUrl}`)}` },
-];
 const glance = [
   { term: 'Type', detail: type },
   { term: 'Partner', detail: partner },
@@ -100,34 +94,7 @@ const glance = [
             </blockquote>
           )}
 
-          <div class="mt-8">
-            <p class="label text-ink-soft">Share this story</p>
-            <ul class="mt-2 flex flex-wrap gap-x-5 text-small lg:flex-col">
-              {share.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener"
-                    class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-                  >
-                    {link.label}
-                    <span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <button
-                  type="button"
-                  class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-                  data-copy-link={pageUrl}
-                >
-                  Copy link
-                </button>
-                <span class="ml-2 text-ink-soft" aria-live="polite" data-copy-status></span>
-              </li>
-            </ul>
-          </div>
+          <ShareLinks title={story.data.title} pageUrl={pageUrl} stacked class="mt-8 hidden lg:block" />
         </div>
       </aside>
 
@@ -158,6 +125,9 @@ const glance = [
         )}
         <Content />
       </div>
+
+      {/* Phones and tablets: share links after the story, once it has been read. */}
+      <ShareLinks title={story.data.title} pageUrl={pageUrl} ruled class="lg:hidden" />
 
       {gallery.length > 0 && (
         <div class="lg:col-span-9 lg:col-start-4">
