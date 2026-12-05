@@ -11,6 +11,10 @@ export async function getNews(): Promise<NewsStory[]> {
   });
 }
 
+/** The story in the news page's featured panel: the one marked `featured: true`, else the newest. */
+export const featuredStory = (stories: NewsStory[]) =>
+  stories.find((story) => story.data.featured) ?? stories[0];
+
 /** Page address of a story. */
 export const newsHref = (story: NewsStory) => `/news/${story.id}/`;
 

@@ -2,6 +2,8 @@
 title: 'Celebrating Five Years of Locally Led Impact: Ayana UHI at TA Connect’s Anniversary'
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
 order: 3
+# Featured at the top of the news page (owner's choice, 5 Dec 2026).
+featured: true
 # Story type, shown in the details line and used by the news page filters.
 type: Milestone
 partner: 'TA Connect'

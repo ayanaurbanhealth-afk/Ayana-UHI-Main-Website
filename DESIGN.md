@@ -229,6 +229,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **Homepage:** kept compact: the three newest stories as equal cards in a grid (two on tablets,
   so no card sits alone), then a solid "All news" button to the news page. No featured panel
   here. Hidden when there are fewer than three stories.
+- **Featured story:** the news page features the story marked `featured: true` in its details (currently TA Connect), or the newest story if none is marked.
 - **News page:** a "News" label with a full-width rule on top, then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo

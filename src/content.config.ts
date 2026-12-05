@@ -16,6 +16,8 @@ const news = defineCollection({
       date: z.coerce.date().optional(),
       /** Fallback order while there are no dates: 1 = most recent. */
       order: z.number().int().positive(),
+      /** Show this story in the featured panel at the top of the news page. Without one, the newest story is featured. */
+      featured: z.boolean().optional(),
       /** What kind of story: shown in the details line and used by the news page filters. */
       type: z.enum(['Milestone', 'Partnership', 'Engagement', 'Perspective']),
       /** Main partner organisation named in the story, if there is one. */
