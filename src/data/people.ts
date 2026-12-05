@@ -59,7 +59,7 @@ export const boardLink = { href: '/people/#board', label: 'Board of Trustees' };
 
 // The consultants come from the homepage data (home.ts), so both places always match.
 // Portraits for people who appear in more than one section (same person, same photo).
-// Dr Ndulue is both Principal Consultant and a trustee (confirmed by the owner, 5 Dec 2026).
+// Dr Ndulue is both Founding Partner and a trustee (confirmed by the owner, 5 Dec 2026).
 const sharedPhotos: Record<string, Person['photo']> = {
   'Dr Nwokedi Austin Ndulue': { src: nwokediAustinNdulue, focus: '50% 25%' },
 };

@@ -208,7 +208,7 @@ export const team = {
   members: [
     {
       name: 'Dr Nwokedi Austin Ndulue',
-      role: 'Principal Consultant',
+      role: 'Founding Partner',
       credentials: 'MBBS, MSc Public Health',
       bio: 'International development and public health leader with more than 20 years managing complex donor-funded programmes across Africa.',
       note: 'Has led multi-million-dollar initiatives funded by USAID, CDC and PEPFAR.',
