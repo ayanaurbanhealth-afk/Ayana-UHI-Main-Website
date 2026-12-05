@@ -20,6 +20,8 @@ interface Props {
   compact?: boolean;
   /** Lazy-load unless the figure is on the first screen. */
   eager?: boolean;
+  /** On wide screens, fill the height of the grid row (the photo crops to fit) instead of keeping its ratio. */
+  fill?: boolean;
   class?: string;
 }
 const {
@@ -28,6 +30,7 @@ const {
   tone = 'paper',
   eager = false,
   compact = false,
+  fill = false,
   class: className,
 } = Astro.props;
 const ratio = slot.ratio === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
@@ -36,14 +39,19 @@ const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object
 ---
 
 {slot.photo ? (
-  <figure class={className}>
+  <figure class:list={[fill && 'lg:relative lg:h-full lg:min-h-96', className]}>
     <Image
       src={slot.photo.src}
       alt={slot.photo.alt}
       sizes={sizes}
       widths={[400, 800, 1200, 1600]}
       loading={eager ? 'eager' : 'lazy'}
-      class:list={['w-full object-cover', ratio, focusClass[slot.photo.focus ?? 'center']]}
+      class:list={[
+        'w-full object-cover',
+        ratio,
+        fill && 'lg:absolute lg:inset-0 lg:aspect-auto lg:h-full',
+        focusClass[slot.photo.focus ?? 'center'],
+      ]}
     />
     {!slot.photo.hideCaption && (
       <figcaption class:list={['mt-3 text-small', onInk ? 'text-on-ink-soft' : 'text-ink-soft']}>

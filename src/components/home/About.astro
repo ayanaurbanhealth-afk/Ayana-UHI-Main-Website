@@ -5,23 +5,19 @@ import { about } from '../../data/home';
 ---
 
 <Section id="about" intro={about.intro}>
-  <div class:list={['mt-7 grid items-center gap-6', !about.textOnly && 'lg:grid-cols-2 lg:gap-10']}>
-    <p class:list={['text-lede', !about.textOnly && 'lg:col-start-2 lg:row-start-1 lg:self-end']}>
+  <div class:list={['mt-7 grid gap-6', !about.textOnly && 'lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6']}>
+    <p class:list={['text-lede', !about.textOnly && 'lg:col-start-2 lg:row-start-1']}>
       {about.paragraphs[0]}
     </p>
     {!about.textOnly && (
       <Figure
         photoSlot={about.figure}
         sizes="(min-width: 1024px) 40vw, 100vw"
-        class="lg:col-start-1 lg:row-start-1 lg:row-span-2"
+        fill
+        class="lg:col-start-1 lg:row-span-2 lg:row-start-1"
       />
     )}
-    <div
-      class:list={[
-        'space-y-5 text-ink-soft',
-        !about.textOnly && 'lg:col-start-2 lg:row-start-2 lg:self-start',
-      ]}
-    >
+    <div class:list={['space-y-5 text-ink-soft', !about.textOnly && 'lg:col-start-2 lg:row-start-2']}>
       {about.paragraphs.slice(1).map((paragraph) => (
         <p>{paragraph}</p>
       ))}
