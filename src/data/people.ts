@@ -58,13 +58,19 @@ export const peopleLink = { href: '/people/', label: 'Meet the whole team' };
 export const boardLink = { href: '/people/#board', label: 'Board of Trustees' };
 
 // The consultants come from the homepage data (home.ts), so both places always match.
+// Portraits for people who appear in more than one section (same person, same photo).
+// Dr Ndulue is both Principal Consultant and a trustee (confirmed by the owner, 5 Dec 2026).
+const sharedPhotos: Record<string, Person['photo']> = {
+  'Dr Nwokedi Austin Ndulue': { src: nwokediAustinNdulue, focus: '50% 25%' },
+};
+
 const consultants: Person[] = team.members.map((member) => ({
   name: member.name,
   credentials: member.credentials,
   position: member.role,
   bio: [member.bio],
   note: member.note,
-  photo: member.portrait.photo ? { src: member.portrait.photo.src } : undefined,
+  photo: member.portrait.photo ? { src: member.portrait.photo.src } : sharedPhotos[member.name],
 }));
 
 const trustees: Person[] = [
@@ -123,7 +129,7 @@ const trustees: Person[] = [
     bio: [
       'Dr Nwokedi Austin Ndulue (MBBS, DipRH, MSc Public Health) is a senior international development and public health leader with over 20 years of experience managing complex donor-funded programmes across Africa. His expertise spans health systems strengthening, RMNCH, HIV/AIDS, climate change, monitoring, evaluation and learning, governance, strategic partnerships and organizational performance. He has led multi-million-dollar initiatives funded by PEPFAR-USAID, CDC, European Union and other international partners, working closely with governments, donors, civil society and private sector stakeholders. Dr Ndulue is recognized for driving programme excellence, strengthening systems, leading organizational change and delivering sustainable results in complex and resource-constrained environments.',
     ],
-    photo: { src: nwokediAustinNdulue, focus: '50% 25%' },
+    photo: sharedPhotos['Dr Nwokedi Austin Ndulue'],
   },
 ];
 
