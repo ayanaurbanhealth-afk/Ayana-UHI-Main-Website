@@ -228,7 +228,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   summaries or quotes in lists.
 - **Homepage:** the featured panel, then the next two stories as cards. Hidden when there are
   fewer than three stories.
-- **News page:** the usual section heading (a "News" label with a rule on the left, the title and Ayana's intro on the right), the featured panel, then "All stories" as a grid of
+- **News page:** a "News" label with a full-width rule on top, then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Story page:** "At a glance" facts, the quote and share links in the left margin (sticky on
   desktop; under the title on phones). Drop cap on the first paragraph. Photos open a full-screen

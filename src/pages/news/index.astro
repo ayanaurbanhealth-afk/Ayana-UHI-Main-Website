@@ -16,17 +16,13 @@ const filters = newsTypes
 <Layout title={page.title} description={page.description}>
   <section aria-labelledby="news-title" class="pt-10 pb-section sm:pt-16">
     <Container revealGroup>
-      {/* Same heading pattern as the homepage sections: label with a rule on the left, title on the right. */}
-      <div class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
-        <div class="lg:col-span-3">
-          <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
-        </div>
-        <div class="lg:col-span-9">
-          <h1 id="news-title" class="max-w-3xl font-display text-h2 font-normal">
-            {page.heading}
-          </h1>
-          <p class="mt-5 max-w-measure text-ink-soft">{page.intro}</p>
-        </div>
+      {/* The section label and rule sit on top of the title on every screen size, so the full width stays usable. */}
+      <div>
+        <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
+        <h1 id="news-title" class="mt-6 max-w-3xl font-display text-h2 font-normal">
+          {page.heading}
+        </h1>
+        <p class="mt-5 max-w-measure text-ink-soft">{page.intro}</p>
       </div>
 
       {lead && (
