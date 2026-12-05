@@ -2,6 +2,12 @@
 title: 'Building Healthy Cities: Beyond Housing to Inclusive and Sustainable Urban Development'
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
 order: 4
+# Story type, shown in the details line and used by the news page filters.
+type: Perspective
+# Only what the story itself says.
+place: 'Lagos'
+# Pulled quote: a sentence (or part of one) copied word for word from the story below.
+quote: 'Sustainable cities are built by planning with communities, not merely around them.'
 # date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
 photos:
   - src: ./photo-1.jpg

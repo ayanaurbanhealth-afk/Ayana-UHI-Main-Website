@@ -2,6 +2,13 @@
 title: 'Celebrating 25 Years of ECEWS: A Partnership Built on Shared Purpose'
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
 order: 2
+# Story type, shown in the details line and used by the news page filters.
+type: Milestone
+partner: 'ECEWS'
+# Only what the story itself says.
+place: 'Nigeria'
+# Pulled quote: a sentence (or part of one) copied word for word from the story below.
+quote: 'when opportunities are nurtured with purpose and responsible stewardship, their impact can multiply far beyond where they began.'
 # date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
 photos:
   - src: ./photo-1.jpg

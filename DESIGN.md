@@ -210,3 +210,23 @@ horizontal lockup: symbol on the left, two lines of text on the right.
 ## Homepage header
 
 The homepage starts with light navigation and the reverse logo over the aerial. The header becomes solid paper after 24 px of scrolling or when the mobile menu opens. The contact page starts with the paper header. Reduced motion disables the header colour transition.
+
+## News
+
+News supports trust; it never leads. On the homepage it sits near the end, before Contact.
+
+- **Details line** above every title: type (Milestone, Partnership, Perspective) · partner ·
+  place · date (only when known) · reading time. Type, partner and place come from the story;
+  never add a place the story doesn't state.
+- **Pulled quote:** one per story, copied word for word from the story (a test checks this), set in
+  Newsreader italic with a 2px gold rule. A quote starting mid-sentence gets a leading "…".
+- **Homepage:** a front page, not equal cards: the lead story large, the next two as compact
+  entries beside it. Hidden when there are fewer than three stories.
+- **News page:** the latest story beside its photo, then a register of all stories with quiet
+  filter tabs (gold underline when active). Filters appear only with JavaScript.
+- **Story page:** "At a glance" facts, the quote and share links in the left margin (sticky on
+  desktop; under the title on phones). Drop cap on the first paragraph. Photos open a full-screen
+  viewer (arrows, swipe, Esc). A 3px gold reading-progress line runs across the top.
+- **Titles are the links** and cover the whole card. No "Read more", no carousels, no coloured
+  badges. Hover: a thin gold line draws under the title and the photo lifts slightly (off with
+  reduced motion).

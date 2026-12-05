@@ -291,3 +291,157 @@
     color: var(--color-ink-soft);
   }
 }
+
+/* ── News cards: one quiet hover. A thin gold line draws under the title; the photo lifts a touch. */
+@layer components {
+  .news-title-link {
+    background-image: linear-gradient(var(--color-gold), var(--color-gold));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    padding-bottom: 0.08em;
+    transition: background-size 450ms var(--ease-reveal);
+  }
+  .news-card:hover .news-title-link,
+  .news-title-link:focus-visible {
+    background-size: 100% 2px;
+  }
+  .news-title-link:focus-visible {
+    outline: none;
+  }
+  .news-title-link:focus-visible::after {
+    outline: 2px solid var(--focus-ring, var(--color-ink));
+    outline-offset: 4px;
+  }
+  .news-photo {
+    transition: filter 450ms var(--ease-reveal);
+  }
+  .news-card:hover .news-photo {
+    filter: brightness(1.06) saturate(1.05);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .news-title-link,
+    .news-photo {
+      transition: none;
+    }
+  }
+}
+
+/* News page filters: quiet text tabs, underlined when active. */
+@layer components {
+  .news-filter {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4em;
+    font-size: var(--text-small);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 180ms var(--ease-out);
+  }
+  .news-filter:hover {
+    text-decoration-color: var(--color-rule);
+  }
+  .news-filter[aria-pressed='true'] {
+    text-decoration-color: var(--color-gold);
+  }
+}
+
+/* ── News story page ──────────────────────────────────────────────────────────── */
+@layer components {
+  /* Drop cap: the story's first letter in the display serif. */
+  .news-body--lead > p:first-of-type::first-letter {
+    float: left;
+    margin: 0.06em 0.12em 0 0;
+    font-family: var(--font-display);
+    font-size: 3.7em;
+    line-height: 0.82;
+    color: var(--color-ink);
+  }
+  /* On phones the pulled quote sits inside the text; it needs its own space. */
+  .news-body .float-quote {
+    margin-block: 0 1.75em;
+  }
+
+  /* Thin gold reading-progress line across the top of the screen. */
+  .reading-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  /* Photos that open the viewer: a quiet cue on hover and focus. */
+  .photo-open img {
+    transition: filter 300ms var(--ease-reveal);
+  }
+  .photo-open:hover img {
+    filter: brightness(1.05);
+  }
+
+  /* Full-screen photo viewer. */
+  .photo-viewer {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-on-ink);
+  }
+  .photo-viewer::backdrop {
+    background: rgb(10 17 41 / 94%);
+  }
+  .photo-viewer__frame {
+    --focus-ring: var(--color-on-ink);
+    display: grid;
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1rem;
+    padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  .photo-viewer__frame > * {
+    pointer-events: auto;
+  }
+  .photo-viewer__frame img {
+    place-self: center;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .photo-viewer__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+  }
+  .photo-viewer__button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-rule-on-ink);
+    border-radius: var(--radius-xs);
+    color: var(--color-on-ink);
+    transition: background-color 180ms var(--ease-out);
+  }
+  .photo-viewer__button:hover {
+    background: rgb(246 243 236 / 10%);
+  }
+  .viewer-open {
+    overflow: hidden;
+  }
+}

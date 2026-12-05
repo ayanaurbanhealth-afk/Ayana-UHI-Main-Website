@@ -2,6 +2,12 @@
 title: "Waste is More Than a Sanitation Problem—It's a Public Health Challenge"
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
 order: 3
+# Story type, shown in the details line and used by the news page filters.
+type: Perspective
+# Only what the story itself says.
+place: 'Abuja, FCT'
+# Pulled quote: a sentence (or part of one) copied word for word from the story below.
+quote: 'Clean, healthy, and green cities are no longer aspirational—they are the global standard.'
 # date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
 photos:
   - src: ./photo-1.jpg

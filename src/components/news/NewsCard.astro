@@ -1,50 +1,78 @@
 ---
 import { Image } from 'astro:assets';
-import { newsDate, newsHref, newsSummary, type NewsStory } from '../../lib/news';
+import NewsDetails from './NewsDetails.astro';
+import { newsHref, newsQuote, newsSummary, type NewsStory } from '../../lib/news';
 
 /**
- * One story in a list: photo, date (when known), title and summary. The title is the link (no
- * "Read more"), and it stretches over the whole card so the photo is clickable too.
- * - card: photo on top, for grids (homepage, news page).
- * - feature: the newest story on the news page, photo beside the text on wide screens.
+ * One story in a list. The title is the only link and stretches over the whole card, so the photo
+ * is clickable too (no "Read more"). Hover draws a thin gold line under the title.
+ * - lead: the main story. Large photo, details, large title, summary and the pulled quote.
+ * - feature: the same as lead, with the photo beside the text on wide screens (news page).
+ * - compact: a secondary story beside the lead. Small photo on the left, text on the right.
+ * - row: one line of the news register. Text first, small photo on the right on wide screens.
  */
 interface Props {
   story: NewsStory;
-  variant?: 'card' | 'feature';
+  variant?: 'lead' | 'feature' | 'compact' | 'row';
   headingLevel?: 'h2' | 'h3';
   eager?: boolean;
+  showQuote?: boolean;
 }
-const { story, variant = 'card', headingLevel: Heading = 'h3', eager = false } = Astro.props;
+const {
+  story,
+  variant = 'compact',
+  headingLevel: Heading = 'h3',
+  eager = false,
+  showQuote = true,
+} = Astro.props;
 const photo = story.data.photos[0];
-const date = newsDate(story);
-const feature = variant === 'feature';
+const quote = showQuote ? newsQuote(story) : undefined;
+
+const isLead = variant === 'lead' || variant === 'feature';
+const layouts = {
+  lead: 'grid gap-6',
+  feature: 'grid gap-6 lg:grid-cols-9 lg:gap-x-8',
+  compact: 'grid grid-cols-[6.5rem_minmax(0,1fr)] items-start gap-5 sm:grid-cols-[9rem_minmax(0,1fr)]',
+  row: 'grid gap-5 sm:grid-cols-[minmax(0,1fr)_11rem] sm:items-start sm:gap-8 lg:grid-cols-[minmax(0,1fr)_14rem]',
+};
+const photoPlace = variant === 'row' ? 'sm:order-2' : variant === 'feature' ? 'self-start lg:col-span-5' : '';
+const textPlace = variant === 'feature' ? 'lg:col-span-4 lg:self-center' : '';
+const ratio = isLead || variant === 'row' ? 'aspect-3/2' : 'aspect-square';
+const widths = isLead ? [480, 800, 1200, 1600] : [240, 400, 640];
+const sizes =
+  variant === 'lead'
+    ? '(min-width: 1024px) 45vw, 100vw'
+    : variant === 'feature'
+      ? '(min-width: 1024px) 40vw, 100vw'
+      : variant === 'row'
+        ? '(min-width: 640px) 14rem, 100vw'
+        : '(min-width: 640px) 9rem, 6.5rem';
+const titleSize = isLead ? 'text-h3' : variant === 'row' ? 'text-h4' : 'text-[1.1875rem] leading-snug';
 ---
 
-<article class:list={['group relative grid content-start gap-5', feature && 'lg:grid-cols-9 lg:gap-x-8']}>
-  <div class:list={['overflow-hidden bg-paper-sunk', feature && 'lg:col-span-5']}>
+<article class:list={['news-card group relative', layouts[variant]]} data-news-type={story.data.type}>
+  <div class:list={['overflow-hidden bg-paper-sunk', photoPlace]}>
     <Image
       src={photo.src}
       alt=""
-      widths={feature ? [480, 800, 1200, 1600] : [400, 640, 960]}
-      sizes={
-        feature
-          ? '(min-width: 1024px) 45vw, 100vw'
-          : '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw'
-      }
+      widths={widths}
+      sizes={sizes}
       loading={eager ? 'eager' : 'lazy'}
-      class="aspect-3/2 w-full object-cover"
+      class:list={['news-photo w-full object-cover', ratio]}
     />
   </div>
-  <div class:list={[feature && 'lg:col-span-4 lg:self-center']}>
-    {date && <p class="label mb-2 text-ink-soft">{date}</p>}
-    <Heading class:list={['font-display font-normal', feature ? 'text-h3' : 'text-h4']}>
-      <a
-        href={newsHref(story)}
-        class="underline-offset-4 decoration-1 after:absolute after:inset-0 hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ink"
-      >
+  <div class:list={['min-w-0', textPlace]}>
+    <NewsDetails story={story} short={variant === 'compact'} class="mb-3" />
+    <Heading class:list={['font-display font-normal text-balance', titleSize]}>
+      <a href={newsHref(story)} class="news-title-link after:absolute after:inset-0">
         {story.data.title}
       </a>
     </Heading>
-    <p class:list={['mt-3 text-ink-soft', feature ? 'text-body' : 'text-small']}>{newsSummary(story)}</p>
+    {variant !== 'compact' && <p class="mt-3 max-w-measure text-small text-ink-soft">{newsSummary(story)}</p>}
+    {isLead && quote && (
+      <blockquote class="mt-6 border-l-2 border-gold pl-5 font-display text-h4 text-ink italic">
+        <p>“{quote}”</p>
+      </blockquote>
+    )}
   </div>
 </article>

@@ -33,3 +33,31 @@ export function newsSummary(story: NewsStory, maxLength = 180): string {
 /** "4 December 2026", or nothing while the story has no date. */
 export const newsDate = (story: NewsStory) =>
   story.data.date?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Story types in filter order, with their plural labels for the news page tabs. */
+export const newsTypes = [
+  { type: 'Milestone', label: 'Milestones' },
+  { type: 'Partnership', label: 'Partnerships' },
+  { type: 'Perspective', label: 'Perspectives' },
+] as const;
+
+/** Reading time at about 200 words a minute, never less than one minute. */
+export function readingMinutes(story: NewsStory): number {
+  const words = (story.body ?? '').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+/** The details line: type, partner, place, date (when known) and reading time. */
+export function newsDetails(story: NewsStory): string[] {
+  const { type, partner, place } = story.data;
+  return [type, partner, place, newsDate(story), `${readingMinutes(story)} min read`].filter(
+    (part): part is string => Boolean(part),
+  );
+}
+
+/** The pulled quote as displayed: a quote that starts mid-sentence gets a leading ellipsis. */
+export function newsQuote(story: NewsStory): string | undefined {
+  const quote = story.data.quote;
+  if (!quote) return undefined;
+  return /^[a-z]/.test(quote) ? `…${quote}` : quote;
+}

@@ -16,6 +16,14 @@ const news = defineCollection({
       date: z.coerce.date().optional(),
       /** Fallback order while there are no dates: 1 = most recent. */
       order: z.number().int().positive(),
+      /** What kind of story: shown in the details line and used by the news page filters. */
+      type: z.enum(['Milestone', 'Partnership', 'Perspective']),
+      /** Main partner organisation named in the story, if there is one. */
+      partner: z.string().optional(),
+      /** Where it happened, only as the story states it. */
+      place: z.string().optional(),
+      /** Pulled quote: copied word for word from the story (a test checks this). */
+      quote: z.string().optional(),
       /** Optional short summary for lists and link previews. Without it, the first paragraph is used. */
       summary: z.string().optional(),
       photos: z

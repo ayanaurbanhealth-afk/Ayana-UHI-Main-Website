@@ -4,8 +4,18 @@ import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
+import Icon from '../../components/ui/Icon.astro';
+import NewsDetails from '../../components/news/NewsDetails.astro';
 import { newsPage as page } from '../../data/news';
-import { getNews, newsDate, newsHref, newsSummary, type NewsStory } from '../../lib/news';
+import {
+  getNews,
+  newsDate,
+  newsHref,
+  newsQuote,
+  newsSummary,
+  readingMinutes,
+  type NewsStory,
+} from '../../lib/news';
 
 export async function getStaticPaths() {
   const stories = await getNews();
@@ -18,14 +28,41 @@ interface Props {
 }
 const { story, stories } = Astro.props;
 const { Content } = await render(story);
-const [cover, ...gallery] = story.data.photos;
+const { photos, type, partner, place } = story.data;
+const [cover, ...gallery] = photos;
 const date = newsDate(story);
+const quote = newsQuote(story);
 const coverIsPortrait = cover.src.height > cover.src.width;
 const more = stories.filter((other) => other.id !== story.id).slice(0, 3);
 
 // Link preview for WhatsApp, LinkedIn and X: the story's main photo as a JPEG.
 const preview = await getImage({ src: cover.src, width: 1200, format: 'jpg' });
 const previewHeight = Math.round((1200 / cover.src.width) * cover.src.height);
+
+// Large versions for the photo viewer.
+const viewerPhotos = await Promise.all(
+  photos.map(async (photo) => {
+    const large = await getImage({ src: photo.src, width: Math.min(1800, photo.src.width), format: 'webp' });
+    return { src: large.src, alt: photo.alt, caption: photo.caption ?? '' };
+  }),
+);
+
+const pageUrl = new URL(newsHref(story), Astro.site).toString();
+const share = [
+  {
+    label: 'LinkedIn',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`,
+  },
+  { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(`${story.data.title} ${pageUrl}`)}` },
+];
+const glance = [
+  { term: 'Type', detail: type },
+  { term: 'Partner', detail: partner },
+  { term: 'Place', detail: place },
+  { term: 'Date', detail: date },
+  { term: 'Reading time', detail: `${readingMinutes(story)} min` },
+  { term: 'Photos', detail: String(photos.length) },
+].filter((row): row is { term: string; detail: string } => Boolean(row.detail));
 ---
 
 <Layout
@@ -33,13 +70,12 @@ const previewHeight = Math.round((1200 / cover.src.width) * cover.src.height);
   description={newsSummary(story, 160)}
   image={{ src: preview.src, width: 1200, height: previewHeight, alt: cover.alt }}
 >
-  <article aria-labelledby="story-title" class="pt-10 pb-section sm:pt-16">
+  <div class="reading-progress" aria-hidden="true" data-reading-progress></div>
+
+  <article aria-labelledby="story-title" class="pt-10 pb-section sm:pt-16" data-story>
     <Container class="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8" revealGroup>
       <p class="label flex flex-wrap items-baseline justify-between gap-4 border-t-4 border-ink pt-3 text-ink-soft lg:col-span-12">
-        <span>
-          {page.label}
-          {date && <span> · {date}</span>}
-        </span>
+        <span>{page.label}</span>
         <a
           href="/news/"
           class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
@@ -48,23 +84,88 @@ const previewHeight = Math.round((1200 / cover.src.width) * cover.src.height);
         </a>
       </p>
 
-      <h1 id="story-title" class="max-w-4xl font-display text-h2 font-normal lg:col-span-9 lg:col-start-4">
-        {story.data.title}
-      </h1>
+      <header class="lg:col-span-9 lg:col-start-4">
+        <NewsDetails story={story} class="mb-4" />
+        <h1 id="story-title" class="max-w-4xl font-display text-h2 font-normal text-balance">
+          {story.data.title}
+        </h1>
+      </header>
+
+      {/* At a glance: beside the story on desktop (sticky), under the title on phones. */}
+      <aside aria-label="At a glance" class="lg:col-span-3 lg:col-start-1 lg:row-span-5 lg:row-start-2">
+        <div class="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
+          <p class="label border-t border-ink pt-3 text-ink-soft">At a glance</p>
+          <dl class="mt-2 grid grid-cols-2 gap-x-6 text-small lg:grid-cols-1">
+            {glance.map((row) => (
+              <div class="border-b border-rule py-2.5">
+                <dt class="text-caption text-ink-soft">{row.term}</dt>
+                <dd class="font-medium">{row.detail}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {quote && (
+            <blockquote class="mt-8 hidden border-l-2 border-gold pl-4 font-display text-h4 italic lg:block">
+              <p>“{quote}”</p>
+            </blockquote>
+          )}
+
+          <div class="mt-8">
+            <p class="label text-ink-soft">Share this story</p>
+            <ul class="mt-2 flex flex-wrap gap-x-5 text-small lg:flex-col">
+              {share.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+                  >
+                    {link.label}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+                  data-copy-link={pageUrl}
+                >
+                  Copy link
+                </button>
+                <span class="ml-2 text-ink-soft" aria-live="polite" data-copy-status></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
 
       <figure class:list={['lg:col-span-9 lg:col-start-4', coverIsPortrait && 'max-w-lg']}>
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          widths={[480, 800, 1200, 1600]}
-          sizes={coverIsPortrait ? '(min-width: 640px) 32rem, 100vw' : '(min-width: 1024px) 70vw, 100vw'}
-          loading="eager"
-          class="w-full"
-        />
+        <button
+          type="button"
+          class="photo-open group block w-full cursor-zoom-in"
+          data-viewer-open="0"
+          aria-label={`View photo 1 of ${photos.length} full screen: ${cover.alt}`}
+        >
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            widths={[480, 800, 1200, 1600]}
+            sizes={coverIsPortrait ? '(min-width: 640px) 32rem, 100vw' : '(min-width: 1024px) 70vw, 100vw'}
+            loading="eager"
+            class="w-full"
+          />
+        </button>
         {cover.caption && <figcaption class="mt-3 text-small text-ink-soft">{cover.caption}</figcaption>}
       </figure>
 
-      <div class="news-body max-w-measure lg:col-span-9 lg:col-start-4">
+      <div class="news-body news-body--lead max-w-measure lg:col-span-9 lg:col-start-4">
+        {quote && (
+          <blockquote class="float-quote border-l-2 border-gold pl-4 font-display text-h4 italic lg:hidden">
+            <p>“{quote}”</p>
+          </blockquote>
+        )}
         <Content />
       </div>
 
@@ -72,16 +173,23 @@ const previewHeight = Math.round((1200 / cover.src.width) * cover.src.height);
         <div class="lg:col-span-9 lg:col-start-4">
           <h2 class="label border-t border-ink pt-3 text-ink-soft">Photos</h2>
           <ul class="mt-6 columns-1 gap-6 sm:columns-2">
-            {gallery.map((photo) => (
+            {gallery.map((photo, index) => (
               <li class="mb-6 break-inside-avoid">
                 <figure>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    widths={[400, 800, 1200]}
-                    sizes="(min-width: 640px) 35vw, 100vw"
-                    class="w-full"
-                  />
+                  <button
+                    type="button"
+                    class="photo-open block w-full cursor-zoom-in"
+                    data-viewer-open={String(index + 1)}
+                    aria-label={`View photo ${index + 2} of ${photos.length} full screen: ${photo.alt}`}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      widths={[400, 800, 1200]}
+                      sizes="(min-width: 640px) 35vw, 100vw"
+                      class="w-full"
+                    />
+                  </button>
                   {photo.caption && (
                     <figcaption class="mt-2 text-small text-ink-soft">{photo.caption}</figcaption>
                   )}
@@ -99,10 +207,11 @@ const previewHeight = Math.round((1200 / cover.src.width) * cover.src.height);
           </h2>
           <ul class="mt-2">
             {more.map((other) => (
-              <li class="border-b border-rule">
+              <li class="news-card relative border-b border-rule py-5">
+                <NewsDetails story={other} class="mb-2" />
                 <a
                   href={newsHref(other)}
-                  class="flex min-h-11 items-center py-4 font-display text-h4 underline-offset-4 decoration-1 hover:underline"
+                  class="news-title-link font-display text-h4 after:absolute after:inset-0"
                 >
                   {other.data.title}
                 </a>
@@ -118,4 +227,39 @@ const previewHeight = Math.round((1200 / cover.src.width) * cover.src.height);
       )}
     </Container>
   </article>
+
+  <dialog
+    class="photo-viewer"
+    aria-label="Photo viewer"
+    data-viewer
+    data-photos={JSON.stringify(viewerPhotos)}
+  >
+    <div class="photo-viewer__frame">
+      <img alt="" data-viewer-image />
+      <div class="photo-viewer__bar">
+        <p class="text-small" aria-live="polite" data-viewer-count></p>
+        <div class="flex gap-2">
+          <button type="button" class="photo-viewer__button" data-viewer-prev aria-label="Previous photo">
+            <Icon name="arrowLeft" size={20} />
+          </button>
+          <button type="button" class="photo-viewer__button" data-viewer-next aria-label="Next photo">
+            <Icon name="arrowRight" size={20} />
+          </button>
+          <button
+            type="button"
+            class="photo-viewer__button"
+            data-viewer-close
+            aria-label="Close photo viewer"
+          >
+            <Icon name="close" size={20} />
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </Layout>
+
+<script>
+  import { initStoryPage } from '../../scripts/news-story';
+  initStoryPage();
+</script>
