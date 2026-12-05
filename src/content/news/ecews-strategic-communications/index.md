@@ -8,14 +8,6 @@ partner: 'ECEWS'
 # No place: the story doesn't state one.
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'It helped establish a foundation for a more cohesive, creative and results-focused ECEWS communications team'
-# Headline figures, word for word from the story document.
-figures:
-  - value: '2 days'
-    label: 'interactive learning'
-  - value: '11 participants'
-    label: 'one communications team'
-  - value: '4 methods'
-    label: 'presentations, exercises, case studies and discussion'
 # date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
 photos:
   - src: ./photo-1.jpg
