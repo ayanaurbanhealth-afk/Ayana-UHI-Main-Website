@@ -4,7 +4,7 @@ import type { SelectOption } from './types';
 
 export const contactPage = {
   title: `Contact | ${site.name}`,
-  description: `Contact ${site.short} in ${site.address.city} about a health programme, proposal or evaluation.`,
+  description: `Contact ${site.short} in ${site.address.country} about a health programme, proposal or evaluation.`,
   label: 'Contact',
   heading: 'Tell us about your programme.',
   /** Shown with the enquiry form (site.formEnabled). */

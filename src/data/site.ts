@@ -4,14 +4,16 @@ import type { Link } from './types';
 
 const phone = '+234 803 325 5081';
 const email = 'info@ayanaurbanhealth.com';
+// Office address (footer and search-engine data). Describe where Ayana works as "Nigeria", not the
+// city: international readers may not know Abuja, and projects run across the country.
 const address = { city: 'Abuja', country: 'Nigeria', countryCode: 'NG' };
 
 export const site = {
   name: 'Ayana Urban Health Initiative',
   short: 'Ayana UHI',
-  defaultTitle: 'Ayana Urban Health Initiative | Public health consultancy, Abuja',
+  defaultTitle: 'Ayana Urban Health Initiative | Public health consultancy, Nigeria',
   description:
-    'Ayana Urban Health Initiative is a non-profit public health consultancy in Abuja. We help governments, donors and local organisations design, fund, run and evaluate health programmes across Africa.',
+    'Ayana Urban Health Initiative is a non-profit public health consultancy based in Nigeria. We help governments, donors and local organisations design, fund, run and evaluate health programmes across Africa.',
   /**
    * Logo files, all made from the official logo the client sent on 4 Dec 2026 (the source and the
    * separated parts are kept outside the repo in brand/ayana-official). Horizontal lockups are

@@ -25,7 +25,7 @@ export const hero = {
     emphasis: 'design and evaluate',
     after: 'public health programmes across Africa.',
   } satisfies EmphasizedText,
-  intro: `${site.name} is a non-profit public health consultancy in Abuja, working with governments, donors and local organisations.`,
+  intro: `${site.name} is a non-profit public health consultancy based in Nigeria, working with governments, donors and local organisations.`,
   primaryAction: { href: '/contact/', label: 'Partner with us' } satisfies Link,
   secondaryAction: { href: '#work', label: 'Explore our work' } satisfies Link,
   // Photo slots: add `photo: { src, alt, caption, credit }` to show a real photo. See DESIGN.md.
