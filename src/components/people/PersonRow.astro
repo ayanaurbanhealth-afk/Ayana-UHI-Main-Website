@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { initials, type Person } from '../../data/people';
+
+/**
+ * One person on the Our people page: portrait (or initials), name, degrees and position, then
+ * the bio and an optional short note. A rule under each row; no boxes.
+ */
+interface Props {
+  person: Person;
+}
+const { person } = Astro.props;
+---
+
+<li class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-5 gap-y-5 border-b border-rule py-8 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-12 lg:py-10">
+  <div class="lg:col-span-2">
+    {person.photo ? (
+      <Image
+        src={person.photo.src}
+        alt=""
+        widths={[176, 256, 352, 480]}
+        sizes="(min-width: 1024px) 11rem, (min-width: 640px) 8rem, 5.5rem"
+        class="aspect-square w-full bg-paper-sunk object-cover"
+        style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+      />
+    ) : (
+      <div
+        class="grid aspect-square w-full place-items-center bg-ink font-display text-h3 text-on-ink"
+        aria-hidden="true"
+      >
+        {initials(person.name)}
+      </div>
+    )}
+  </div>
+  <div class="min-w-0 self-center lg:col-span-3 lg:self-start">
+    <h3 class="font-display text-h4 font-normal">{person.name}</h3>
+    {person.credentials && <p class="label mt-2 text-ink-soft">{person.credentials}</p>}
+    <p class="mt-2 text-small text-ink-soft">{person.position}</p>
+  </div>
+  <div class="col-span-2 max-w-measure space-y-4 lg:col-span-7">
+    {person.bio.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+    {person.note && <p class="border-l-2 border-gold pl-4 text-small text-ink-soft">{person.note}</p>}
+  </div>
+</li>

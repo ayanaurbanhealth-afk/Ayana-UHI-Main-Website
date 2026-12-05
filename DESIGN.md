@@ -243,3 +243,22 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   badges. Hover: a thin blue line draws under the title (link blue on paper, a lighter blue on
   the navy panel) and the photo lifts slightly (off with reduced motion). Blue is on trial;
   gold was the earlier choice.
+
+## Our people page
+
+`/people/` holds the whole team, in sections. The sections and people live in
+`src/data/people.ts`: add a person to a section's `members`, or add a new section (id, title,
+optional intro, members) and it appears on the page with its own jump link (`/people/#id`).
+
+- **Heading:** the same pattern as the news page: label and rule on top, large title, intro.
+  Jump links to each section sit under the intro when there is more than one section.
+- **Sections:** "Our team" (the consultants, taken from the homepage data so both always
+  match), then "Board of Trustees" (intro from the homepage Governance note).
+- **Each person:** a row with a square portrait, name, degrees and position, then the bio and an
+  optional short note with a gold rule. Rules between rows, no boxes. On phones the portrait
+  sits beside the name and the bio runs full width below.
+- **No photo:** a navy square with the person's initials, the same size as a portrait.
+- **Homepage:** the "Our people" section keeps its three consultants and links to the page:
+  "Board of Trustees" under the Governance note and a "Meet the whole team" button.
+- **Copy:** bios are the organisation's own words; only titles and punctuation around names
+  are tidied. Never invent a bio line or a board role.

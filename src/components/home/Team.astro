@@ -2,7 +2,9 @@
 import Figure from '../ui/Figure.astro';
 import Section from '../ui/Section.astro';
 import Sidenote from '../ui/Sidenote.astro';
+import Button from '../ui/Button.astro';
 import { team } from '../../data/home';
+import { boardLink, peopleLink } from '../../data/people';
 
 // Render portraits only when the full team has photos.
 const allHavePortraits = team.members.every((member) => member.portrait.photo);
@@ -25,6 +27,17 @@ const allHavePortraits = team.members.every((member) => member.portrait.photo);
   </ul>
   <div class="mt-12 grid gap-y-3 lg:grid-cols-9 lg:gap-x-8">
     <h3 class="label text-ink-soft lg:col-span-3">{team.governance.title}</h3>
-    <p class="max-w-measure lg:col-span-6">{team.governance.text}</p>
+    <div class="lg:col-span-6">
+      <p class="max-w-measure">{team.governance.text}</p>
+      <a
+        href={boardLink.href}
+        class="mt-2 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+      >
+        {boardLink.label}
+      </a>
+    </div>
+  </div>
+  <div class="mt-10">
+    <Button href={peopleLink.href}>{peopleLink.label}</Button>
   </div>
 </Section>

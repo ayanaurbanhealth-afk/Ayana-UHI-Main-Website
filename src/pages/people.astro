@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import PersonRow from '../components/people/PersonRow.astro';
+import { peoplePage as page, peopleSections } from '../data/people';
+
+// Built from the sections list in src/data/people.ts: a new section there appears here, with its
+// own jump link, without changing this file.
+const sections = peopleSections.filter((section) => section.members.length > 0);
+---
+
+<Layout title={page.title} description={page.description}>
+  <section aria-labelledby="people-title" class="pt-10 pb-section sm:pt-16">
+    <Container revealGroup>
+      {/* Same heading pattern as the news page: label and rule on top, then the title. */}
+      <div>
+        <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
+        <h1 id="people-title" class="mt-6 font-display text-h1 font-normal text-balance">
+          {page.heading}
+        </h1>
+        <p class="mt-5 max-w-4xl text-lede text-ink-soft">{page.intro}</p>
+        {sections.length > 1 && (
+          <nav aria-label={page.jumpLabel} class="mt-8">
+            <ul class="flex flex-wrap gap-x-6 text-small font-semibold">
+              {sections.map((section) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+                  >
+                    {section.title}
+                    <span class="ml-1.5 font-normal text-ink-soft">{section.members.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+
+      {sections.map((section) => (
+        <section id={section.id} aria-labelledby={`${section.id}-title`} class="mt-16 scroll-mt-24 sm:mt-20">
+          <div class="border-t-2 border-ink pt-6">
+            <h2 id={`${section.id}-title`} class="font-display text-h2 font-normal">
+              {section.title}
+            </h2>
+            {section.intro && <p class="mt-4 max-w-measure text-ink-soft">{section.intro}</p>}
+          </div>
+          <ul class="mt-8 border-t border-rule">
+            {section.members.map((person) => (
+              <PersonRow person={person} />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </Container>
+  </section>
+</Layout>
