@@ -2,7 +2,7 @@
 import { toTelHref } from '../lib/phone';
 import type { Link } from './types';
 
-const phone = '+234 803 325 5081';
+const phone = '+234 807 709 9652';
 const email = 'info@ayanaurbanhealth.com';
 // Office address (footer and search-engine data). Describe where Ayana works as "Nigeria", not the
 // city: international readers may not know Abuja, and projects run across the country.
