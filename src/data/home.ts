@@ -1,5 +1,6 @@
 // All copy for the home page, in page order. Edit text here, not in the components.
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
+import ayanaAerial from '../assets/photos/ayana-aerial-rooftops.jpg';
 import { mockup } from './photo-mockups';
 import { site } from './site';
 import type {
@@ -48,9 +49,11 @@ export const figures = {
 export const about = {
   intro: {
     label: 'About',
-    title: 'Public health specialists, based in Abuja and working across Africa.',
+    title: 'Public health specialists, based in Nigeria and working across Africa.',
   } satisfies SectionIntro,
   paragraphs: [
+    // Ayana's own introduction, word for word (Stories of Change document, 4 Dec 2026).
+    'At Ayana, we are building healthy communities and tackling health inequities in rural and urban settings in Africa. Through a dedicated team of global health experts, Ayana works to develop an adaptive mindset that fosters innovative solutions to global health issues and environmental challenges.',
     `${site.name} (${site.short}) is a non-profit consulting organisation. We give governments, donors and civil-society organisations the technical support to design health programmes, run them, and measure whether they worked, in cities and in rural communities.`,
     'Our core team is small. For each engagement we draw on senior consultants and a wider network of researchers, programme managers and development practitioners.',
   ],
@@ -64,12 +67,19 @@ export const about = {
     text: 'A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.',
   },
   figure: {
-    brief: 'A landscape scene of community health work.',
+    brief: 'The photo Ayana chose to go with its introduction: a town seen from above.',
     ratio: 'landscape',
-    photo: mockup.about,
+    // Supplied by Ayana with its introduction text (4 Dec 2026). Shown without a caption at the
+    // owner's request. Ask Ayana for the place, date and photographer to fill in the caption.
+    photo: {
+      src: ayanaAerial,
+      alt: 'A densely built town seen from above: rusted tin roofs, mud-brick walls and red earth between the houses.',
+      caption: 'Supplied by Ayana Urban Health Initiative.',
+      credit: 'Ayana Urban Health Initiative',
+      hideCaption: true,
+    },
   } satisfies PhotoSlot,
-  /** True in the "street" mock-up layout: About shows no photo or placeholder at all. */
-  textOnly: mockup.aboutTextOnly,
+  textOnly: false,
 };
 
 export const practice = {
@@ -134,7 +144,6 @@ export const record = {
     name: 'LOCATE HIV',
     summary:
       'Ayana provided technical leadership on the LOCATE HIV funding proposal. CDC/PEPFAR funded the project for a five-year implementation period.',
-    evidence: 'Recorded in Ayana’s organisational profile, under Select experience.',
     facts: [
       { term: 'Service', detail: 'Proposal development' },
       { term: 'Country', detail: 'Nigeria' },

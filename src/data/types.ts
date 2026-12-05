@@ -69,7 +69,7 @@ export interface Photo {
   src: ImageMetadata;
   /** What the photo shows, for screen readers. Different from the caption. */
   alt: string;
-  /** Where and when, e.g. "Health workers meet community members in Gombe, Nigeria, April 2026." */
+  /** Where and when, e.g. "Community meeting in Abuja, Nigeria, April 2026." */
   caption: string;
   /** Photographer's name. Only publish photos with written consent from anyone identifiable. */
   credit: string;

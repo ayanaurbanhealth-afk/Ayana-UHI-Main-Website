@@ -6,17 +6,15 @@
 import neighbourhood from '../assets/photos/mockup/neighbourhood-kelly.jpg';
 import abujaAerial from '../assets/photos/mockup/abuja-aerial-osazemen.jpg';
 import abujaStreet from '../assets/photos/mockup/abuja-street-mukhtar.jpg';
-import gombe from '../assets/photos/mockup/gombe-health-workers-galadima.jpg';
 import type { Photo } from './types';
 
 /**
  * Which layout to show:
- * - 'neighbourhood': Kelly’s aerial in the hero and the Gombe community scene in About.
- * - 'community': Gombe health workers in the hero, the Abuja aerial beside About (preferred).
+ * - 'neighbourhood': Kelly’s aerial in the hero.
  * - 'street': the Abuja street in the hero, and About stays text-only.
  * - 'none': no stand-in photos.
  */
-export type PhotoMockupLayout = 'neighbourhood' | 'community' | 'street' | 'none';
+export type PhotoMockupLayout = 'neighbourhood' | 'street' | 'none';
 export const photoMockup = 'neighbourhood' as PhotoMockupLayout;
 
 // Stand-ins show with no text under them (owner request, 4 December 2026). The Pexels licence needs
@@ -31,16 +29,6 @@ const photos = {
     credit: 'Kelly',
     hideCaption: true,
     sourceUrl: 'https://www.pexels.com/photo/3030272/',
-  },
-  gombe: {
-    src: gombe,
-    alt: 'Health workers in white coats talk with women and a child sitting and standing against a mud-brick wall; one crouches holding a phone.',
-    caption: 'Health workers meet community members in Gombe, Nigeria, April 2026.',
-    credit: 'Adamu Galadima',
-    sourceUrl:
-      'https://www.pexels.com/photo/healthcare-workers-visiting-a-rural-community-in-nigeria-37285163/',
-    licence: pexelsLicence,
-    hideCaption: true,
   },
   abujaAerial: {
     src: abujaAerial,
@@ -66,10 +54,8 @@ const photos = {
 const layouts: Record<PhotoMockupLayout, { hero?: Photo; about?: Photo; aboutTextOnly: boolean }> = {
   neighbourhood: {
     hero: photos.neighbourhood,
-    about: photos.gombe,
     aboutTextOnly: false,
   },
-  community: { hero: photos.gombe, about: photos.abujaAerial, aboutTextOnly: false },
   street: { hero: photos.abujaStreet, aboutTextOnly: true },
   none: { aboutTextOnly: false },
 };
