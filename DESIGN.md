@@ -221,13 +221,14 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **Pulled quote:** one per story, copied word for word from the story (a test checks this), set in
   Newsreader italic with a 2px gold rule. Shown on the story page only. A quote starting
   mid-sentence gets a leading "…".
-- **One focus at a time.** Only the latest story gets the featured treatment: a navy panel with
+- **One focus at a time.** On the news page, only the latest story gets the featured treatment: a navy panel with
   a small gold dash and label, the title, a short summary and a type/place/date line on the
   left, the photo on the right (photo on top on phones). Every other story is a plain card:
   photo, type (with a grey dash that echoes the featured label), title and date when known. No
   summaries or quotes in lists.
-- **Homepage:** the featured panel, then the next two stories as cards. Hidden when there are
-  fewer than three stories.
+- **Homepage:** kept compact: the three newest stories as equal cards in a grid (two on tablets,
+  so no card sits alone), then a solid "All news" button to the news page. No featured panel
+  here. Hidden when there are fewer than three stories.
 - **News page:** a "News" label with a full-width rule on top, then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
