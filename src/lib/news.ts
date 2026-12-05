@@ -53,3 +53,38 @@ export function newsQuote(story: NewsStory): string | undefined {
   if (!quote) return undefined;
   return /^[a-z]/.test(quote) ? `…${quote}` : quote;
 }
+
+/**
+ * The story text split into its top-level blocks (paragraphs, lists, headings), so photos can be
+ * placed between them. Uses the HTML Astro already rendered from the Markdown.
+ */
+export function storyBlocks(story: NewsStory): string[] {
+  const html = story.rendered?.html ?? '';
+  return html
+    .split(/\n(?=<(?:p|ul|ol|h[1-6]|blockquote|figure|hr|table)\b)/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+}
+
+/**
+ * Where each extra photo goes in the text: spread evenly, only after a paragraph, never before
+ * the first paragraph or after the last block (the story opens and closes with words).
+ * Returns, for each block index, the photo indexes to show after it.
+ */
+export function photoPlacement(blocks: string[], photoCount: number): Map<number, number[]> {
+  const placement = new Map<number, number[]>();
+  const slots = blocks
+    .map((block, index) => ({ block, index }))
+    .filter(({ block, index }) => block.startsWith('<p') && index < blocks.length - 1)
+    .map(({ index }) => index);
+  if (!slots.length) {
+    if (photoCount) placement.set(blocks.length - 1, [...Array(photoCount).keys()]);
+    return placement;
+  }
+  for (let photo = 0; photo < photoCount; photo++) {
+    const slot =
+      slots[Math.min(slots.length - 1, Math.floor(((photo + 1) * slots.length) / (photoCount + 1)))];
+    placement.set(slot, [...(placement.get(slot) ?? []), photo]);
+  }
+  return placement;
+}

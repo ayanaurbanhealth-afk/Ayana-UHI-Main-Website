@@ -453,3 +453,65 @@
     overflow: hidden;
   }
 }
+
+/* ── Story photos: in the text, and the carousel at the end ──────────────────────── */
+@layer components {
+  /* Photos between paragraphs get more room than the gap between paragraphs. */
+  .news-body > .story-photo {
+    margin-block: 2.25em;
+  }
+  .news-body > .story-photo + * {
+    margin-top: 0;
+  }
+  /* A strip that scrolls sideways (swipe on phones, arrows on desktop) and snaps to each photo. */
+  .carousel-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule) transparent;
+    padding-bottom: 0.75rem;
+  }
+  .carousel-item {
+    flex: 0 0 75%;
+    aspect-ratio: 4 / 3;
+    scroll-snap-align: start;
+    overflow: hidden;
+    background: var(--color-paper-sunk);
+  }
+  @media (min-width: 640px) {
+    .carousel-item {
+      flex-basis: 45%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .carousel-item {
+      flex-basis: calc((100% - 2rem) / 3);
+    }
+  }
+  .carousel-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-ink);
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+  .carousel-button:hover:not(:disabled) {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+  .carousel-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      scroll-behavior: auto;
+    }
+  }
+}

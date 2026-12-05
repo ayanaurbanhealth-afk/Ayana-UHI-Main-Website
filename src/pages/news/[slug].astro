@@ -8,7 +8,16 @@ import Container from '../../components/ui/Container.astro';
 import Icon from '../../components/ui/Icon.astro';
 import NewsDetails from '../../components/news/NewsDetails.astro';
 import { newsPage as page } from '../../data/news';
-import { getNews, newsDate, newsHref, newsQuote, newsSummary, type NewsStory } from '../../lib/news';
+import {
+  getNews,
+  newsDate,
+  newsHref,
+  newsQuote,
+  newsSummary,
+  photoPlacement,
+  storyBlocks,
+  type NewsStory,
+} from '../../lib/news';
 
 export async function getStaticPaths() {
   const stories = await getNews();
@@ -26,6 +35,9 @@ const [cover, ...gallery] = photos;
 const date = newsDate(story);
 const quote = newsQuote(story);
 const coverIsPortrait = cover.src.height > cover.src.width;
+// The extra photos sit between paragraphs so they flow with the story.
+const blocks = storyBlocks(story);
+const placement = photoPlacement(blocks, gallery.length);
 const more = stories.filter((other) => other.id !== story.id).slice(0, 3);
 
 // Link preview for WhatsApp, LinkedIn and X: the story's main photo as a JPEG.
@@ -123,42 +135,83 @@ const glance = [
             <p>“{quote}”</p>
           </blockquote>
         )}
-        <Content />
+        {blocks.length ? (
+          blocks.map((block, index) => (
+            <>
+              <Fragment set:html={block} />
+              {(placement.get(index) ?? []).map((photoIndex) => {
+                const photo = gallery[photoIndex];
+                const viewerIndex = photoIndex + 1;
+                return (
+                  <figure class="story-photo">
+                    <button
+                      type="button"
+                      class="photo-open block w-full cursor-zoom-in"
+                      data-viewer-open={String(viewerIndex)}
+                      aria-label={`View photo ${viewerIndex + 1} of ${photos.length} full screen: ${photo.alt}`}
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        widths={[480, 800, 1200]}
+                        sizes="(min-width: 1024px) 40rem, 100vw"
+                        class="w-full"
+                      />
+                    </button>
+                    {photo.caption && (
+                      <figcaption class="mt-2 text-small text-ink-soft">{photo.caption}</figcaption>
+                    )}
+                  </figure>
+                );
+              })}
+            </>
+          ))
+        ) : (
+          <Content />
+        )}
       </div>
 
-      {/* Phones and tablets: share links after the story, once it has been read. */}
-      <ShareLinks title={story.data.title} pageUrl={pageUrl} ruled class="lg:hidden" />
-
-      {gallery.length > 0 && (
-        <div class="lg:col-span-9 lg:col-start-4">
-          <h2 class="label border-t border-ink pt-3 text-ink-soft">Photos</h2>
-          <ul class="mt-6 columns-1 gap-6 sm:columns-2">
-            {gallery.map((photo, index) => (
-              <li class="mb-6 break-inside-avoid">
-                <figure>
-                  <button
-                    type="button"
-                    class="photo-open block w-full cursor-zoom-in"
-                    data-viewer-open={String(index + 1)}
-                    aria-label={`View photo ${index + 2} of ${photos.length} full screen: ${photo.alt}`}
-                  >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      widths={[400, 800, 1200]}
-                      sizes="(min-width: 640px) 35vw, 100vw"
-                      class="w-full"
-                    />
-                  </button>
-                  {photo.caption && (
-                    <figcaption class="mt-2 text-small text-ink-soft">{photo.caption}</figcaption>
-                  )}
-                </figure>
+      {/* All the photos in one strip at the end, for readers who just want to look through them. */}
+      {photos.length > 1 && (
+        <section aria-labelledby="photos-title" class="lg:col-span-9 lg:col-start-4" data-carousel>
+          <div class="flex items-end justify-between gap-4 border-t border-ink pt-3">
+            <h2 id="photos-title" class="label text-ink-soft">
+              Photos <span class="ml-1 font-normal">{photos.length}</span>
+            </h2>
+            <div class="flex gap-2" data-carousel-controls hidden>
+              <button type="button" class="carousel-button" data-carousel-prev aria-label="Previous photos">
+                <Icon name="arrowLeft" size={18} />
+              </button>
+              <button type="button" class="carousel-button" data-carousel-next aria-label="Next photos">
+                <Icon name="arrowRight" size={18} />
+              </button>
+            </div>
+          </div>
+          <ul class="carousel-track mt-5" data-carousel-track>
+            {photos.map((photo, index) => (
+              <li class="carousel-item">
+                <button
+                  type="button"
+                  class="photo-open block h-full w-full cursor-zoom-in"
+                  data-viewer-open={String(index)}
+                  aria-label={`View photo ${index + 1} of ${photos.length} full screen: ${photo.alt}`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[320, 640, 960]}
+                    sizes="(min-width: 1024px) 22rem, 75vw"
+                    class="h-full w-full object-cover"
+                  />
+                </button>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
+
+      {/* Phones and tablets: share links after the story and its photos. On desktop they sit in the side panel. */}
+      <ShareLinks title={story.data.title} pageUrl={pageUrl} ruled class="lg:hidden" />
 
       {more.length > 0 && (
         <nav aria-labelledby="more-title" class="lg:col-span-9 lg:col-start-4">

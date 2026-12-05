@@ -104,8 +104,33 @@ function initPhotoViewer(): void {
   });
 }
 
+// The photo strip at the end: arrows scroll by about one screen of photos. Arrows show only
+// when the strip is wider than the page, and grey out at either end.
+function initCarousel(): void {
+  const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+  const track = carousel?.querySelector<HTMLElement>('[data-carousel-track]');
+  const controls = carousel?.querySelector<HTMLElement>('[data-carousel-controls]');
+  const prev = carousel?.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+  const next = carousel?.querySelector<HTMLButtonElement>('[data-carousel-next]');
+  if (!track || !controls || !prev || !next) return;
+
+  const update = () => {
+    const overflow = track.scrollWidth - track.clientWidth > 4;
+    controls.hidden = !overflow;
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+  };
+  const step = () => track.clientWidth * 0.9;
+  prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step() }));
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 export function initStoryPage(): void {
   initReadingProgress();
   initCopyLink();
   initPhotoViewer();
+  initCarousel();
 }

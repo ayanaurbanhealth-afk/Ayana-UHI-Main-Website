@@ -232,8 +232,12 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
   count) and the quote in the left margin (sticky on desktop; under the title on phones). Share
-  links sit in that margin on desktop and after the story text on phones and tablets. Drop cap on the first paragraph. Photos open a full-screen
-  viewer (arrows, swipe, Esc). A 3px gold reading-progress line runs across the top.
+  links sit in that margin on desktop; on phones and tablets they come after the story and its
+  photos. Drop cap on the first paragraph. The main photo sits above the text; the other photos
+  are spread between paragraphs (never before the first or after the last). A story with two
+  or more photos ends with a photo strip (all photos, swipe or arrows) for readers who just want
+  to look through them. Any photo opens a full-screen viewer (arrows, swipe, Esc). A 3px gold
+  reading-progress line runs across the top.
 - **Titles are the links** and cover the whole card. No "Read more", no carousels, no coloured
   badges. Hover: a thin blue line draws under the title (link blue on paper, a lighter blue on
   the navy panel) and the photo lifts slightly (off with reduced motion). Blue is on trial;
