@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { newsDate, newsHref, newsSummary, type NewsStory } from '../../lib/news';
+
+/**
+ * One story in a list: photo, date (when known), title and summary. The title is the link (no
+ * "Read more"), and it stretches over the whole card so the photo is clickable too.
+ * - card: photo on top, for grids (homepage, news page).
+ * - feature: the newest story on the news page, photo beside the text on wide screens.
+ */
+interface Props {
+  story: NewsStory;
+  variant?: 'card' | 'feature';
+  headingLevel?: 'h2' | 'h3';
+  eager?: boolean;
+}
+const { story, variant = 'card', headingLevel: Heading = 'h3', eager = false } = Astro.props;
+const photo = story.data.photos[0];
+const date = newsDate(story);
+const feature = variant === 'feature';
+---
+
+<article class:list={['group relative grid content-start gap-5', feature && 'lg:grid-cols-9 lg:gap-x-8']}>
+  <div class:list={['overflow-hidden bg-paper-sunk', feature && 'lg:col-span-5']}>
+    <Image
+      src={photo.src}
+      alt=""
+      widths={feature ? [480, 800, 1200, 1600] : [400, 640, 960]}
+      sizes={
+        feature
+          ? '(min-width: 1024px) 45vw, 100vw'
+          : '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw'
+      }
+      loading={eager ? 'eager' : 'lazy'}
+      class="aspect-3/2 w-full object-cover"
+    />
+  </div>
+  <div class:list={[feature && 'lg:col-span-4 lg:self-center']}>
+    {date && <p class="label mb-2 text-ink-soft">{date}</p>}
+    <Heading class:list={['font-display font-normal', feature ? 'text-h3' : 'text-h4']}>
+      <a
+        href={newsHref(story)}
+        class="underline-offset-4 decoration-1 after:absolute after:inset-0 hover:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ink"
+      >
+        {story.data.title}
+      </a>
+    </Heading>
+    <p class:list={['mt-3 text-ink-soft', feature ? 'text-body' : 'text-small']}>{newsSummary(story)}</p>
+  </div>
+</article>

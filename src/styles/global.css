@@ -274,3 +274,20 @@
     transform: translateY(var(--reveal-travel));
   }
 }
+
+/* ── News story text (Markdown from src/content/news) ─────────────────────────────── */
+@layer components {
+  .news-body > * + * {
+    margin-top: 1.25em;
+  }
+  .news-body ul {
+    padding-left: 1.25em;
+    list-style: disc;
+  }
+  .news-body li + li {
+    margin-top: 0.4em;
+  }
+  .news-body li::marker {
+    color: var(--color-ink-soft);
+  }
+}

@@ -1,0 +1,38 @@
+---
+title: "Waste is More Than a Sanitation Problem—It's a Public Health Challenge"
+# 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
+order: 3
+# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+photos:
+  - src: ./photo-1.jpg
+    alt: 'A man carries a large sack past heaps of rubbish along a dirt road, with a housing block behind.'
+  - src: ./photo-2.jpg
+    alt: 'Cattle feed on a pile of mixed waste by a roadside, below power lines and a housing block.'
+  - src: ./photo-3.jpg
+    alt: 'A large heap of rubbish beside a dirt road, with a housing block and power lines behind.'
+---
+
+As Nigeria's cities continue to grow, managing the increasing volume of municipal waste is becoming one of our greatest urban challenges.
+
+While it is encouraging to see significant improvements in waste management across the heart of the nation's capital-Abuja, particularly within the city centre, many suburban communities in the Federal Capital Territory (FCT), still struggle with inadequate waste collection and disposal services. Limited road access, rapid population growth, and insufficient collection infrastructure continue to leave some neighbourhoods underserved.
+
+The result is visible: open dumpsites, indiscriminate waste disposal, and livestock scavenging on refuse—conditions that pose serious public health, environmental, and safety risks. Poorly managed waste contributes to the spread of infectious diseases, contaminates water sources, attracts disease vectors, and diminishes the quality of urban life.
+
+Addressing this challenge requires more than routine waste evacuation. The FCT needs an integrated waste management system that combines:
+
+- Strategic urban planning
+- Increased investment in waste infrastructure
+- Expanded Public-Private Partnerships (PPPs)
+- Community participation and behavioural change
+- Recycling and circular economy solutions
+- Data-driven planning that anticipates future population growth
+
+The PPP model has shown promising results but scaling it to underserved communities and bringing more private sector innovators into the ecosystem could significantly improve service delivery.
+
+Clean, healthy, and green cities are no longer aspirational—they are the global standard. Nigerian cities, particularly our vibrant capital city, must not be left behind.
+
+The call to action is clear: Government, development partners, the private sector, academia, and communities must work together to build cleaner, healthier, and more resilient cities for future generations.
+
+How is your organisation contributing to sustainable urban development and better waste management? We'd love to explore opportunities for collaboration.
+
+At Ayana Urban Health Initiative, we are developing simple, innovative solutions to complex public health challenges across Africa. We believe healthier cities begin with smarter urban systems and stronger partnerships.
