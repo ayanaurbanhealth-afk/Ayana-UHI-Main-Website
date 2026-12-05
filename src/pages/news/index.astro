@@ -19,10 +19,10 @@ const filters = newsTypes
       {/* The section label and rule sit on top of the title on every screen size, so the full width stays usable. */}
       <div>
         <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
-        <h1 id="news-title" class="mt-6 max-w-3xl font-display text-h2 font-normal">
+        <h1 id="news-title" class="mt-6 font-display text-h1 font-normal text-balance">
           {page.heading}
         </h1>
-        <p class="mt-5 text-ink-soft">{page.intro}</p>
+        <p class="mt-5 text-lede text-ink-soft">{page.intro}</p>
       </div>
 
       {lead && (
