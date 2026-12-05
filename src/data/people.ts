@@ -47,7 +47,7 @@ export const peoplePage = {
   description:
     'The team and Board of Trustees of Ayana Urban Health Initiative: public health, research and development specialists working across Africa.',
   label: 'Our people',
-  heading: 'Our people',
+  heading: 'Meet the team',
   // Already on the homepage (About); kept in one place.
   intro: about.paragraphs[2],
   jumpLabel: 'On this page',
