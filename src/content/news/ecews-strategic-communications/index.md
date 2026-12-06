@@ -1,11 +1,12 @@
 ---
-title: 'Our Approach to Strategic Communications Training'
+title: 'Strengthening Strategic Communications at ECEWS'
 # 1 = most recent. Sent by Ayana on 5 Dec 2026; text replaced with Ayana's revised document on 6 Dec 2026
-# (Our Approach to Strategic Communications Training). The page address stays the same so links keep working.
+# (Our Approach to Strategic Communications Training); the title stays as before (owner's choice).
 # The photos are from Ayana's strategic communications training with ECEWS.
 order: 1
 # Story type, shown in the details line and used by the news page filters.
 type: Engagement
+partner: 'ECEWS'
 # No place: the story doesn't state one.
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'The result is strategic communications training that is tailored, practical and grounded in organisational reality'
