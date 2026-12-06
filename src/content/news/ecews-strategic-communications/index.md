@@ -1,13 +1,14 @@
 ---
-title: 'Strengthening Strategic Communications at ECEWS'
-# 1 = most recent. Sent by Ayana on 5 Dec 2026 with the climate perspective; no date given.
+title: 'Our Approach to Strategic Communications Training'
+# 1 = most recent. Sent by Ayana on 5 Dec 2026; text replaced with Ayana's revised document on 6 Dec 2026
+# (Our Approach to Strategic Communications Training). The page address stays the same so links keep working.
+# The photos are from Ayana's strategic communications training with ECEWS.
 order: 1
 # Story type, shown in the details line and used by the news page filters.
 type: Engagement
-partner: 'ECEWS'
 # No place: the story doesn't state one.
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
-quote: 'It helped establish a foundation for a more cohesive, creative and results-focused ECEWS communications team'
+quote: 'The result is strategic communications training that is tailored, practical and grounded in organisational reality'
 # date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
 photos:
   - src: ./photo-1.jpg
@@ -32,25 +33,12 @@ photos:
     alt: 'Participants work at the conference table, writing and reviewing handouts.'
 ---
 
-## Overview
+At Ayana Urban Health Initiative (Ayana UHI), we recognise that effective strategic communication is not built through generic training. Every organisation operates within a distinct environment, with its own priorities, audiences, partnerships, systems and communication challenges. Our approach therefore begins with understanding the organisation and designing each workshop around what participants need to do differently and better after the training.
 
-Ayana Urban Health Initiative delivered a two-day strategic communications training for the Excellence Community Education Welfare Scheme (ECEWS) communications team. The engagement aimed to align communications practice with ECEWS' mission and vision, strengthen collaboration across project workstreams, and improve the quality and impact of internal and external communications. The programme combined presentations, interactive discussions, group exercises and case studies, with particular attention to storytelling, audience-centred messaging, team cohesion and strategic planning.
+We use a needs-led and participatory approach, drawing on existing strategies, previous assessments, communication practices and identified capacity gaps to shape the learning agenda. Workshops combine strategic reflection with practical application, helping teams strengthen communication planning, internal coordination, audience and donor engagement, brand positioning, storytelling, digital and multimedia communication, and the measurement of communication results.
 
-## Key results and learning
+Our workshops are deliberately hands-on and output focused. Rather than relying primarily on presentations, participants work with real organisational priorities and programme experiences through facilitated discussions, exercises, peer learning and practical working sessions. This can include developing audience-specific messaging, refining communication strategies, strengthening workflows and approval processes, creating impact stories, defining communication KPIs, mapping team capabilities, and establishing clearer roles and ways of working.
 
-- Participants strengthened their understanding of how strategic communications supports organizational goals in health, education and economic strengthening.
-- A participatory SWOT analysis identified strong talent, leadership support and innovation, alongside the need to finalise the communications strategy, improve team coordination and increase field engagement.
-- The team recognised the value of human-centred storytelling, beneficiary voices and the 5Ws and 1H framework for communicating programme impact.
-- Peer newsletter reviews highlighted the importance of accessible language, strong visual design, testimonials, infographics, video and clearer evidence of results.
-- The workshop reinforced a shared identity across staff supporting CDC-funded SPEED, USAID-funded ACE-5 and other projects.
+We also view training as part of a longer capacity-strengthening journey. Workshops are designed to translate learning into action, with teams developing practical tools, agreed priorities and time-bound action plans that can be applied immediately. Where appropriate, this is complemented by follow-up coaching and advisory support to reinforce learning, address emerging challenges and sustain progress.
 
-## Priority actions identified
-
-- Establish a shared communications email account and regular team meetings to support collaboration across projects.
-- Develop a content calendar with country and field teams to plan timely stories, events and campaigns.
-- Prioritise impact-focused, human-centred stories in the newsletter while using social media for activity and process updates.
-- Improve newsletter print quality and visual presentation, and make greater use of high-quality images and multimedia formats.
-- Continue tracking website traffic, social-media engagement, media coverage and stakeholder feedback to guide improvement.
-- Provide periodic follow-up training and use pre- and post-training assessments to measure learning and application.
-
-This assignment demonstrates Ayana UHI’s capacity to design and facilitate practical, participatory learning that connects organisational strategy with day-to-day communications practice. It helped establish a foundation for a more cohesive, creative and results-focused ECEWS communications team, with clearer approaches to documenting impact, engaging stakeholders and strengthening organizational visibility.
+The result is strategic communications training that is tailored, practical and grounded in organisational reality, strengthening not only individual skills but also the systems, collaboration and shared direction organisations need to communicate more strategically and demonstrate their impact.
