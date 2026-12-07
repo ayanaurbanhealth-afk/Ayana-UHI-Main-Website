@@ -6,16 +6,11 @@ import Field from '../../components/ui/Field.astro';
 import Sidenote from '../../components/ui/Sidenote.astro';
 import { contactPage as page } from '../../data/contact';
 import { site } from '../../data/site';
+import { contactChannels } from '../../lib/contact-channels';
 
 const { fields } = page;
 const directIntro = site.emailConfirmed ? page.introDirect : page.introPhone;
-
-// Phone first; email only once the mailbox is confirmed.
-const channels = [
-  { label: page.phoneLabel, value: site.phone, href: site.phoneHref },
-  ...(site.emailConfirmed ? [{ label: page.emailLabel, value: site.email, href: site.emailHref }] : []),
-  { label: site.linkedin.label, value: site.name, href: site.linkedin.href },
-];
+const channels = contactChannels({ phone: page.phoneLabel, email: page.emailLabel });
 ---
 
 <Layout title={page.title} description={page.description}>

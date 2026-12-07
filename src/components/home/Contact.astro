@@ -3,15 +3,9 @@ import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
 import { contact } from '../../data/home';
 import { site } from '../../data/site';
+import { contactChannels } from '../../lib/contact-channels';
 
-// Phone first. Email appears once the mailbox is confirmed (site.emailConfirmed).
-const channels = [
-  { label: contact.channels.phone, value: site.phone, href: site.phoneHref },
-  ...(site.emailConfirmed
-    ? [{ label: contact.channels.email, value: site.email, href: site.emailHref }]
-    : []),
-  { label: site.linkedin.label, value: site.name, href: site.linkedin.href },
-];
+const channels = contactChannels(contact.channels);
 ---
 
 <Section id="contact" intro={contact.intro} tone="sunk">
