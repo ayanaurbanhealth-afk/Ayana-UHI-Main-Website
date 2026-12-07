@@ -36,25 +36,23 @@ export const aboutSections = {
   values: {
     id: 'values',
     title: 'Our values',
-    // DUMMY TEXT. Owner decision, 7 Dec 2026: placeholders until Ayana supplies its values.
-    // Replace every item before this goes live.
-    placeholder: true,
+    // Ayana's "Value Proposition" document ("Our Values"), 7 Dec 2026, word for word.
     items: [
       {
-        title: 'Value one',
-        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+        title: 'Equity',
+        text: 'We put people and communities at the heart of our work, advancing fair access to better health and wellbeing.',
       },
       {
-        title: 'Value two',
-        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+        title: 'Partnership',
+        text: 'We work with, not for, organisations and communities, building trusted relationships that strengthen local leadership and sustainable change.',
       },
       {
-        title: 'Value three',
-        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+        title: 'Innovation',
+        text: 'We turn evidence, learning and local insight into practical solutions for complex public health challenges.',
       },
       {
-        title: 'Value four',
-        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+        title: 'Excellence',
+        text: 'We bring technical rigour, integrity and accountability to our work, with a commitment to results that make a lasting difference.',
       },
     ],
   },
@@ -72,9 +70,11 @@ export const aboutSections = {
   whyAyana: {
     id: 'why-ayana',
     title: 'Why Ayana',
-    // Organisational profile, p.4 ("Value Proposition"), word for word.
+    // Ayana's "Value Proposition" document, 7 Dec 2026, word for word. (Replaces the older profile
+    // p.4 wording, which also named the Gates Foundation.)
     paragraphs: [
-      'Ayana UHI offers a strong African-led platform for designing, strengthening and scaling practical public health solutions. The organisation combines deep contextual knowledge, technical excellence, trusted stakeholder relationships and a commitment to evidence-informed decision-making. Ayana UHI is well positioned to support high-impact initiatives funded by leading global health donors, including the Gates Foundation, particularly in primary health care, health equity, community systems, implementation support, learning and health systems strengthening.',
+      'Ayana UHI offers a strong African-led platform for designing, strengthening and scaling practical public health solutions. Ayana combines deep contextual knowledge, technical excellence, trusted stakeholder relationships and a commitment to evidence-informed decision-making.',
+      'Ayana UHI is well positioned to support high-impact initiatives funded by leading global health donors, particularly in primary health care, health equity, community systems, implementation support, learning and health systems strengthening.',
     ],
   },
   governance: {

@@ -69,12 +69,6 @@ const bodyClass = 'min-w-0 lg:col-span-9';
           {s.values.title}
         </h2>
         <div class={bodyClass}>
-          {/* Dummy text until Ayana supplies its values: framed with a dashed line so it can't be missed. */}
-          {s.values.placeholder && (
-            <p class="mb-6 border border-dashed border-field px-4 py-3 text-small text-ink-soft">
-              Placeholder: dummy text until Ayana supplies its values.
-            </p>
-          )}
           <dl class="grid gap-x-8 md:grid-cols-2">
             {s.values.items.map((value) => (
               <div class="border-t border-rule py-5">
@@ -112,7 +106,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
         <h2 id="why-ayana-title" class={nameClass}>
           {s.whyAyana.title}
         </h2>
-        <div class={bodyClass}>
+        <div class:list={[bodyClass, 'space-y-5']}>
           {s.whyAyana.paragraphs.map((paragraph) => (
             <p class="max-w-measure text-lede">{paragraph}</p>
           ))}
