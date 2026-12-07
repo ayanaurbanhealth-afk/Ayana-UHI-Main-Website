@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import type { NewsPhoto } from '../../lib/news';
+
+/**
+ * All of a story's photos in one scrolling strip at the end, for readers who just want to look
+ * through them. Each opens the photo viewer. The arrows are run by initCarousel (scripts/news-story.ts).
+ */
+interface Props {
+  photos: NewsPhoto[];
+}
+const { photos } = Astro.props;
+---
+
+<section aria-labelledby="photos-title" class="lg:col-span-9 lg:col-start-4" data-carousel>
+  <div class="flex items-end justify-between gap-4 border-t border-ink pt-3">
+    <h2 id="photos-title" class="label text-ink-soft">
+      Photos <span class="ml-1 font-normal">{photos.length}</span>
+    </h2>
+    <div class="flex gap-2" data-carousel-controls hidden>
+      <button type="button" class="carousel-button" data-carousel-prev aria-label="Previous photos">
+        <Icon name="arrowLeft" size={18} />
+      </button>
+      <button type="button" class="carousel-button" data-carousel-next aria-label="Next photos">
+        <Icon name="arrowRight" size={18} />
+      </button>
+    </div>
+  </div>
+  <ul class="carousel-track mt-5" data-carousel-track>
+    {photos.map((photo, index) => (
+      <li class="carousel-item">
+        <button
+          type="button"
+          class="photo-open block h-full w-full cursor-zoom-in"
+          data-viewer-open={String(index)}
+          aria-label={`View photo ${index + 1} of ${photos.length} full screen: ${photo.alt}`}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[320, 640, 960]}
+            sizes="(min-width: 1024px) 22rem, 75vw"
+            class="h-full w-full object-cover"
+          />
+        </button>
+      </li>
+    ))}
+  </ul>
+</section>

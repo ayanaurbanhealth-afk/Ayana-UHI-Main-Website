@@ -1,0 +1,41 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import type { NewsPhoto } from '../../lib/news';
+
+/**
+ * The full-screen photo viewer (a <dialog>), opened by any [data-viewer-open] button on the page.
+ * It carries large versions of the photos; initPhotoViewer (scripts/news-story.ts) runs it.
+ */
+interface Props {
+  photos: NewsPhoto[];
+}
+const { photos } = Astro.props;
+
+const viewerPhotos = await Promise.all(
+  photos.map(async (photo) => {
+    const large = await getImage({ src: photo.src, width: Math.min(1800, photo.src.width), format: 'webp' });
+    return { src: large.src, alt: photo.alt, caption: photo.caption ?? '' };
+  }),
+);
+---
+
+<dialog class="photo-viewer" aria-label="Photo viewer" data-viewer data-photos={JSON.stringify(viewerPhotos)}>
+  <div class="photo-viewer__frame">
+    <img alt="" data-viewer-image />
+    <div class="photo-viewer__bar">
+      <p class="text-small" aria-live="polite" data-viewer-count></p>
+      <div class="flex gap-2">
+        <button type="button" class="photo-viewer__button" data-viewer-prev aria-label="Previous photo">
+          <Icon name="arrowLeft" size={20} />
+        </button>
+        <button type="button" class="photo-viewer__button" data-viewer-next aria-label="Next photo">
+          <Icon name="arrowRight" size={20} />
+        </button>
+        <button type="button" class="photo-viewer__button" data-viewer-close aria-label="Close photo viewer">
+          <Icon name="close" size={20} />
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>

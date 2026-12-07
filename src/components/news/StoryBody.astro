@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import {
+  bodyPhotoIndexes,
+  isPortrait,
+  newsQuote,
+  photoPlacement,
+  storyBlocks,
+  type NewsStory,
+} from '../../lib/news';
+
+/**
+ * The story text, with the extra photos placed between its paragraphs so they flow with the story
+ * (see photoPlacement in lib/news.ts). On phones and tablets the pulled quote floats in the text.
+ */
+interface Props {
+  story: NewsStory;
+}
+const { story } = Astro.props;
+const { Content } = await render(story);
+const { photos } = story.data;
+const [, ...gallery] = photos;
+const quote = newsQuote(story);
+const blocks = storyBlocks(story);
+const placement = photoPlacement(
+  blocks,
+  bodyPhotoIndexes(story),
+  story.data.openingWithoutPhotos,
+  story.data.firstBodyPhotoAfterBlock,
+);
+---
+
+<div class="news-body news-body--lead max-w-measure lg:col-span-9 lg:col-start-4">
+  {quote && (
+    <blockquote class="float-quote border-l-2 border-gold pl-4 font-display text-h4 italic lg:hidden">
+      <p>“{quote}”</p>
+    </blockquote>
+  )}
+  {blocks.length ? (
+    blocks.map((block, index) => (
+      <>
+        <Fragment set:html={block} />
+        {(placement.get(index) ?? []).map((photoIndex) => {
+          const photo = gallery[photoIndex];
+          const viewerIndex = photoIndex + 1;
+          // Tall phone photos are capped at most of the screen height, so they don't
+          // push the text a whole screen away.
+          const tall = isPortrait(photo);
+          return (
+            <figure class="story-photo">
+              <button
+                type="button"
+                class:list={['photo-open block cursor-zoom-in', tall ? 'w-fit' : 'w-full']}
+                data-viewer-open={String(viewerIndex)}
+                aria-label={`View photo ${viewerIndex + 1} of ${photos.length} full screen: ${photo.alt}`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 1024px) 40rem, 100vw"
+                  class:list={[tall ? 'max-h-[75vh] w-auto' : 'w-full']}
+                />
+              </button>
+              {photo.caption && (
+                <figcaption class="mt-2 text-small text-ink-soft">{photo.caption}</figcaption>
+              )}
+            </figure>
+          );
+        })}
+      </>
+    ))
+  ) : (
+    <Content />
+  )}
+</div>

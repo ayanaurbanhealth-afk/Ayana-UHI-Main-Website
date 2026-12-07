@@ -1,0 +1,44 @@
+---
+import ShareLinks from './ShareLinks.astro';
+import { newsDate, newsQuote, type NewsStory } from '../../lib/news';
+
+/**
+ * The story's "At a glance" panel: type, partner, place and date, then (on desktop) the pulled quote
+ * and share links. Beside the story on desktop (sticky), under the title on phones.
+ */
+interface Props {
+  story: NewsStory;
+  pageUrl: string;
+}
+const { story, pageUrl } = Astro.props;
+const { type, partner, place } = story.data;
+const quote = newsQuote(story);
+const glance = [
+  { term: 'Type', detail: type },
+  { term: 'Partner', detail: partner },
+  { term: 'Place', detail: place },
+  { term: 'Date', detail: newsDate(story) },
+].filter((row): row is { term: string; detail: string } => Boolean(row.detail));
+---
+
+<aside aria-label="At a glance" class="lg:col-span-3 lg:col-start-1 lg:row-span-5 lg:row-start-2">
+  <div class="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
+    <p class="label border-t border-ink pt-3 text-ink-soft">At a glance</p>
+    <dl class="mt-2 grid grid-cols-2 gap-x-6 text-small lg:grid-cols-1">
+      {glance.map((row) => (
+        <div class="border-b border-rule py-2.5">
+          <dt class="text-caption text-ink-soft">{row.term}</dt>
+          <dd class="font-medium">{row.detail}</dd>
+        </div>
+      ))}
+    </dl>
+
+    {quote && (
+      <blockquote class="mt-8 hidden border-l-2 border-gold pl-4 font-display text-h4 italic lg:block">
+        <p>“{quote}”</p>
+      </blockquote>
+    )}
+
+    <ShareLinks title={story.data.title} pageUrl={pageUrl} stacked class="mt-8 hidden lg:block" />
+  </div>
+</aside>

@@ -1,6 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type NewsStory = CollectionEntry<'news'>;
+export type NewsPhoto = NewsStory['data']['photos'][number];
+
+/** A photo taller than it is wide, such as a phone photo held upright. */
+export const isPortrait = (photo: NewsPhoto) => photo.src.height > photo.src.width;
 
 /** Dated stories first, newest to oldest. Editorial order breaks ties and orders undated stories. */
 export async function getNews(): Promise<NewsStory[]> {
@@ -79,6 +83,22 @@ export function storyBlocks(story: NewsStory): string[] {
     .split(/\n(?=<(?:p|ul|ol|h[1-6]|blockquote|figure|hr|table)\b)/)
     .map((block) => block.trim())
     .filter(Boolean);
+}
+
+/**
+ * The extra photos (after the cover) allowed in the story text, as indexes into that list: all of
+ * them, only the tall or only the wide ones, or none, when the story sets `bodyPhotos`.
+ */
+export function bodyPhotoIndexes(story: NewsStory): number[] {
+  const [, ...extra] = story.data.photos;
+  const choice = story.data.bodyPhotos;
+  if (choice === 'none') return [];
+  return extra
+    .map((photo, index) => ({ photo, index }))
+    .filter(({ photo }) =>
+      choice === 'portrait' ? isPortrait(photo) : choice === 'landscape' ? !isPortrait(photo) : true,
+    )
+    .map(({ index }) => index);
 }
 
 /**

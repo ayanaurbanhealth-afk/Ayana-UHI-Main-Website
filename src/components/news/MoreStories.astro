@@ -1,0 +1,33 @@
+---
+import Button from '../ui/Button.astro';
+import NewsDetails from './NewsDetails.astro';
+import { newsPage as page } from '../../data/news';
+import { newsHref, type NewsStory } from '../../lib/news';
+
+/** The "more stories" list at the end of a story, with a link to all news. */
+interface Props {
+  stories: NewsStory[];
+}
+const { stories } = Astro.props;
+---
+
+<nav aria-labelledby="more-title" class="lg:col-span-9 lg:col-start-4">
+  <h2 id="more-title" class="label border-t border-ink pt-3 text-ink-soft">
+    {page.moreStories}
+  </h2>
+  <ul class="mt-2">
+    {stories.map((other) => (
+      <li class="news-card relative border-b border-rule py-5">
+        <NewsDetails story={other} class="mb-2" />
+        <a href={newsHref(other)} class="news-title-link font-display text-h4 after:absolute after:inset-0">
+          {other.data.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-8">
+    <Button href="/news/" variant="quiet">
+      {page.allNews}
+    </Button>
+  </div>
+</nav>

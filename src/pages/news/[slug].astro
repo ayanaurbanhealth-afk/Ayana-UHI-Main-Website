@@ -1,27 +1,21 @@
 ---
-import TextLink from '../../components/ui/TextLink.astro';
-import { Image, getImage } from 'astro:assets';
-import ShareLinks from '../../components/news/ShareLinks.astro';
-import { render } from 'astro:content';
+// One page per news story. The parts live in src/components/news/: StoryGlance (side panel),
+// StoryCover, StoryBody (text with photos), PhotoStrip, MoreStories and PhotoViewer.
+import { getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
-import Icon from '../../components/ui/Icon.astro';
+import TextLink from '../../components/ui/TextLink.astro';
+import MoreStories from '../../components/news/MoreStories.astro';
 import NewsDetails from '../../components/news/NewsDetails.astro';
+import PhotoStrip from '../../components/news/PhotoStrip.astro';
+import PhotoViewer from '../../components/news/PhotoViewer.astro';
+import ShareLinks from '../../components/news/ShareLinks.astro';
+import StoryBody from '../../components/news/StoryBody.astro';
+import StoryCover from '../../components/news/StoryCover.astro';
+import StoryGlance from '../../components/news/StoryGlance.astro';
 import { newsPage as page } from '../../data/news';
-import { site } from '../../data/site';
-import { assetUrl } from '../../lib/asset-url';
 import { pageTitle } from '../../lib/page-title';
-import {
-  getNews,
-  newsDate,
-  newsHref,
-  newsQuote,
-  newsSummary,
-  photoPlacement,
-  storyBlocks,
-  type NewsStory,
-} from '../../lib/news';
+import { getNews, newsHref, newsSummary, type NewsStory } from '../../lib/news';
 
 export async function getStaticPaths() {
   const stories = await getNews();
@@ -33,31 +27,11 @@ interface Props {
   stories: NewsStory[];
 }
 const { story, stories } = Astro.props;
-const { Content } = await render(story);
-const { photos, type, partner, place } = story.data;
-const [cover, ...gallery] = photos;
-const date = newsDate(story);
-const quote = newsQuote(story);
+const { photos } = story.data;
 // Articles may have no photo: then there is no cover, no photo viewer and the default link preview.
-const coverIsPortrait = cover ? cover.src.height > cover.src.width : false;
-// The extra photos sit between paragraphs so they flow with the story.
-const blocks = storyBlocks(story);
-// A story can keep its opening text free of photos, or show only its tall or only its wide
-// photos in the text.
-const bodyPhotos = (story.data.bodyPhotos === 'none' ? [] : gallery)
-  .map((photo, index) => ({ photo, index }))
-  .filter(({ photo }) => {
-    const tall = photo.src.height > photo.src.width;
-    return story.data.bodyPhotos === 'portrait' ? tall : story.data.bodyPhotos === 'landscape' ? !tall : true;
-  })
-  .map(({ index }) => index);
-const placement = photoPlacement(
-  blocks,
-  bodyPhotos,
-  story.data.openingWithoutPhotos,
-  story.data.firstBodyPhotoAfterBlock,
-);
+const cover = photos[0];
 const more = stories.filter((other) => other.id !== story.id).slice(0, 3);
+const pageUrl = new URL(newsHref(story), Astro.site).toString();
 
 // Link preview for WhatsApp, LinkedIn and X: the story's main photo as a JPEG.
 const preview = cover ? await getImage({ src: cover.src, width: 1200, format: 'jpg' }) : undefined;
@@ -70,22 +44,6 @@ const previewImage =
         alt: cover.alt,
       }
     : undefined;
-
-// Large versions for the photo viewer.
-const viewerPhotos = await Promise.all(
-  photos.map(async (photo) => {
-    const large = await getImage({ src: photo.src, width: Math.min(1800, photo.src.width), format: 'webp' });
-    return { src: large.src, alt: photo.alt, caption: photo.caption ?? '' };
-  }),
-);
-
-const pageUrl = new URL(newsHref(story), Astro.site).toString();
-const glance = [
-  { term: 'Type', detail: type },
-  { term: 'Partner', detail: partner },
-  { term: 'Place', detail: place },
-  { term: 'Date', detail: date },
-].filter((row): row is { term: string; detail: string } => Boolean(row.detail));
 ---
 
 <Layout title={pageTitle(story.data.title)} description={newsSummary(story, 160)} image={previewImage}>
@@ -114,204 +72,17 @@ const glance = [
           </dl>
         )}
       </header>
-      {/* At a glance: beside the story on desktop (sticky), under the title on phones. */}
-      <aside aria-label="At a glance" class="lg:col-span-3 lg:col-start-1 lg:row-span-5 lg:row-start-2">
-        <div class="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
-          <p class="label border-t border-ink pt-3 text-ink-soft">At a glance</p>
-          <dl class="mt-2 grid grid-cols-2 gap-x-6 text-small lg:grid-cols-1">
-            {glance.map((row) => (
-              <div class="border-b border-rule py-2.5">
-                <dt class="text-caption text-ink-soft">{row.term}</dt>
-                <dd class="font-medium">{row.detail}</dd>
-              </div>
-            ))}
-          </dl>
-
-          {quote && (
-            <blockquote class="mt-8 hidden border-l-2 border-gold pl-4 font-display text-h4 italic lg:block">
-              <p>“{quote}”</p>
-            </blockquote>
-          )}
-
-          <ShareLinks title={story.data.title} pageUrl={pageUrl} stacked class="mt-8 hidden lg:block" />
-        </div>
-      </aside>
-      {cover && (
-        <figure class:list={['lg:col-span-9 lg:col-start-4', coverIsPortrait && 'max-w-lg']}>
-          <button
-            type="button"
-            class="photo-open group block w-full cursor-zoom-in"
-            data-viewer-open="0"
-            aria-label={`View photo 1 of ${photos.length} full screen: ${cover.alt}`}
-          >
-            <Image
-              src={cover.src}
-              alt={cover.alt}
-              widths={[480, 800, 1200, 1600]}
-              sizes={coverIsPortrait ? '(min-width: 640px) 32rem, 100vw' : '(min-width: 1024px) 70vw, 100vw'}
-              loading="eager"
-              class="w-full"
-            />
-          </button>
-          {cover.caption && <figcaption class="mt-3 text-small text-ink-soft">{cover.caption}</figcaption>}
-        </figure>
-      )}
-      {/* No cover photo (articles may have none): the Ayana logo on a white panel takes its place. */}
-      {!cover && (
-        <div class="grid aspect-[2/1] place-items-center bg-surface lg:col-span-9 lg:col-start-4">
-          <img
-            src={assetUrl(site.logo.onLight)}
-            alt={site.name}
-            width="550"
-            height="150"
-            class="w-3/5 max-w-md"
-          />
-        </div>
-      )}
-
-      <div class="news-body news-body--lead max-w-measure lg:col-span-9 lg:col-start-4">
-        {quote && (
-          <blockquote class="float-quote border-l-2 border-gold pl-4 font-display text-h4 italic lg:hidden">
-            <p>“{quote}”</p>
-          </blockquote>
-        )}
-        {blocks.length ? (
-          blocks.map((block, index) => (
-            <>
-              <Fragment set:html={block} />
-              {(placement.get(index) ?? []).map((photoIndex) => {
-                const photo = gallery[photoIndex];
-                const viewerIndex = photoIndex + 1;
-                // Tall phone photos are capped at most of the screen height, so they don't
-                // push the text a whole screen away.
-                const tall = photo.src.height > photo.src.width;
-                return (
-                  <figure class="story-photo">
-                    <button
-                      type="button"
-                      class:list={['photo-open block cursor-zoom-in', tall ? 'w-fit' : 'w-full']}
-                      data-viewer-open={String(viewerIndex)}
-                      aria-label={`View photo ${viewerIndex + 1} of ${photos.length} full screen: ${photo.alt}`}
-                    >
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        widths={[480, 800, 1200]}
-                        sizes="(min-width: 1024px) 40rem, 100vw"
-                        class:list={[tall ? 'max-h-[75vh] w-auto' : 'w-full']}
-                      />
-                    </button>
-                    {photo.caption && (
-                      <figcaption class="mt-2 text-small text-ink-soft">{photo.caption}</figcaption>
-                    )}
-                  </figure>
-                );
-              })}
-            </>
-          ))
-        ) : (
-          <Content />
-        )}
-      </div>
-      {/* All the photos in one strip at the end, for readers who just want to look through them. */}
-      {photos.length > 1 && (
-        <section aria-labelledby="photos-title" class="lg:col-span-9 lg:col-start-4" data-carousel>
-          <div class="flex items-end justify-between gap-4 border-t border-ink pt-3">
-            <h2 id="photos-title" class="label text-ink-soft">
-              Photos <span class="ml-1 font-normal">{photos.length}</span>
-            </h2>
-            <div class="flex gap-2" data-carousel-controls hidden>
-              <button type="button" class="carousel-button" data-carousel-prev aria-label="Previous photos">
-                <Icon name="arrowLeft" size={18} />
-              </button>
-              <button type="button" class="carousel-button" data-carousel-next aria-label="Next photos">
-                <Icon name="arrowRight" size={18} />
-              </button>
-            </div>
-          </div>
-          <ul class="carousel-track mt-5" data-carousel-track>
-            {photos.map((photo, index) => (
-              <li class="carousel-item">
-                <button
-                  type="button"
-                  class="photo-open block h-full w-full cursor-zoom-in"
-                  data-viewer-open={String(index)}
-                  aria-label={`View photo ${index + 1} of ${photos.length} full screen: ${photo.alt}`}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    widths={[320, 640, 960]}
-                    sizes="(min-width: 1024px) 22rem, 75vw"
-                    class="h-full w-full object-cover"
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <StoryGlance story={story} pageUrl={pageUrl} />
+      <StoryCover cover={cover} photoCount={photos.length} />
+      <StoryBody story={story} />
+      {photos.length > 1 && <PhotoStrip photos={photos} />}
       {/* Phones and tablets: share links after the story and its photos. On desktop they sit in the side panel. */}
       <ShareLinks title={story.data.title} pageUrl={pageUrl} ruled class="lg:hidden" />
-      {more.length > 0 && (
-        <nav aria-labelledby="more-title" class="lg:col-span-9 lg:col-start-4">
-          <h2 id="more-title" class="label border-t border-ink pt-3 text-ink-soft">
-            {page.moreStories}
-          </h2>
-          <ul class="mt-2">
-            {more.map((other) => (
-              <li class="news-card relative border-b border-rule py-5">
-                <NewsDetails story={other} class="mb-2" />
-                <a
-                  href={newsHref(other)}
-                  class="news-title-link font-display text-h4 after:absolute after:inset-0"
-                >
-                  {other.data.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="mt-8">
-            <Button href="/news/" variant="quiet">
-              {page.allNews}
-            </Button>
-          </div>
-        </nav>
-      )}
+      {more.length > 0 && <MoreStories stories={more} />}
     </Container>
   </article>
 
-  {photos.length > 0 && (
-    <dialog
-      class="photo-viewer"
-      aria-label="Photo viewer"
-      data-viewer
-      data-photos={JSON.stringify(viewerPhotos)}
-    >
-      <div class="photo-viewer__frame">
-        <img alt="" data-viewer-image />
-        <div class="photo-viewer__bar">
-          <p class="text-small" aria-live="polite" data-viewer-count></p>
-          <div class="flex gap-2">
-            <button type="button" class="photo-viewer__button" data-viewer-prev aria-label="Previous photo">
-              <Icon name="arrowLeft" size={20} />
-            </button>
-            <button type="button" class="photo-viewer__button" data-viewer-next aria-label="Next photo">
-              <Icon name="arrowRight" size={20} />
-            </button>
-            <button
-              type="button"
-              class="photo-viewer__button"
-              data-viewer-close
-              aria-label="Close photo viewer"
-            >
-              <Icon name="close" size={20} />
-            </button>
-          </div>
-        </div>
-      </div>
-    </dialog>
-  )}
+  {photos.length > 0 && <PhotoViewer photos={photos} />}
 </Layout>
 
 <script>
