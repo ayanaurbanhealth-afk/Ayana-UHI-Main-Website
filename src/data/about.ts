@@ -9,7 +9,7 @@ export const aboutPage = {
   // Organisational profile, p.1 ("About us"), first sentence.
   description:
     'Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja, Nigeria.',
-  label: 'About',
+  label: 'About us',
   heading: 'About Ayana',
   // Ayana's own introduction, already on the homepage.
   intro: about.paragraphs[0],
