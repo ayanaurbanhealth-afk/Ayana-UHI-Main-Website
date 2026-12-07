@@ -3,10 +3,10 @@
 // same text, it is taken from home.ts so both places always match.
 import type { IconName } from '../components/ui/icons';
 import { about, figures, team } from './home';
-import { site } from './site';
+import { pageTitle } from '../lib/page-title';
 
 export const aboutPage = {
-  title: `About | ${site.name}`,
+  title: pageTitle('About'),
   // Organisational profile, p.1 ("About us"), first sentence.
   description:
     'Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja, Nigeria.',

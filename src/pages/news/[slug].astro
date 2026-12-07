@@ -10,6 +10,7 @@ import NewsDetails from '../../components/news/NewsDetails.astro';
 import { newsPage as page } from '../../data/news';
 import { site } from '../../data/site';
 import { assetUrl } from '../../lib/asset-url';
+import { pageTitle } from '../../lib/page-title';
 import {
   getNews,
   newsDate,
@@ -86,11 +87,7 @@ const glance = [
 ].filter((row): row is { term: string; detail: string } => Boolean(row.detail));
 ---
 
-<Layout
-  title={`${story.data.title} | Ayana Urban Health Initiative`}
-  description={newsSummary(story, 160)}
-  image={previewImage}
->
+<Layout title={pageTitle(story.data.title)} description={newsSummary(story, 160)} image={previewImage}>
   <div class="reading-progress" aria-hidden="true" data-reading-progress></div>
 
   <article aria-labelledby="story-title" class="pt-10 pb-section sm:pt-16" data-story>

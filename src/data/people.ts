@@ -18,6 +18,7 @@ import chiomaNwuba from '../assets/board/chioma-nwuba.png';
 import ugochukwuIfesi from '../assets/board/ugochukwu-ifesi.jpg';
 import andyEyo from '../assets/board/andy-eyo.png';
 import nwokediAustinNdulue from '../assets/board/nwokedi-austin-ndulue.png';
+import { pageTitle } from '../lib/page-title';
 import { about, team } from './home';
 
 export interface Person {
@@ -43,7 +44,7 @@ export interface PeopleSection {
 }
 
 export const peoplePage = {
-  title: 'Our people | Ayana Urban Health Initiative',
+  title: pageTitle('Our people'),
   description:
     'The team and Board of Trustees of Ayana Urban Health Initiative: public health, research and development specialists working across Africa.',
   label: 'Our people',

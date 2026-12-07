@@ -1,6 +1,8 @@
 // Copy for the news pages. Heading and introduction are Ayana's own words (Stories of Change, Dec 2026).
+import { pageTitle } from '../lib/page-title';
+
 export const newsPage = {
-  title: 'News and articles | Ayana Urban Health Initiative',
+  title: pageTitle('News and articles'),
   label: 'News and articles',
   heading: 'News stories that inspire change',
   tagline: 'Transforming ideas into impact.',

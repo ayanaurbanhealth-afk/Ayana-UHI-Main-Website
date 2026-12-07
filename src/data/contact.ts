@@ -1,10 +1,11 @@
 // Copy for the contact page (/contact/). Edit text here, not in the page.
 import { contact } from './home';
+import { pageTitle } from '../lib/page-title';
 import { site } from './site';
 import type { SelectOption } from './types';
 
 export const contactPage = {
-  title: `Contact | ${site.name}`,
+  title: pageTitle('Contact'),
   description: `Contact ${site.short} in ${site.address.country} about a health programme, proposal or evaluation.`,
   label: 'Contact',
   // Owner request, 7 Dec 2026: every contact section uses the exact same heading and text, so they
