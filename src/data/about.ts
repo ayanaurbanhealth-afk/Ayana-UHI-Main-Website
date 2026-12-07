@@ -69,7 +69,7 @@ export const aboutSections = {
   },
   whyAyana: {
     id: 'why-ayana',
-    title: 'Why Ayana',
+    title: 'Why partner with us',
     // Ayana's "Value Proposition" document, 7 Dec 2026, word for word. (Replaces the older profile
     // p.4 wording, which also named the Gates Foundation.)
     paragraphs: [
