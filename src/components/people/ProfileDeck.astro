@@ -9,7 +9,8 @@ import { initials, type Person } from '../../data/people';
  * Wider screens: the cards overlap in a row, each showing a strip of itself behind the next.
  * Pointing at, tapping or tabbing to a card brings it to the front.
  * Phones: the cards sit in a pile, the next two peeking out below the top one. Swipe the top card
- * away (left for the next person, right for the previous one) to show the next.
+ * either way and it slides out and tucks in at the back; the previous arrow brings the back card
+ * to the top.
  * Both: the arrow buttons and the arrow keys step through the deck; it loops at the end.
  */
 interface Props {
@@ -165,6 +166,11 @@ const { people, label } = Astro.props;
     pointer-events: none;
   }
 
+  /* A card on its way to or from the back of the pile stays visible while it moves. */
+  .deck-card[data-tucking] {
+    opacity: 1;
+  }
+
   .deck-card:not([data-active]) .deck-face {
     filter: saturate(0.75) brightness(0.9);
   }
@@ -239,22 +245,60 @@ const { people, label } = Astro.props;
       if (count) count.textContent = `${active + 1} of ${n}`;
     };
 
-    // Phones: the top card flies off to one side, then the pile moves up.
-    // direction -1 = thrown left (next person), 1 = thrown right (previous person).
-    const throwCard = (direction: number) => {
-      const face = faces[active]!;
-      const next = active - direction;
-      if (stacked.matches || reducedMotion.matches) return show(next);
-      face.removeAttribute('data-dragging');
-      face.style.transform = `translateX(${direction * 130}%) rotate(${direction * 14}deg)`;
-      face.style.opacity = '0';
+    // Phones: cards move like a real pile. "Next" slides the top card out to one side and tucks
+    // it in at the back; "previous" slides the back card out and lays it on top.
+    const OUT = 340; // ms, sliding out (gentle start and finish)
+    const IN = 520; // ms, settling into place
+    const slideOut = 'cubic-bezier(0.45, 0, 0.55, 1)';
+    const settle = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const aside = (direction: number) => `translateX(${direction * 108}%) rotate(${direction * 5}deg)`;
+    let moving = false;
+    const finish = (card: HTMLElement, face: HTMLElement) => {
       window.setTimeout(() => {
-        face.setAttribute('data-dragging', '');
+        card.removeAttribute('data-tucking');
+        face.style.transition = '';
+        moving = false;
+      }, IN);
+    };
+
+    // direction -1 = out to the left, 1 = out to the right.
+    const sendToBack = (direction: number) => {
+      if (stacked.matches || reducedMotion.matches) return show(active + 1);
+      if (moving) return;
+      moving = true;
+      const card = cards[active]!;
+      const face = faces[active]!;
+      face.removeAttribute('data-dragging');
+      face.style.transition = `transform ${OUT}ms ${slideOut}`;
+      face.style.transform = aside(direction);
+      window.setTimeout(() => {
+        card.setAttribute('data-tucking', '');
+        show(active + 1); // now the bottom of the pile: it slides back in underneath
+        face.style.transition = `transform ${IN}ms ${settle}`;
         face.style.transform = '';
-        face.style.opacity = '';
-        show(next);
-        requestAnimationFrame(() => face.removeAttribute('data-dragging'));
-      }, 260);
+        finish(card, face);
+      }, OUT);
+    };
+
+    const bringFromBack = () => {
+      const previous = active - 1;
+      if (stacked.matches || reducedMotion.matches) return show(previous);
+      if (moving) return;
+      moving = true;
+      const index = (previous + n) % n;
+      const card = cards[index]!;
+      const face = faces[index]!;
+      // Start beside the pile, out of sight behind the top card's edge, then lay it on top.
+      face.style.transition = 'none';
+      face.style.transform = aside(-1);
+      card.setAttribute('data-tucking', '');
+      face.getBoundingClientRect();
+      show(previous);
+      requestAnimationFrame(() => {
+        face.style.transition = `transform ${IN}ms ${settle}`;
+        face.style.transform = '';
+        finish(card, face);
+      });
     };
 
     faces.forEach((face, i) => {
@@ -275,7 +319,7 @@ const { people, label } = Astro.props;
       let startX = 0;
       let dx = 0;
       face.addEventListener('pointerdown', (event) => {
-        if (stacked.matches || i !== active) return;
+        if (stacked.matches || i !== active || moving) return;
         startX = event.clientX;
         dx = 0;
         face.setPointerCapture(event.pointerId);
@@ -289,7 +333,7 @@ const { people, label } = Astro.props;
       const release = () => {
         if (!face.hasAttribute('data-dragging') || stacked.matches) return;
         if (Math.abs(dx) > 70) {
-          throwCard(dx < 0 ? -1 : 1);
+          sendToBack(dx < 0 ? -1 : 1);
         } else {
           face.removeAttribute('data-dragging');
           face.style.transform = '';
@@ -299,9 +343,11 @@ const { people, label } = Astro.props;
       face.addEventListener('pointercancel', release);
     });
 
-    // The arrows: next throws the top card left, previous throws it right.
+    // The arrows: next sends the top card to the back; previous brings the back card to the top.
     for (const button of deck.querySelectorAll<HTMLElement>('[data-step]')) {
-      button.addEventListener('click', () => throwCard(-Number(button.dataset.step)));
+      button.addEventListener('click', () =>
+        button.dataset.step === '1' ? sendToBack(-1) : bringFromBack(),
+      );
     }
 
     stacked.addEventListener('change', () => show(active));
