@@ -161,13 +161,15 @@ Captions carry no figure numbers.
   line in the footer, generated from `mockupCredits`. Because a visitor will read an uncaptioned
   photo as Ayana's own work, uncaptioned stand-ins are for review only and must not go live.
   Real photos keep their captions.
-- **Never:** overlays, tints, text on images, rounded corners, stand-ins for the team portraits,
+- **Never:** overlays, tints, text on images, rounded corners (portraits excepted, see below), stand-ins for the team portraits,
   or a generic photo in the LOCATE HIV slot. Only a photo from that work belongs there.
 
 ## Don't
 
 - No gradients, glows, blurred blobs, glass effects, grain or drop shadows.
-- No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most).
+- No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most). The one
+  exception is portraits: a 4:5 rectangle with softened 8px corners (`rounded-portrait`), owner
+  choice 7 Dec 2026, so faces don't sit in hard-edged blocks.
 - No decorative icons. The only icons are menu, close and arrows.
 - Partner logos and names scroll on the page background in a 40-second loop with soft edges. Hovering pauses the strip. Reduced motion shows a static layout. Organisations without logos use semibold Public Sans and sit between logos in the loop.
 - No motion beyond the entrance and reveals above: no bouncing, parallax, looping effects or
@@ -257,10 +259,10 @@ optional intro, members) and it appears on the page with its own jump link (`/pe
   Jump links to each section sit under the intro when there is more than one section.
 - **Sections:** "Our team" (the consultants, taken from the homepage data so both always
   match), then "Board of Trustees" (intro from the homepage Governance note).
-- **Each person:** a row with a square portrait, name, degrees and position, then the bio and an
+- **Each person:** a row with a portrait (4:5, softened corners), name, degrees and position, then the bio and an
   optional short note with a gold rule. Rules between rows, no boxes. On phones the portrait
   sits beside the name and the bio runs full width below.
-- **No photo:** a navy square with the person's initials, the same size as a portrait.
+- **No photo:** a navy tile with the person's initials, the same shape and size as a portrait.
 - **Homepage:** the "Our people" section keeps its three consultants and links to the page:
   "Board of Trustees" under the Governance note and a "Meet the whole team" button.
 - **Copy:** bios are the organisation's own words; only titles and punctuation around names
