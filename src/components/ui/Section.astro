@@ -25,6 +25,8 @@ const labelTone = tone === 'ink' ? 'text-on-ink-soft' : 'text-ink-soft';
 ---
 
 <section id={id} aria-labelledby={headingId} class:list={['py-section', tones[tone], className]}>
+  {/* Optional full-bleed photo behind the section (give the section `relative isolate overflow-hidden`). */}
+  <slot name="background" />
   <Container class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
     <div class="lg:col-span-3" data-reveal>
       <p class:list={['label border-t-2 pt-3', ruleTone, labelTone]}>{intro.label}</p>

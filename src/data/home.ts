@@ -81,6 +81,8 @@ export const about = {
     },
   } satisfies PhotoSlot,
   textOnly: false,
+  /** The homepage About is a summary; the full story is on the About page. */
+  moreLink: { href: '/about/', label: 'More about us' } satisfies Link,
 };
 
 export const practice = {

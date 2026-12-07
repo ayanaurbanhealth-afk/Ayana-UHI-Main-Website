@@ -208,7 +208,9 @@
   }
 }
 
-.hero-background::before {
+/* .photo-band: the same navy shade for a section with a photo behind it (homepage About). */
+.hero-background::before,
+.photo-band::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -217,6 +219,11 @@
 }
 
 @media (min-width: 64rem) {
+  /* Homepage About: its text runs wider than the hero's, so the darker part reaches further. */
+  .photo-band::before {
+    background: linear-gradient(90deg, rgb(18 28 59 / 92%), rgb(18 28 59 / 84%) 72%, rgb(18 28 59 / 40%));
+  }
+
   .hero-background::before {
     background:
       linear-gradient(to bottom, rgb(18 28 59 / 80%), transparent 8rem),

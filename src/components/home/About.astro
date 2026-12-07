@@ -1,38 +1,33 @@
 ---
-import Figure from '../ui/Figure.astro';
+import { Image } from 'astro:assets';
+import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
 import { about } from '../../data/home';
+
+// A short summary: Ayana's introduction and a link to the full About page. The photo sits behind
+// the section under the same navy shade as the hero, so the text stays readable.
+const photo = about.textOnly ? undefined : about.figure.photo;
 ---
 
-<Section id="about" intro={about.intro}>
-  <div class:list={['mt-7 grid gap-6', !about.textOnly && 'lg:grid-cols-2 lg:gap-x-10 lg:gap-y-6']}>
-    <p class:list={['text-lede', !about.textOnly && 'lg:col-start-2 lg:row-start-1']}>
-      {about.paragraphs[0]}
-    </p>
-    {/* On desktop the photo fills the text height, so it is shown wider than its column: the sizes and
-      widths reflect that so the browser picks a sharp version. */}
-    {!about.textOnly && (
-      <Figure
-        photoSlot={about.figure}
-        sizes="(min-width: 1024px) 60vw, 100vw"
-        widths={[640, 960, 1280, 1600, 2048, 2304]}
-        quality={84}
-        fill
-        class="lg:col-start-1 lg:row-span-2 lg:row-start-1"
-      />
-    )}
-    <div class:list={['space-y-5 text-ink-soft', !about.textOnly && 'lg:col-start-2 lg:row-start-2']}>
-      {about.paragraphs.slice(1).map((paragraph) => (
-        <p>{paragraph}</p>
-      ))}
-    </div>
-  </div>
-  <dl class="mt-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-2 md:gap-8">
-    {[about.mission, about.vision].map((statement) => (
-      <div>
-        <dt class="label text-ink-soft">{statement.title}</dt>
-        <dd class="mt-3 font-display text-h4 italic">{statement.text}</dd>
-      </div>
-    ))}
-  </dl>
+<Section
+  id="about"
+  intro={about.intro}
+  tone={photo ? 'ink' : 'paper'}
+  class:list={[photo && 'photo-band relative isolate overflow-hidden']}
+>
+  {photo && (
+    <Image
+      slot="background"
+      src={photo.src}
+      alt=""
+      widths={[640, 960, 1280, 1600, 2048, 2304]}
+      sizes="100vw"
+      quality={84}
+      class="absolute inset-0 z-[-2] h-full w-full object-cover"
+    />
+  )}
+  <p class="mt-7 max-w-measure text-lede">{about.paragraphs[0]}</p>
+  <Button href={about.moreLink.href} class="mt-10">
+    {about.moreLink.label}
+  </Button>
 </Section>
