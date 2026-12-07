@@ -5,10 +5,10 @@
 // `id` (used in the page address, e.g. /people/#advisers), a `title`, an optional `intro` and its
 // `members`. The page, the jump links at the top and the order all follow this list.
 //
-// Board source: Ayana's "Board of Trustees List" document, December 2026. Bios are Ayana's own
-// words. The only edits: titles in the site's style ("Dr", "Ms", "Mr", no full stop), spacing and
-// stray dashes after names, and Andy Eyo's opening fragment made into a sentence. These are listed
-// for Ayana's approval in the work log. Trustees are in the document's order (no board roles such
+// Board source: Ayana's "Board of Trustees List" document, December 2026. Owner request, 7 Dec
+// 2026: each trustee follows the team's format, a one-line bio and a short note, condensed from
+// their full bio (only facts it states). The full bios are kept in AyanaUrban/content/source/
+// board-bios-full-v1-7dec.txt, outside the site. Trustees are in the document's order (no board roles such
 // as Chair were given). Which photo belongs to which trustee still needs Ayana's confirmation for
 // Ifesi, Eyo and Ndulue (their photos came after their bios in the document; the others before).
 import type { ImageMetadata } from 'astro';
@@ -83,8 +83,9 @@ const trustees: Person[] = [
     name: 'Dr Olawale Salami',
     position: 'Head of Clinical Trials, University of Global Health Equity, Kigali, Rwanda',
     bio: [
-      'Dr Olawale Salami is a physician, clinical researcher, and drug development specialist serving as Head of Clinical Trials at the University of Global Health Equity in Kigali, Rwanda. He has over 15 years of experience leading Phase I–IV clinical trials across infectious diseases, oncology, and respiratory medicine. He has held previous leadership roles as senior clinical trial and medical roles at SGS (Health Sciences/Pharma), ExeVir Bio, FIND Diagnostics, and DNDi.',
+      'Physician, clinical researcher and drug development specialist with over 15 years of experience leading Phase I–IV clinical trials.',
     ],
+    note: 'Previously held senior clinical trial and medical roles at SGS, ExeVir Bio, FIND Diagnostics and DNDi.',
     photo: { src: olawaleSalami, focus: '50% 30%' },
   },
   {
@@ -92,39 +93,44 @@ const trustees: Person[] = [
     credentials: 'MD, MSc, MBA',
     position: 'Co-Founder and CEO, Ensuram',
     bio: [
-      'Dr Terrence Epie Beteck (MD, MSc, MBA) is a medical doctor, global health strategist, and the Co-Founder and CEO of Ensuram, a digital healthcare payment and marketplace platform operating across Nigeria and Africa. He is a medical doctor holding an MSc and an MBA, and is a graduate of the University of Oxford. He brings over a decade of experience in global health, value-based care, and universal health insurance. As CEO, he leads the strategic design and global operations of Ensuram, which focuses on expanding access to affordable healthcare across African countries including Nigeria, Cameroon, and Ghana.',
+      'Medical doctor and global health strategist with over a decade of experience in global health, value-based care and universal health insurance.',
     ],
+    note: 'Leads Ensuram, a digital healthcare payment and marketplace platform expanding access to affordable healthcare in Nigeria, Cameroon and Ghana.',
     photo: { src: terrenceEpieBeteck, focus: '50% 20%' },
   },
   {
     name: 'Ms Philomena Orji',
     position: 'Program Director, Transforming Lives Through Nutrition, Helen Keller Intl',
     bio: [
-      "Ms Philomena Orji is a public health leader at Helen Keller Intl, currently serving as Program Director for Transforming Lives Through Nutrition after previously leading the organization's Nigeria operations as Country Director. As Program Director, Transforming Lives Through Nutrition (2024–Present) she leads nutrition programming across multiple countries in Africa and global initiatives, such as scaling up micronutrient supplements. Philomena previously served as Helen Keller's country director in Nigeria, supporting 14 million children and family members annually.",
+      'Public health leader at Helen Keller Intl, leading nutrition programming across multiple countries in Africa and global initiatives.',
     ],
+    note: 'Previously Helen Keller Intl’s Country Director in Nigeria, supporting 14 million children and family members annually.',
   },
   {
     name: 'Ms Chioma Nwuba',
     position: 'Global health and supply chain management consultant',
     bio: [
-      "Ms Chioma Nwuba is a global health and supply chain management consultant based in Nigeria. She works on health systems strengthening, procurement, and program coordination across Sub-Saharan Africa and Southeast Asia. She provides technical assistance, project management, and procurement and supply chain expertise across donor-funded health initiatives (including programs linked to USAID, The Global Fund, the Gates Foundation, the World Bank, and FCDO). She has served on GAVI's Independent Review Committee, evaluating funding applications for GAVI-eligible countries.",
+      'Global health and supply chain management consultant working on health systems strengthening, procurement and programme coordination across Sub-Saharan Africa and Southeast Asia.',
     ],
+    note: 'Has served on GAVI’s Independent Review Committee, evaluating funding applications for GAVI-eligible countries.',
     photo: { src: chiomaNwuba, focus: '50% 20%' },
   },
   {
     name: 'Mr Ugochukwu Ifesi',
     position: 'Director of Licensing, Insurance Council of British Columbia',
     bio: [
-      'Mr Ugochukwu Ifesi is a regulatory leader in Vancouver, British Columbia, Canada, serving as Director of Licensing at the Insurance Council of British Columbia. He was the previous Director, Policy and Practice (Privacy Officer) Alberta College of Medical Diagnostic and Therapeutic Technologists. A highly motivated and result oriented leader with superior communication (verbal and written), and presentation skills. Several years of working experience in areas of Program Management, Project Management, Relationship Management, Policy Framework and Implementation, Planning and Operational Development, Risk Management, and Complaints Management.',
+      'Regulatory leader in Vancouver, Canada, with several years of experience in programme, project, relationship, risk and complaints management.',
     ],
+    note: 'Previously Director, Policy and Practice (Privacy Officer), Alberta College of Medical Diagnostic and Therapeutic Technologists.',
     photo: { src: ugochukwuIfesi, focus: '50% 30%' },
   },
   {
     name: 'Mr Andy Eyo',
     position: 'Chief Executive Officer, ECEWS',
     bio: [
-      'Mr Andy Eyo is the Chief Executive Officer of ECEWS, with over 20 years of experience in leadership and management of various high impact projects covering Health, education and Economic empowerment. He is a graduate of Chemistry from the University of Calabar- South-South Nigeria and holds an MBA in leadership from the University of Liverpool-UK. He holds two Postgraduate Diplomas in Environmental management and Education from the University of Uyo. He received an honorary doctorate degree of Doctor of Business Administration from LBBS-UK in partnership with Northeastern University Boston, MA. He is an experienced human resource Manager and grants management specialist with Certificate in Grant Management from North Pole institute, USA and Lagos Business School.',
+      'Over 20 years of experience leading and managing high-impact projects in health, education and economic empowerment.',
     ],
+    note: 'Holds an MBA in leadership from the University of Liverpool and is an experienced grants management specialist.',
     photo: { src: andyEyo, focus: '50% 38%' },
   },
   {
@@ -132,8 +138,9 @@ const trustees: Person[] = [
     credentials: 'MBBS, DipRH, MSc Public Health',
     position: 'Founding Partner, Ayana Urban Health Initiative',
     bio: [
-      'Dr Nwokedi Austin Ndulue (MBBS, DipRH, MSc Public Health) is a senior international development and public health leader with over 20 years of experience managing complex donor-funded programmes across Africa. His expertise spans health systems strengthening, RMNCH, HIV/AIDS, climate change, monitoring, evaluation and learning, governance, strategic partnerships and organizational performance. He has led multi-million-dollar initiatives funded by PEPFAR-USAID, CDC, European Union and other international partners, working closely with governments, donors, civil society and private sector stakeholders. Dr Ndulue is recognized for driving programme excellence, strengthening systems, leading organizational change and delivering sustainable results in complex and resource-constrained environments.',
+      'Senior international development and public health leader with over 20 years of experience managing complex donor-funded programmes across Africa.',
     ],
+    note: 'Has led multi-million-dollar initiatives funded by PEPFAR-USAID, CDC, the European Union and other international partners.',
     photo: sharedPhotos['Dr Nwokedi Austin Ndulue'],
   },
 ];

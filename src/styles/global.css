@@ -83,6 +83,8 @@
 
   /* Radii: near-square. Paper doesn't have rounded corners. */
   --radius-xs: 2px;
+  /* Portraits only (people page, About page): a softened 4:5 rectangle (owner choice, 7 Dec 2026). */
+  --radius-portrait: 8px;
   --radius-full: 9999px;
 
   /* Motion */

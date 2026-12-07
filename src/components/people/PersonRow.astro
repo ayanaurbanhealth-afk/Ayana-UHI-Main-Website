@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { initials, type Person } from '../../data/people';
 
 /**
- * One person on the Our people page: portrait (or initials), name, degrees and position, then
+ * One person on the Our people page: portrait (or initials) as a softened 4:5 rectangle, name, degrees and position, then
  * the bio and an optional short note. A rule under each row; no boxes.
  */
 interface Props {
@@ -20,12 +20,12 @@ const { person } = Astro.props;
         alt=""
         widths={[176, 256, 352, 480]}
         sizes="(min-width: 1024px) 11rem, (min-width: 640px) 8rem, 5.5rem"
-        class="aspect-square w-full bg-paper-sunk object-cover"
+        class="aspect-4/5 w-full rounded-portrait bg-paper-sunk object-cover"
         style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
       />
     ) : (
       <div
-        class="grid aspect-square w-full place-items-center bg-ink font-display text-h3 text-on-ink"
+        class="grid aspect-4/5 w-full place-items-center rounded-portrait bg-ink font-display text-h3 text-on-ink"
         aria-hidden="true"
       >
         {initials(person.name)}

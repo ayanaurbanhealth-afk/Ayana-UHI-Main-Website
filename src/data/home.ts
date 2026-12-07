@@ -251,11 +251,12 @@ export const team = {
       portrait,
     },
     {
-      // Added 7 Dec 2026. Bio word for word as supplied by the owner; no note supplied.
+      // Added 7 Dec 2026. Bio and note word for word as supplied by the owner (second version, same day).
       name: 'Ms Favour Onyeche Adams',
       role: 'Public Health Specialist',
       credentials: 'MBA, DPro',
-      bio: 'Favour Onyeche Adams, MBA, DPro is a gender and public health specialist with over 15 years’ experience in gender equality, GBV prevention and response, safeguarding, SRHR and health systems strengthening. She brings extensive experience working with governments, donors and civil society to strengthen inclusive, evidence-informed health programmes.',
+      bio: 'Gender equality, GBV prevention and response, safeguarding, SRHR and health systems strengthening Specialist.',
+      note: 'Brings over 15 years experience working with governments, donors and civil society to strengthen inclusive, evidence-informed health programmes.',
       portrait,
     },
   ] satisfies TeamMember[],
