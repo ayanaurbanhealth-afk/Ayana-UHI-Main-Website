@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Container from '../../components/ui/Container.astro';
+import PageHeader from '../../components/layout/PageHeader.astro';
 import NewsCard from '../../components/news/NewsCard.astro';
 import { newsPage as page } from '../../data/news';
 import { featuredStory, getNews, newsTypes } from '../../lib/news';
@@ -16,14 +17,13 @@ const filters = newsTypes
 <Layout title={page.title} description={page.description}>
   <section aria-labelledby="news-title" class="pt-10 pb-section sm:pt-16">
     <Container revealGroup>
-      {/* The section label and rule sit on top of the title on every screen size, so the full width stays usable. */}
-      <div>
-        <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
-        <h1 id="news-title" class="mt-6 font-display text-h1 font-normal text-balance">
-          {page.heading}
-        </h1>
-        <p class="mt-5 text-lede text-ink-soft">{page.intro}</p>
-      </div>
+      <PageHeader
+        titleId="news-title"
+        label={page.label}
+        heading={page.heading}
+        intro={page.intro}
+        fullWidthIntro
+      />
 
       {lead && (
         <div class="mt-12 sm:mt-16" data-news-lead>

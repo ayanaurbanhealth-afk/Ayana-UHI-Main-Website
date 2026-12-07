@@ -1,0 +1,26 @@
+---
+/**
+ * The heading block at the top of an inner page (About, Our people, News and articles):
+ * the section label above a rule, then the page title and its introduction.
+ * Anything passed as children (for example the people page's jump links) goes under the intro.
+ */
+interface Props {
+  /** The id the page's <section aria-labelledby> points at. */
+  titleId: string;
+  label: string;
+  heading: string;
+  intro: string;
+  /** Let the intro run the full width instead of stopping at a comfortable reading width. */
+  fullWidthIntro?: boolean;
+}
+const { titleId, label, heading, intro, fullWidthIntro = false } = Astro.props;
+---
+
+<div>
+  <p class="label border-t-2 border-ink pt-3 text-ink-soft">{label}</p>
+  <h1 id={titleId} class="mt-6 font-display text-h1 font-normal text-balance">
+    {heading}
+  </h1>
+  <p class:list={['mt-5 text-lede text-ink-soft', !fullWidthIntro && 'max-w-4xl']}>{intro}</p>
+  <slot />
+</div>

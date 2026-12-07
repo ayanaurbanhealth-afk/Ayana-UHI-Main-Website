@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
 import Figure from '../components/ui/Figure.astro';
 import Icon from '../components/ui/Icon.astro';
 import Contact from '../components/home/Contact.astro';
@@ -27,14 +28,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
 <Layout title={page.title} description={page.description}>
   <section aria-labelledby="about-title" class="pt-10 pb-section sm:pt-16">
     <Container revealGroup>
-      {/* Same heading pattern as the news and people pages: label and rule on top, then the title. */}
-      <div>
-        <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
-        <h1 id="about-title" class="mt-6 font-display text-h1 font-normal text-balance">
-          {page.heading}
-        </h1>
-        <p class="mt-5 max-w-4xl text-lede text-ink-soft">{page.intro}</p>
-      </div>
+      <PageHeader titleId="about-title" label={page.label} heading={page.heading} intro={page.intro} />
 
       <section id={s.whoWeAre.id} aria-labelledby="who-we-are-title" class={sectionClass}>
         <h2 id="who-we-are-title" class={nameClass}>
