@@ -103,12 +103,10 @@ const bodyClass = 'min-w-0 lg:col-span-9';
           ))}
           <dl class="mt-10 grid grid-cols-3 gap-x-6 border-t border-ink pt-6">
             {s.howWeWork.figures.map((figure) => (
-              <div>
-                <dt class="sr-only">{figure.label}</dt>
-                <dd>
-                  <span class="block font-display text-figure tabular-nums">{figure.value}</span>
-                  <span class="mt-1 block text-small text-ink-soft">{figure.label}</span>
-                </dd>
+              <div class="flex flex-col">
+                {/* The label comes first for screen readers; order-* keeps the number visually on top. */}
+                <dt class="order-2 mt-1 text-small text-ink-soft">{figure.label}</dt>
+                <dd class="order-1 font-display text-figure tabular-nums">{figure.value}</dd>
               </div>
             ))}
           </dl>
