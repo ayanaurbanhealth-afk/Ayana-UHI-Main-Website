@@ -283,7 +283,7 @@ export const contact = {
     label: 'Contact',
     title: 'Tell us what you’re working on.',
   } satisfies SectionIntro,
-  text: 'Planning a programme, writing a proposal or commissioning an evaluation? Tell us who funds it, where it is, the timeline and what you need.',
+  text: 'Have a health or development challenge you’re working to solve? From strategy development and proposals writing to evaluation, capacity strengthening, partnerships and digital health. Tell us what you’re working on, and we’ll bring the right expertise and approach to help you move it forward.',
   formAction: { href: '/contact/', label: 'Use the enquiry form' } satisfies Link,
   channels: { email: 'Email', phone: 'Phone' },
 };
