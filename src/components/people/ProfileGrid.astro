@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { initials, type Person } from '../../data/people';
+
+/**
+ * One group of people (core team or Board of Trustees) as a grid of portrait tiles, used in the
+ * About page's Governance section: the portrait (softened 4:5, or initials on navy), then the name
+ * and the person's title. Four across on wide screens, three on tablets, two on phones.
+ * Owner request, 7 Dec 2026: replaces the sliding card deck; bigger tiles, and titles for everyone.
+ */
+interface Props {
+  people: Person[];
+  /** Read out by screen readers, e.g. "Our core team". */
+  label: string;
+}
+const { people, label } = Astro.props;
+---
+
+<ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4" aria-label={label}>
+  {people.map((person) => (
+    <li>
+      {person.photo ? (
+        <Image
+          src={person.photo.src}
+          alt=""
+          widths={[240, 360, 480]}
+          sizes="(min-width: 1024px) 14rem, (min-width: 640px) 30vw, 45vw"
+          class="aspect-4/5 w-full rounded-portrait bg-paper-sunk object-cover"
+          style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+        />
+      ) : (
+        <div
+          class="grid aspect-4/5 w-full place-items-center rounded-portrait bg-ink font-display text-h2 text-on-ink"
+          aria-hidden="true"
+        >
+          {initials(person.name)}
+        </div>
+      )}
+      <p class="mt-4 font-display text-lede leading-snug text-balance">{person.name}</p>
+      <p class="mt-1.5 text-small text-ink-soft">{person.position}</p>
+    </li>
+  ))}
+</ul>

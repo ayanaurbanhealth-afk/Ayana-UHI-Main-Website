@@ -5,13 +5,13 @@ import Figure from '../components/ui/Figure.astro';
 import Icon from '../components/ui/Icon.astro';
 import Contact from '../components/home/Contact.astro';
 import Partners from '../components/home/Partners.astro';
-import ProfileDeck from '../components/people/ProfileDeck.astro';
+import ProfileGrid from '../components/people/ProfileGrid.astro';
 import { aboutPage as page, aboutSections as s } from '../data/about';
 import { boardLink, peopleLink, peopleSections } from '../data/people';
 
 // Text lives in src/data/about.ts. The board and core team come from the people page data, so
 // all pages match.
-// Each group is a card deck (ProfileDeck), core team first.
+// Each group is a portrait grid (ProfileGrid) with names and titles, core team first.
 const membersOf = (id: string) => peopleSections.find((section) => section.id === id)?.members ?? [];
 const governanceGroups = [
   { title: s.governance.coreTeamTitle, people: membersOf('team'), link: peopleLink },
@@ -135,8 +135,8 @@ const bodyClass = 'min-w-0 lg:col-span-9';
           {governanceGroups.map((group) => (
             <div class="mt-10">
               <h3 class="label border-t border-rule pt-3 text-ink-soft">{group.title}</h3>
-              <div class="mt-5">
-                <ProfileDeck people={group.people} label={group.title} />
+              <div class="mt-6">
+                <ProfileGrid people={group.people} label={group.title} />
               </div>
               <a
                 href={group.link.href}
