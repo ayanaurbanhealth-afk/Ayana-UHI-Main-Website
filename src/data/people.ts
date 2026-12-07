@@ -117,7 +117,7 @@ const trustees: Person[] = [
   },
   {
     name: 'Mr Ugochukwu Ifesi',
-    position: 'Director of Licensing, Insurance Council of British Columbia',
+    position: 'Director of Licensing, Insurance Council of British Columbia, Canada',
     bio: [
       'Regulatory leader in Vancouver, Canada, with several years of experience in programme, project, relationship, risk and complaints management.',
     ],
