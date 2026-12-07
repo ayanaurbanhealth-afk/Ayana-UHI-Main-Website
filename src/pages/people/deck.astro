@@ -1,0 +1,37 @@
+---
+// DRAFT (profiles-card-deck branch): the team and the Board of Trustees as card decks, to try
+// the idea before deciding where it goes. Not linked from anywhere on the site.
+import Layout from '../../layouts/Layout.astro';
+import Container from '../../components/ui/Container.astro';
+import ProfileDeck from '../../components/people/ProfileDeck.astro';
+import { peoplePage as page, peopleSections } from '../../data/people';
+
+const sections = peopleSections.filter((section) => section.members.length > 0);
+---
+
+<Layout title={page.title} description={page.description}>
+  <section aria-labelledby="people-title" class="pt-10 pb-section sm:pt-16">
+    <Container>
+      <div>
+        <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
+        <h1 id="people-title" class="mt-6 font-display text-h1 font-normal text-balance">
+          {page.heading}
+        </h1>
+        <p class="mt-5 max-w-4xl text-lede text-ink-soft">{page.intro}</p>
+      </div>
+
+      {sections.map((section) => (
+        <section id={section.id} aria-labelledby={`${section.id}-title`} class="mt-16 scroll-mt-24 sm:mt-20">
+          <div class="border-t-2 border-ink pt-6">
+            <h2 id={`${section.id}-title`} class="font-display text-h2 font-normal">
+              {section.title}
+            </h2>
+          </div>
+          <div class="mt-8">
+            <ProfileDeck people={section.members} label={section.title} />
+          </div>
+        </section>
+      ))}
+    </Container>
+  </section>
+</Layout>

@@ -1,0 +1,239 @@
+---
+import { Image } from 'astro:assets';
+import { initials, type Person } from '../../data/people';
+
+/**
+ * DRAFT (profiles-card-deck branch): one group of people as a deck of large portrait cards.
+ * The cards overlap, each showing a strip of itself behind the next. Hovering, tapping or
+ * focusing a card brings it to the front, with the person's name and position on it. The
+ * arrow buttons (and the arrow keys) move through the deck one card at a time.
+ * On phones the deck becomes a row of cards you swipe through.
+ */
+interface Props {
+  people: Person[];
+  /** Read out by screen readers, e.g. "Core team". */
+  label: string;
+}
+const { people, label } = Astro.props;
+---
+
+<div class="profile-deck" data-deck>
+  <ul class="deck-cards" style={`--n: ${people.length}`} aria-label={label}>
+    {people.map((person, i) => (
+      <li class="deck-card" style={`--i: ${i}`} data-card>
+        <button type="button" class="deck-face" aria-label={`${person.name}, ${person.position}`}>
+          {person.photo ? (
+            <Image
+              src={person.photo.src}
+              alt=""
+              widths={[320, 480, 640]}
+              sizes="(min-width: 640px) 20rem, 78vw"
+              class="deck-photo"
+              style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+            />
+          ) : (
+            <span class="deck-initials font-display" aria-hidden="true">
+              {initials(person.name)}
+            </span>
+          )}
+          <span class="deck-caption" aria-hidden="true">
+            <span class="block font-display text-h4">{person.name}</span>
+            {person.credentials && (
+              <span class="label mt-1 block text-on-ink-soft">{person.credentials}</span>
+            )}
+            <span class="mt-1 block text-small text-on-ink-soft">{person.position}</span>
+          </span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-6 flex items-center gap-3">
+    <button type="button" class="deck-step" data-step="-1" aria-label="Previous person">
+      ←
+    </button>
+    <button type="button" class="deck-step" data-step="1" aria-label="Next person">
+      →
+    </button>
+    <p class="text-small text-ink-soft" aria-live="polite" data-count></p>
+  </div>
+</div>
+
+<style>
+  .profile-deck {
+    --card-w: min(20rem, 78vw);
+    --card-h: calc(var(--card-w) * 1.25);
+  }
+
+  /* Phones: a row of cards to swipe through, the next one peeking in. */
+  .deck-cards {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-block: 1rem;
+    scrollbar-width: none;
+  }
+
+  .deck-card {
+    flex: 0 0 var(--card-w);
+    scroll-snap-align: center;
+  }
+
+  .deck-face {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: var(--card-h);
+    overflow: hidden;
+    border: 2px solid var(--color-paper);
+    border-radius: var(--radius-portrait);
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    text-align: left;
+    cursor: pointer;
+    box-shadow:
+      0 1px 2px rgb(18 28 59 / 0.12),
+      0 12px 32px -12px rgb(18 28 59 / 0.45);
+  }
+
+  .deck-face:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .deck-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .deck-initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+  }
+
+  /* Name and position on a navy fade at the foot of the card. */
+  .deck-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 4rem 1.25rem 1.25rem;
+    background: linear-gradient(to top, rgb(18 28 59 / 0.94) 0%, rgb(18 28 59 / 0.8) 55%, transparent 100%);
+  }
+
+  .deck-step {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-full);
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  .deck-step:hover {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  /* Wider screens: the cards are stacked as one deck, each showing a strip behind the next. */
+  @media (min-width: 40rem) {
+    .deck-cards {
+      position: relative;
+      display: block;
+      height: calc(var(--card-h) + 2rem);
+      overflow: visible;
+      padding: 0;
+    }
+
+    .deck-card {
+      position: absolute;
+      top: 1rem;
+      left: calc(var(--i) * (100% - var(--card-w)) / max(var(--n) - 1, 1));
+      width: var(--card-w);
+      z-index: var(--z, 1);
+    }
+
+    .deck-face {
+      transform: translateY(0.75rem) scale(0.96);
+      filter: saturate(0.75) brightness(0.92);
+    }
+
+    .deck-face .deck-caption {
+      opacity: 0;
+    }
+
+    .deck-card[data-active] .deck-face {
+      transform: translateY(-0.5rem) scale(1);
+      filter: none;
+      box-shadow:
+        0 2px 4px rgb(18 28 59 / 0.15),
+        0 28px 48px -16px rgb(18 28 59 / 0.55);
+    }
+
+    .deck-card[data-active] .deck-caption {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .deck-face,
+      .deck-caption {
+        transition:
+          transform 400ms var(--ease-out),
+          filter 400ms var(--ease-out),
+          box-shadow 400ms var(--ease-out),
+          opacity 300ms var(--ease-out);
+      }
+    }
+  }
+</style>
+
+<script>
+  // Each deck keeps track of its front card. The cards nearest the front sit highest.
+  for (const deck of document.querySelectorAll<HTMLElement>('[data-deck]')) {
+    const cards = [...deck.querySelectorAll<HTMLElement>('[data-card]')];
+    const count = deck.querySelector<HTMLElement>('[data-count]');
+    const stacked = window.matchMedia('(min-width: 40rem)');
+    let active = 0;
+
+    const show = (index: number, scroll = false) => {
+      active = (index + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        card.toggleAttribute('data-active', i === active);
+        card.style.setProperty('--z', String(cards.length - Math.abs(i - active)));
+      });
+      if (count) count.textContent = `${active + 1} of ${cards.length}`;
+      if (scroll && !stacked.matches) {
+        cards[active]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    };
+
+    cards.forEach((card, i) => {
+      const face = card.querySelector('button')!;
+      face.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') show(i);
+      });
+      face.addEventListener('focus', () => show(i));
+      face.addEventListener('click', () => show(i, true));
+      face.addEventListener('keydown', (event) => {
+        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        show(active + step, true);
+        cards[active]?.querySelector('button')?.focus();
+      });
+    });
+
+    for (const button of deck.querySelectorAll<HTMLElement>('[data-step]')) {
+      button.addEventListener('click', () => show(active + Number(button.dataset.step), true));
+    }
+
+    show(0);
+  }
+</script>
