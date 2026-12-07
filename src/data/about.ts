@@ -1,6 +1,7 @@
 // All copy for the About page (/about/), in page order. Edit text here, not in the page.
 // Rule: no new copy for Ayana. Each block names its source. Where the homepage already holds the
 // same text, it is taken from home.ts so both places always match.
+import type { IconName } from '../components/ui/icons';
 import { about, figures, team } from './home';
 import { site } from './site';
 
@@ -30,8 +31,11 @@ export const aboutSections = {
   missionVision: {
     id: 'mission-and-vision',
     title: 'Mission and vision',
-    // Word for word from the profile, already on the homepage.
-    statements: [about.mission, about.vision],
+    // Word for word from the profile (kept in home.ts). Each has an icon (owner request, 7 Dec 2026).
+    statements: [
+      { ...about.mission, icon: 'target' },
+      { ...about.vision, icon: 'eye' },
+    ] satisfies { title: string; text: string; icon: IconName }[],
   },
   values: {
     id: 'values',
@@ -83,6 +87,9 @@ export const aboutSections = {
     // Already on the homepage and the people page (from profile p.4).
     text: team.governance.text,
     trusteesTitle: 'Board of Trustees',
+    // Heading from the organisational profile, p.4 ("Our Core Team"). Added 7 Dec 2026 at the
+    // owner's request; the people come from the people page data.
+    coreTeamTitle: 'Our core team',
   },
   partners: {
     id: 'partners',

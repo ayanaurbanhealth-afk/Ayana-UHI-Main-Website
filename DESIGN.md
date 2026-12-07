@@ -168,7 +168,8 @@ Captions carry no figure numbers.
 
 - No gradients, glows, blurred blobs, glass effects, grain or drop shadows.
 - No rounded cards. Corners are square (`rounded-xs` = 2px on buttons and fields at most).
-- No decorative icons. The only icons are menu, close and arrows.
+- No decorative icons. The only icons are menu, close and arrows, plus the thin-line target and eye
+  that mark Mission and Vision on the About page (owner request, 7 Dec 2026).
 - Partner logos and names scroll on the page background in a 40-second loop with soft edges. Hovering pauses the strip. Reduced motion shows a static layout. Organisations without logos use semibold Public Sans and sit between logos in the loop.
 - No motion beyond the entrance and reveals above: no bouncing, parallax, looping effects or
   animated numbers. The partner strip is the one loop.

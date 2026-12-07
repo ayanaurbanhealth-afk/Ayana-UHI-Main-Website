@@ -3,13 +3,19 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
 import Figure from '../components/ui/Figure.astro';
+import Icon from '../components/ui/Icon.astro';
 import Contact from '../components/home/Contact.astro';
 import Partners from '../components/home/Partners.astro';
 import { aboutPage as page, aboutSections as s } from '../data/about';
-import { boardLink, initials, peopleSections } from '../data/people';
+import { boardLink, initials, peopleLink, peopleSections } from '../data/people';
 
-// Text lives in src/data/about.ts. Trustees come from the people page data, so both match.
-const trustees = peopleSections.find((section) => section.id === 'board')?.members ?? [];
+// Text lives in src/data/about.ts. The board and core team come from the people page data, so
+// all pages match. The core team shows each person's role; trustees' positions are too long here.
+const membersOf = (id: string) => peopleSections.find((section) => section.id === id)?.members ?? [];
+const governanceGroups = [
+  { title: s.governance.trusteesTitle, people: membersOf('board'), link: boardLink, showRole: false },
+  { title: s.governance.coreTeamTitle, people: membersOf('team'), link: peopleLink, showRole: true },
+];
 
 // Each section: its plain name in the left margin above a rule (columns 1–3), content in 4–12.
 const sectionClass = 'mt-16 grid scroll-mt-24 gap-y-6 sm:mt-20 lg:grid-cols-12 lg:gap-x-8';
@@ -57,6 +63,9 @@ const bodyClass = 'min-w-0 lg:col-span-9';
         <dl class:list={[bodyClass, 'grid gap-10 md:grid-cols-2 md:gap-8']}>
           {s.missionVision.statements.map((statement) => (
             <div>
+              <span class="mb-4 block text-ink" aria-hidden="true">
+                <Icon name={statement.icon} size={36} />
+              </span>
               <dt class="label text-ink-soft">{statement.title}</dt>
               <dd class="mt-3 font-display text-h4 italic">{statement.text}</dd>
             </div>
@@ -119,39 +128,44 @@ const bodyClass = 'min-w-0 lg:col-span-9';
         </h2>
         <div class={bodyClass}>
           <p class="max-w-measure">{s.governance.text}</p>
-          <ul
-            aria-label={s.governance.trusteesTitle}
-            class="mt-8 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-7"
-          >
-            {trustees.map((person) => (
-              <li>
-                {person.photo ? (
-                  <Image
-                    src={person.photo.src}
-                    alt=""
-                    widths={[160, 240, 320]}
-                    sizes="(min-width: 1024px) 7rem, (min-width: 640px) 20vw, 30vw"
-                    class="aspect-square w-full bg-paper-sunk object-cover"
-                    style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
-                  />
-                ) : (
-                  <div
-                    class="grid aspect-square w-full place-items-center bg-ink font-display text-h4 text-on-ink"
-                    aria-hidden="true"
-                  >
-                    {initials(person.name)}
-                  </div>
-                )}
-                <p class="mt-2 text-caption leading-snug">{person.name}</p>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={boardLink.href}
-            class="mt-6 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-          >
-            {boardLink.label}
-          </a>
+          {governanceGroups.map((group) => (
+            <div class="mt-10">
+              <h3 class="label border-t border-rule pt-3 text-ink-soft">{group.title}</h3>
+              <ul class="mt-5 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-7">
+                {group.people.map((person) => (
+                  <li>
+                    {person.photo ? (
+                      <Image
+                        src={person.photo.src}
+                        alt=""
+                        widths={[160, 240, 320]}
+                        sizes="(min-width: 1024px) 7rem, (min-width: 640px) 20vw, 30vw"
+                        class="aspect-square w-full bg-paper-sunk object-cover"
+                        style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+                      />
+                    ) : (
+                      <div
+                        class="grid aspect-square w-full place-items-center bg-ink font-display text-h4 text-on-ink"
+                        aria-hidden="true"
+                      >
+                        {initials(person.name)}
+                      </div>
+                    )}
+                    <p class="mt-2 text-caption leading-snug">{person.name}</p>
+                    {group.showRole && (
+                      <p class="mt-0.5 text-caption leading-snug text-ink-soft">{person.position}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={group.link.href}
+                class="mt-4 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+              >
+                {group.link.label}
+              </a>
+            </div>
+          ))}
         </div>
       </section>
 
