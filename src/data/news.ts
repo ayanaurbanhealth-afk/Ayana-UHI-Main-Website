@@ -5,7 +5,7 @@ export const newsPage = {
   heading: 'News stories that inspire change',
   tagline: 'Transforming ideas into impact.',
   intro:
-    'Discover the people, partnerships and innovations driving change across Africa. From community-led solutions to smarter urban health systems, these stories showcase how bold ideas, collective action and practical innovation are improving lives and shaping healthier, more resilient communities.',
+    'Explore stories of people, partnerships and locally driven solutions transforming health across Nigeria and Africa. From locally led solutions to stronger health systems, our stories share how collaboration, evidence and practical innovations are helping communities thrive-building a healthier, more resilient future.',
   description:
     'News from Ayana Urban Health Initiative: partnerships, events and ideas for healthier cities and communities across Africa.',
   allNews: 'All news',
