@@ -2,6 +2,7 @@
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
 import ayanaAerial from '../assets/photos/ayana-aerial-rooftops.jpg';
 import dinoNsima from '../assets/team/dino-nsima.jpg';
+import kenechukwuDibor from '../assets/team/kenechukwu-michael-dibor.jpg';
 import { mockup } from './photo-mockups';
 import { site } from './site';
 import type {
@@ -240,7 +241,18 @@ export const team = {
       credentials: 'MD, MSc Health Economics',
       bio: 'Medical doctor and health economist with more than 20 years managing programmes and partnerships with government, donors, civil society and the private sector.',
       note: 'Trained as both a medical doctor and a health economist.',
-      portrait,
+      portrait: {
+        ...portrait,
+        // Photo supplied by the owner, 7 Dec 2026.
+        photo: {
+          src: kenechukwuDibor,
+          alt: 'Portrait of Dr Kenechukwu Michael Dibor.',
+          caption: 'Portrait supplied by Ayana Urban Health Initiative.',
+          credit: 'Ayana Urban Health Initiative',
+          hideCaption: true,
+          focus: 'top',
+        },
+      },
     },
     {
       name: 'Mr Faruk Suleiman',
