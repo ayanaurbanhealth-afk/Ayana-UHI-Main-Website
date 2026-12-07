@@ -54,8 +54,8 @@ export interface TeamMember {
   /** Degrees, when known. */
   credentials?: string;
   bio: string;
-  /** The single most relevant fact, set as a margin note. */
-  note: string;
+  /** The single most relevant fact, set as a margin note. Optional: left out when none is supplied. */
+  note?: string;
   /** Use the shared slot in home.ts; to add a photo, write `portrait: { ...portrait, photo: {…} }` for this person. */
   portrait: PhotoSlot;
 }
