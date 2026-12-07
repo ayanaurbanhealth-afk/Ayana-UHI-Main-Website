@@ -31,6 +31,11 @@ const news = defineCollection({
         figures: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
         /** Optional short summary for lists and link previews. Without it, the first paragraph is used. */
         summary: z.string().optional(),
+        /** Optional: keep the opening text (everything before the first heading) free of photos. */
+        openingWithoutPhotos: z.boolean().optional(),
+        /** Optional: 'portrait' or 'landscape' puts only the tall or only the wide photos between
+         *  paragraphs; the others stay in the photo strip at the end. */
+        bodyPhotos: z.enum(['all', 'portrait', 'landscape']).optional(),
         /** Photo 1 is the main photo. Required, except for articles: without one, an article shows a
          *  navy text cover with its pulled quote (owner request, 7 Dec 2026). */
         photos: z

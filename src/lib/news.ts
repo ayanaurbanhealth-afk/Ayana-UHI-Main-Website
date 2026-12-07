@@ -77,18 +77,26 @@ export function storyBlocks(story: NewsStory): string[] {
 /**
  * Where the extra photos go in the text: at most one after each paragraph or list, spread evenly,
  * never before the first paragraph and never after the last block (the story opens and closes with
- * words). Photos beyond the number of places stay out of the text; the photo strip at the end of
- * the story shows every photo. Returns, for each block index, the photo indexes to show after it.
+ * words). `photos` lists the indexes of the photos allowed in the text, in order; with
+ * `afterFirstHeading`, no photo goes before the first heading, so the opening text stays together.
+ * Photos beyond the number of places stay out of the text; the photo strip at the end of the story
+ * shows every photo. Returns, for each block index, the photo indexes to show after it.
  */
-export function photoPlacement(blocks: string[], photoCount: number): Map<number, number[]> {
+export function photoPlacement(
+  blocks: string[],
+  photos: number[],
+  afterFirstHeading = false,
+): Map<number, number[]> {
   const placement = new Map<number, number[]>();
+  const firstHeading = blocks.findIndex((block) => /^<h[1-6]\b/.test(block));
+  const start = afterFirstHeading && firstHeading > 0 ? firstHeading - 1 : 0;
   const slots = blocks
     .map((block, index) => ({ block, index }))
-    .filter(({ block, index }) => /^<(p|ul|ol)\b/.test(block) && index < blocks.length - 1)
+    .filter(({ block, index }) => /^<(p|ul|ol)\b/.test(block) && index >= start && index < blocks.length - 1)
     .map(({ index }) => index);
-  const inline = Math.min(photoCount, slots.length);
+  const inline = Math.min(photos.length, slots.length);
   for (let photo = 0; photo < inline; photo++) {
-    placement.set(slots[Math.floor(((photo + 1) * slots.length) / (inline + 1))], [photo]);
+    placement.set(slots[Math.floor(((photo + 1) * slots.length) / (inline + 1))], [photos[photo]]);
   }
   return placement;
 }

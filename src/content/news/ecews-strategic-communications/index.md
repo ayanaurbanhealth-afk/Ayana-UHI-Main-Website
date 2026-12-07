@@ -12,6 +12,10 @@ partner: 'ECEWS'
 # No place: the story doesn't state one.
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'The result is strategic communications training that is tailored, practical and grounded in organisational reality'
+# Owner request, 7 Dec 2026: the opening paragraph and key results stay together with no photo
+# between them, and only the wide (landscape) photos sit in the text; the rest are in the photo strip.
+openingWithoutPhotos: true
+bodyPhotos: landscape
 # date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
 photos:
   - src: ./photo-1.jpg

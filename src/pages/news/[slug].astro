@@ -40,7 +40,16 @@ const quote = newsQuote(story);
 const coverIsPortrait = cover ? cover.src.height > cover.src.width : false;
 // The extra photos sit between paragraphs so they flow with the story.
 const blocks = storyBlocks(story);
-const placement = photoPlacement(blocks, gallery.length);
+// A story can keep its opening text free of photos, or show only its tall or only its wide
+// photos in the text.
+const bodyPhotos = gallery
+  .map((photo, index) => ({ photo, index }))
+  .filter(({ photo }) => {
+    const tall = photo.src.height > photo.src.width;
+    return story.data.bodyPhotos === 'portrait' ? tall : story.data.bodyPhotos === 'landscape' ? !tall : true;
+  })
+  .map(({ index }) => index);
+const placement = photoPlacement(blocks, bodyPhotos, story.data.openingWithoutPhotos);
 const more = stories.filter((other) => other.id !== story.id).slice(0, 3);
 
 // Link preview for WhatsApp, LinkedIn and X: the story's main photo as a JPEG.
