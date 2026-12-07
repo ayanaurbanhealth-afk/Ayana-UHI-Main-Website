@@ -5,16 +5,12 @@ import Section from '../ui/Section.astro';
 import { about } from '../../data/home';
 
 // A short summary: Ayana's introduction and a link to the full About page. The photo sits behind
-// the section under the same navy shade as the hero, so the text stays readable.
+// the section and fades into the page colour on the left (.photo-band in global.css), so the text
+// stays readable and the section doesn't repeat the navy hero.
 const photo = about.textOnly ? undefined : about.figure.photo;
 ---
 
-<Section
-  id="about"
-  intro={about.intro}
-  tone={photo ? 'ink' : 'paper'}
-  class:list={[photo && 'photo-band relative isolate overflow-hidden']}
->
+<Section id="about" intro={about.intro} class:list={[photo && 'photo-band relative isolate overflow-hidden']}>
   {photo && (
     <Image
       slot="background"

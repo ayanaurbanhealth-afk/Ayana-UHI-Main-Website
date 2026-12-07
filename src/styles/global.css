@@ -208,20 +208,38 @@
   }
 }
 
-/* .photo-band: the same navy shade for a section with a photo behind it (homepage About). */
 .hero-background::before,
 .photo-band::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   content: '';
+}
+
+.hero-background::before {
   background: linear-gradient(180deg, rgb(18 28 59 / 84%), rgb(18 28 59 / 74%));
 }
 
+/* .photo-band: a section with a photo behind it (homepage About). Unlike the navy hero, the photo
+   fades into the page colour: faint on the left behind the text, clear on the far right. On phones
+   and tablets the text spans the width, so the photo stays faint and shows a little more lower down. */
+.photo-band::before {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-paper) 92%, transparent),
+    color-mix(in srgb, var(--color-paper) 80%, transparent)
+  );
+}
+
 @media (min-width: 64rem) {
-  /* Homepage About: its text runs wider than the hero's, so the darker part reaches further. */
   .photo-band::before {
-    background: linear-gradient(90deg, rgb(18 28 59 / 92%), rgb(18 28 59 / 84%) 72%, rgb(18 28 59 / 40%));
+    background: linear-gradient(
+      90deg,
+      var(--color-paper) 0%,
+      color-mix(in srgb, var(--color-paper) 92%, transparent) 40%,
+      color-mix(in srgb, var(--color-paper) 72%, transparent) 72%,
+      transparent 100%
+    );
   }
 
   .hero-background::before {
