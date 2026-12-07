@@ -44,21 +44,25 @@ export const aboutSections = {
     items: [
       {
         title: 'Equity',
+        icon: 'scale',
         text: 'We put people and communities at the heart of our work, advancing fair access to better health and wellbeing.',
       },
       {
         title: 'Partnership',
+        icon: 'link',
         text: 'We work with, not for, organisations and communities, building trusted relationships that strengthen local leadership and sustainable change.',
       },
       {
         title: 'Innovation',
+        icon: 'bulb',
         text: 'We turn evidence, learning and local insight into practical solutions for complex public health challenges.',
       },
       {
         title: 'Excellence',
+        icon: 'star',
         text: 'We bring technical rigour, integrity and accountability to our work, with a commitment to results that make a lasting difference.',
       },
-    ],
+    ] satisfies { title: string; icon: IconName; text: string }[],
   },
   howWeWork: {
     id: 'how-we-work',
