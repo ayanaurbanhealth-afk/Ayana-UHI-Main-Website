@@ -2,6 +2,8 @@
 title: 'Strengthening Strategic Communications at ECEWS'
 # 1 = most recent. Sent by Ayana on 5 Dec 2026; text replaced with Ayana's revised document on 6 Dec 2026
 # (Our Approach to Strategic Communications Training); the title stays as before (owner's choice).
+# Text replaced again on 7 Dec 2026 with Ayana's fuller version (opening paragraph and key results added
+# before the approach section), word for word; title, photos and quote unchanged.
 # The photos are from Ayana's strategic communications training with ECEWS.
 order: 1
 # Story type, shown in the details line and used by the news page filters.
@@ -33,6 +35,18 @@ photos:
   - src: ./photo-10.jpg
     alt: 'Participants work at the conference table, writing and reviewing handouts.'
 ---
+
+Ayana Urban Health Initiative delivered a two-day strategic communications training for the Excellence Community Education Welfare Scheme (ECEWS) communications team. The engagement aimed to align communications practice with ECEWS' mission and vision, strengthen collaboration across project workstreams, and improve the quality and impact of internal and external communications. Over two days, 11 communications professionals engaged in practical, interactive learning through presentations, exercises, case studies and group discussions with particular attention to storytelling, audience-centred messaging, team cohesion and strategic planning.
+
+**Key results and learning:**
+
+- Participants strengthened their understanding of how strategic communications supports ECEWS’ organizational goals in health, education and economic strengthening.
+- A participatory SWOT analysis identified strong talent, senior leadership support and innovation.
+- The team recognised the value of human-centred storytelling, beneficiary voices and the 5Ws and 1H framework for communicating programme impact.
+- Peer newsletter reviews highlighted the importance of accessible language, strong visual design, testimonials, infographics, video and clearer evidence of results.
+- The workshop reinforced a shared identity across staff supporting CDC-funded SPEED, USAID-funded ACE-5 and other projects.
+
+## Our Approach to Strategic Communications Training
 
 At Ayana Urban Health Initiative (Ayana UHI), we recognise that effective strategic communication is not built through generic training. Every organisation operates within a distinct environment, with its own priorities, audiences, partnerships, systems and communication challenges. Our approach therefore begins with understanding the organisation and designing each workshop around what participants need to do differently and better after the training.
 
