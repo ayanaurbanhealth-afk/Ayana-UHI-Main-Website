@@ -49,7 +49,7 @@ export const figures = {
 
 export const about = {
   intro: {
-    label: 'About',
+    label: 'About us',
     title: 'Public health specialists, based in Nigeria and working across Africa.',
   } satisfies SectionIntro,
   paragraphs: [
