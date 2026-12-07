@@ -8,6 +8,8 @@ import Container from '../../components/ui/Container.astro';
 import Icon from '../../components/ui/Icon.astro';
 import NewsDetails from '../../components/news/NewsDetails.astro';
 import { newsPage as page } from '../../data/news';
+import { site } from '../../data/site';
+import { assetUrl } from '../../lib/asset-url';
 import {
   getNews,
   newsDate,
@@ -88,7 +90,6 @@ const glance = [
           {page.backToNews}
         </a>
       </p>
-
       <header class="lg:col-span-9 lg:col-start-4">
         <NewsDetails story={story} class="mb-4" />
         <h1 id="story-title" class="max-w-4xl font-display text-h2 font-normal text-balance">
@@ -106,7 +107,6 @@ const glance = [
           </dl>
         )}
       </header>
-
       {/* At a glance: beside the story on desktop (sticky), under the title on phones. */}
       <aside aria-label="At a glance" class="lg:col-span-3 lg:col-start-1 lg:row-span-5 lg:row-start-2">
         <div class="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
@@ -129,7 +129,6 @@ const glance = [
           <ShareLinks title={story.data.title} pageUrl={pageUrl} stacked class="mt-8 hidden lg:block" />
         </div>
       </aside>
-
       {cover && (
         <figure class:list={['lg:col-span-9 lg:col-start-4', coverIsPortrait && 'max-w-lg']}>
           <button
@@ -149,6 +148,18 @@ const glance = [
           </button>
           {cover.caption && <figcaption class="mt-3 text-small text-ink-soft">{cover.caption}</figcaption>}
         </figure>
+      )}
+      {/* No cover photo (articles may have none): the Ayana logo on a white panel takes its place. */}
+      {!cover && (
+        <div class="grid aspect-[2/1] place-items-center bg-surface lg:col-span-9 lg:col-start-4">
+          <img
+            src={assetUrl(site.logo.onLight)}
+            alt={site.name}
+            width="550"
+            height="150"
+            class="w-3/5 max-w-md"
+          />
+        </div>
       )}
 
       <div class="news-body news-body--lead max-w-measure lg:col-span-9 lg:col-start-4">
@@ -195,7 +206,6 @@ const glance = [
           <Content />
         )}
       </div>
-
       {/* All the photos in one strip at the end, for readers who just want to look through them. */}
       {photos.length > 1 && (
         <section aria-labelledby="photos-title" class="lg:col-span-9 lg:col-start-4" data-carousel>
@@ -234,10 +244,8 @@ const glance = [
           </ul>
         </section>
       )}
-
       {/* Phones and tablets: share links after the story and its photos. On desktop they sit in the side panel. */}
       <ShareLinks title={story.data.title} pageUrl={pageUrl} ruled class="lg:hidden" />
-
       {more.length > 0 && (
         <nav aria-labelledby="more-title" class="lg:col-span-9 lg:col-start-4">
           <h2 id="more-title" class="label border-t border-ink pt-3 text-ink-soft">

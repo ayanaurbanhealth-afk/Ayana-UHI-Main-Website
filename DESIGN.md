@@ -240,7 +240,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Articles** (owner request, 7 Dec 2026): longer thought pieces, type `Article`, with their own "Articles"
   filter tab. They may have no photo: then the card shows a navy text cover (short gold line, the pulled
-  quote in italic serif) where the photo would be, the story page has no cover photo, and link previews use
+  quote in italic serif) where the photo would be, the story page shows the Ayana logo on a white panel in the cover photo's place, and link previews use
   the logo card. Every other story still needs at least one photo.
 - **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
   count) and the quote in the left margin (sticky on desktop; under the title on phones). Share
