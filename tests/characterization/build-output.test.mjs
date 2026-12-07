@@ -91,3 +91,9 @@ const peopleHtml = readFileSync(join(root, 'dist', 'people', 'index.html'), 'utf
 test('people page HTML matches snapshot', () => {
   matchesSnapshot('people.html', normalizeHtml(peopleHtml));
 });
+
+const aboutHtml = readFileSync(join(root, 'dist', 'about', 'index.html'), 'utf8');
+
+test('about page HTML matches snapshot', () => {
+  matchesSnapshot('about.html', normalizeHtml(aboutHtml));
+});

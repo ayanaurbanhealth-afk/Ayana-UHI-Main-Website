@@ -1,0 +1,175 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import Figure from '../components/ui/Figure.astro';
+import Contact from '../components/home/Contact.astro';
+import Partners from '../components/home/Partners.astro';
+import { aboutPage as page, aboutSections as s } from '../data/about';
+import { boardLink, initials, peopleSections } from '../data/people';
+
+// Text lives in src/data/about.ts. Trustees come from the people page data, so both match.
+const trustees = peopleSections.find((section) => section.id === 'board')?.members ?? [];
+
+// Each section: its plain name in the left margin above a rule (columns 1–3), content in 4–12.
+const sectionClass = 'mt-16 grid scroll-mt-24 gap-y-6 sm:mt-20 lg:grid-cols-12 lg:gap-x-8';
+const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft lg:col-span-3';
+const bodyClass = 'min-w-0 lg:col-span-9';
+---
+
+<Layout title={page.title} description={page.description}>
+  <section aria-labelledby="about-title" class="pt-10 pb-section sm:pt-16">
+    <Container revealGroup>
+      {/* Same heading pattern as the news and people pages: label and rule on top, then the title. */}
+      <div>
+        <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
+        <h1 id="about-title" class="mt-6 font-display text-h1 font-normal text-balance">
+          {page.heading}
+        </h1>
+        <p class="mt-5 max-w-4xl text-lede text-ink-soft">{page.intro}</p>
+      </div>
+
+      <section id={s.whoWeAre.id} aria-labelledby="who-we-are-title" class={sectionClass}>
+        <h2 id="who-we-are-title" class={nameClass}>
+          {s.whoWeAre.title}
+        </h2>
+        <div class:list={[bodyClass, 'grid gap-8 lg:grid-cols-9']}>
+          <div class="max-w-measure space-y-5 lg:col-span-5">
+            {s.whoWeAre.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+          <Figure
+            photoSlot={page.figure}
+            sizes="(min-width: 1024px) 30vw, 100vw"
+            widths={[640, 960, 1280, 1600]}
+            quality={84}
+            fill
+            class="lg:col-span-4"
+          />
+        </div>
+      </section>
+
+      <section id={s.missionVision.id} aria-labelledby="mission-title" class={sectionClass}>
+        <h2 id="mission-title" class={nameClass}>
+          {s.missionVision.title}
+        </h2>
+        <dl class:list={[bodyClass, 'grid gap-10 md:grid-cols-2 md:gap-8']}>
+          {s.missionVision.statements.map((statement) => (
+            <div>
+              <dt class="label text-ink-soft">{statement.title}</dt>
+              <dd class="mt-3 font-display text-h4 italic">{statement.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id={s.values.id} aria-labelledby="values-title" class={sectionClass}>
+        <h2 id="values-title" class={nameClass}>
+          {s.values.title}
+        </h2>
+        <div class={bodyClass}>
+          {/* Dummy text until Ayana supplies its values: framed with a dashed line so it can't be missed. */}
+          {s.values.placeholder && (
+            <p class="mb-6 border border-dashed border-field px-4 py-3 text-small text-ink-soft">
+              Placeholder: dummy text until Ayana supplies its values.
+            </p>
+          )}
+          <dl class="grid gap-x-8 md:grid-cols-2">
+            {s.values.items.map((value) => (
+              <div class="border-t border-rule py-5">
+                <dt class="font-display text-h4">{value.title}</dt>
+                <dd class="mt-1 text-ink-soft">{value.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section id={s.howWeWork.id} aria-labelledby="how-we-work-title" class={sectionClass}>
+        <h2 id="how-we-work-title" class={nameClass}>
+          {s.howWeWork.title}
+        </h2>
+        <div class={bodyClass}>
+          {s.howWeWork.paragraphs.map((paragraph) => (
+            <p class="max-w-measure">{paragraph}</p>
+          ))}
+          <dl class="mt-10 grid grid-cols-3 gap-x-6 border-t border-ink pt-6">
+            {s.howWeWork.figures.map((figure) => (
+              <div>
+                <dt class="sr-only">{figure.label}</dt>
+                <dd>
+                  <span class="block font-display text-figure tabular-nums">{figure.value}</span>
+                  <span class="mt-1 block text-small text-ink-soft">{figure.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section id={s.whyAyana.id} aria-labelledby="why-ayana-title" class={sectionClass}>
+        <h2 id="why-ayana-title" class={nameClass}>
+          {s.whyAyana.title}
+        </h2>
+        <div class={bodyClass}>
+          {s.whyAyana.paragraphs.map((paragraph) => (
+            <p class="max-w-measure text-lede">{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section id={s.governance.id} aria-labelledby="governance-title" class={sectionClass}>
+        <h2 id="governance-title" class={nameClass}>
+          {s.governance.title}
+        </h2>
+        <div class={bodyClass}>
+          <p class="max-w-measure">{s.governance.text}</p>
+          <ul
+            aria-label={s.governance.trusteesTitle}
+            class="mt-8 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-4 lg:grid-cols-7"
+          >
+            {trustees.map((person) => (
+              <li>
+                {person.photo ? (
+                  <Image
+                    src={person.photo.src}
+                    alt=""
+                    widths={[160, 240, 320]}
+                    sizes="(min-width: 1024px) 7rem, (min-width: 640px) 20vw, 30vw"
+                    class="aspect-square w-full bg-paper-sunk object-cover"
+                    style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+                  />
+                ) : (
+                  <div
+                    class="grid aspect-square w-full place-items-center bg-ink font-display text-h4 text-on-ink"
+                    aria-hidden="true"
+                  >
+                    {initials(person.name)}
+                  </div>
+                )}
+                <p class="mt-2 text-caption leading-snug">{person.name}</p>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={boardLink.href}
+            class="mt-6 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
+          >
+            {boardLink.label}
+          </a>
+        </div>
+      </section>
+
+      <section id={s.partners.id} aria-labelledby="partners-text-title" class={sectionClass}>
+        <h2 id="partners-text-title" class={nameClass}>
+          {s.partners.title}
+        </h2>
+        <p class:list={[bodyClass, 'max-w-measure']}>{s.partners.text}</p>
+      </section>
+    </Container>
+  </section>
+  {/* The same partner strip and contact section as the homepage. */}
+  <Partners />
+  <Contact />
+</Layout>

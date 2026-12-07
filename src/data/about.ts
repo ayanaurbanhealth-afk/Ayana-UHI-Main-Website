@@ -1,0 +1,93 @@
+// All copy for the About page (/about/), in page order. Edit text here, not in the page.
+// Rule: no new copy for Ayana. Each block names its source. Where the homepage already holds the
+// same text, it is taken from home.ts so both places always match.
+import { about, figures, team } from './home';
+import { site } from './site';
+
+export const aboutPage = {
+  title: `About | ${site.name}`,
+  // Organisational profile, p.1 ("About us"), first sentence.
+  description:
+    'Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja, Nigeria.',
+  label: 'About',
+  heading: 'About Ayana',
+  // Ayana's own introduction, already on the homepage.
+  intro: about.paragraphs[0],
+  figure: about.figure,
+};
+
+/** Each section: a plain name in the left margin, its content on the right. */
+export const aboutSections = {
+  whoWeAre: {
+    id: 'who-we-are',
+    title: 'Who we are',
+    // Organisational profile, p.1 ("About us"), word for word.
+    paragraphs: [
+      'Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja, Nigeria. Ayana UHI works to improve health outcomes and address health inequities through technical assistance, health systems strengthening, programme management, advancing research and learning, and building strategic partnerships across Africa.',
+      'Ayana UHI is dedicated to building healthy communities and strengthening healthcare systems in both urban and rural settings. The organisation brings together experienced public health professionals, researchers, programme managers and development practitioners to design and implement innovative, evidence-based solutions to complex health challenges.',
+    ],
+  },
+  missionVision: {
+    id: 'mission-and-vision',
+    title: 'Mission and vision',
+    // Word for word from the profile, already on the homepage.
+    statements: [about.mission, about.vision],
+  },
+  values: {
+    id: 'values',
+    title: 'Our values',
+    // DUMMY TEXT. Owner decision, 7 Dec 2026: placeholders until Ayana supplies its values.
+    // Replace every item before this goes live.
+    placeholder: true,
+    items: [
+      {
+        title: 'Value one',
+        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+      },
+      {
+        title: 'Value two',
+        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+      },
+      {
+        title: 'Value three',
+        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+      },
+      {
+        title: 'Value four',
+        text: 'Placeholder text. Ayana to supply this value and one line on what it means.',
+      },
+    ],
+  },
+  howWeWork: {
+    id: 'how-we-work',
+    title: 'How we work',
+    // Organisational profile, p.2 ("Experience and Capability"), word for word.
+    paragraphs: [
+      'Ayana UHI supports governments, donors, civil society organisations and communities with programme design, implementation support, evaluations, health systems assessments, operational research, policy engagement, capacity strengthening and knowledge management. The organisation combines contextual understanding with technical depth, practical delivery experience and strong stakeholder relationships.',
+    ],
+    // Team size (profile p.2), as shown on the homepage. The homepage's first figure (20+ years)
+    // describes individual experience, so it is left out here.
+    figures: figures.items.slice(1),
+  },
+  whyAyana: {
+    id: 'why-ayana',
+    title: 'Why Ayana',
+    // Organisational profile, p.4 ("Value Proposition"), word for word.
+    paragraphs: [
+      'Ayana UHI offers a strong African-led platform for designing, strengthening and scaling practical public health solutions. The organisation combines deep contextual knowledge, technical excellence, trusted stakeholder relationships and a commitment to evidence-informed decision-making. Ayana UHI is well positioned to support high-impact initiatives funded by leading global health donors, including the Gates Foundation, particularly in primary health care, health equity, community systems, implementation support, learning and health systems strengthening.',
+    ],
+  },
+  governance: {
+    id: 'governance',
+    title: 'Governance',
+    // Already on the homepage and the people page (from profile p.4).
+    text: team.governance.text,
+    trusteesTitle: 'Board of Trustees',
+  },
+  partners: {
+    id: 'partners',
+    title: 'Partners',
+    // Organisational profile, p.2 ("Partnerships and Networks"), word for word.
+    text: 'Ayana UHI collaborates with a diverse network of national and international partners, including ECEWS, ChildPlus Africa, NM House, Entre-Nous Connect, Community Life Advancement Project (CLAP), and other public health and development organizations.',
+  },
+};
