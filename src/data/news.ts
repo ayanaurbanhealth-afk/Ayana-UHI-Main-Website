@@ -1,7 +1,7 @@
 // Copy for the news pages. Heading and introduction are Ayana's own words (Stories of Change, Dec 2026).
 export const newsPage = {
-  title: 'News | Ayana Urban Health Initiative',
-  label: 'News',
+  title: 'News and articles | Ayana Urban Health Initiative',
+  label: 'News and articles',
   heading: 'News stories that inspire change',
   tagline: 'Transforming ideas into impact.',
   intro:
@@ -14,7 +14,7 @@ export const newsPage = {
 };
 
 export const latestNews = {
-  label: 'News',
+  label: 'News and articles',
   title: 'Latest news.',
   /** The homepage strip appears only when at least this many stories exist. */
   minimumStories: 3,

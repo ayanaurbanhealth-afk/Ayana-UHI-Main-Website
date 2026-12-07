@@ -10,37 +10,44 @@ import { z } from 'astro/zod';
 const news = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/news' }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      /** Publication date. Optional until Ayana confirms dates; dated stories sort newest first. */
-      date: z.coerce.date().optional(),
-      /** Fallback order while there are no dates: 1 = most recent. */
-      order: z.number().int().positive(),
-      /** Show this story in the featured panel at the top of the news page. Without one, the newest story is featured. */
-      featured: z.boolean().optional(),
-      /** What kind of story: shown in the details line and used by the news page filters. */
-      type: z.enum(['Milestone', 'Partnership', 'Engagement', 'Perspective']),
-      /** Main partner organisation named in the story, if there is one. */
-      partner: z.string().optional(),
-      /** Where it happened, only as the story states it. */
-      place: z.string().optional(),
-      /** Pulled quote: copied word for word from the story (a test checks this). */
-      quote: z.string().optional(),
-      /** Optional headline figures shown under the title, e.g. { value: '2 days', label: 'interactive learning' }. */
-      figures: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
-      /** Optional short summary for lists and link previews. Without it, the first paragraph is used. */
-      summary: z.string().optional(),
-      photos: z
-        .array(
-          z.object({
-            src: image(),
-            /** What the photo shows, for people using screen readers. */
-            alt: z.string(),
-            caption: z.string().optional(),
-          }),
-        )
-        .min(1),
-    }),
+    z
+      .object({
+        title: z.string(),
+        /** Publication date. Optional until Ayana confirms dates; dated stories sort newest first. */
+        date: z.coerce.date().optional(),
+        /** Fallback order while there are no dates: 1 = most recent. */
+        order: z.number().int().positive(),
+        /** Show this story in the featured panel at the top of the news page. Without one, the newest story is featured. */
+        featured: z.boolean().optional(),
+        /** What kind of story: shown in the details line and used by the news page filters. */
+        type: z.enum(['Milestone', 'Partnership', 'Engagement', 'Perspective', 'Article']),
+        /** Main partner organisation named in the story, if there is one. */
+        partner: z.string().optional(),
+        /** Where it happened, only as the story states it. */
+        place: z.string().optional(),
+        /** Pulled quote: copied word for word from the story (a test checks this). */
+        quote: z.string().optional(),
+        /** Optional headline figures shown under the title, e.g. { value: '2 days', label: 'interactive learning' }. */
+        figures: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+        /** Optional short summary for lists and link previews. Without it, the first paragraph is used. */
+        summary: z.string().optional(),
+        /** Photo 1 is the main photo. Required, except for articles: without one, an article shows a
+         *  navy text cover with its pulled quote (owner request, 7 Dec 2026). */
+        photos: z
+          .array(
+            z.object({
+              src: image(),
+              /** What the photo shows, for people using screen readers. */
+              alt: z.string(),
+              caption: z.string().optional(),
+            }),
+          )
+          .default([]),
+      })
+      .refine((story) => story.type === 'Article' || story.photos.length > 0, {
+        message: 'Every story except an article needs at least one photo.',
+        path: ['photos'],
+      }),
 });
 
 export const collections = { news };

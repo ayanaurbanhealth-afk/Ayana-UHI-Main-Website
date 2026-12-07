@@ -221,7 +221,7 @@ The homepage starts with light navigation and the reverse logo over the aerial. 
 
 News supports trust; it never leads. On the homepage it sits near the end, before Contact.
 
-- **Details line** on story pages: type (Milestone, Partnership, Engagement, Perspective) · partner ·
+- **Details line** on story pages: type (Milestone, Partnership, Engagement, Perspective, Article) · partner ·
   place · date (only when known). Type, partner and place come from the story;
   never add a place the story doesn't state.
 - **Pulled quote:** one per story, copied word for word from the story (a test checks this), set in
@@ -236,8 +236,12 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   so no card sits alone), then a solid "All news" button to the news page. No featured panel
   here. Hidden when there are fewer than three stories.
 - **Featured story:** the news page features the story marked `featured: true` in its details (currently TA Connect), or the newest story if none is marked.
-- **News page:** a "News" label with a full-width rule on top, then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
+- **News page:** a "News and articles" label with a full-width rule on top (the menu says "News and articles" too; owner request, 7 Dec 2026), then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
+- **Articles** (owner request, 7 Dec 2026): longer thought pieces, type `Article`, with their own "Articles"
+  filter tab. They may have no photo: then the card shows a navy text cover (short gold line, the pulled
+  quote in italic serif) where the photo would be, the story page has no cover photo, and link previews use
+  the logo card. Every other story still needs at least one photo.
 - **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
   count) and the quote in the left margin (sticky on desktop; under the title on phones). Share
   links sit in that margin on desktop; on phones and tablets they come after the story and its

@@ -46,6 +46,7 @@ export const newsTypes = [
   { type: 'Partnership', label: 'Partnerships' },
   { type: 'Engagement', label: 'Engagements' },
   { type: 'Perspective', label: 'Perspectives' },
+  { type: 'Article', label: 'Articles' },
 ] as const;
 
 /** The details line: type, partner, place and date (when known). */
