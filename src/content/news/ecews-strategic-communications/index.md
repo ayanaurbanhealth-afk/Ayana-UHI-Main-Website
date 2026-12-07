@@ -40,7 +40,7 @@ photos:
     alt: 'Participants work at the conference table, writing and reviewing handouts.'
 ---
 
-Ayana Urban Health Initiative delivered a two-day strategic communications training for the Excellence Community Education Welfare Scheme (ECEWS) communications team. The engagement aimed to align communications practice with ECEWS' mission and vision, strengthen collaboration across project workstreams, and improve the quality and impact of internal and external communications. Over two days, 11 communications professionals engaged in practical, interactive learning through presentations, exercises, case studies and group discussions with particular attention to storytelling, audience-centred messaging, team cohesion and strategic planning.
+Ayana Urban Health Initiative delivered a two-day strategic communications training for Excellence Community Education Welfare Scheme (ECEWS) communications team. The engagement aimed to align communications practice with ECEWS' mission and vision, strengthen collaboration across project workstreams, and improve the quality and impact of internal and external communications. Over two days, 11 communications professionals engaged in practical, interactive learning through presentations, exercises, case studies and group discussions with particular attention to storytelling, audience-centred messaging, team cohesion and strategic planning.
 
 **Key results and learning:**
 
