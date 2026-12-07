@@ -99,7 +99,7 @@ workflow**. It needs, in GitHub **Settings → Secrets and variables → Actions
 | `FTP_USERNAME`   | Secret   | An FTP login from DirectAdmin (**Account Manager → FTP Management**)         |
 | `FTP_PASSWORD`   | Secret   | That login's password                                                        |
 | `FTP_SERVER_DIR` | Variable | Optional. The website folder as the FTP login sees it, ending in `/`         |
-| `FTP_PROTOCOL`   | Variable | Optional. `ftp` (default) or `ftps`, once an upload over FTPS has been tried |
+| `FTP_PROTOCOL`   | Variable | Optional. `ftps` (default, encrypted) or `ftp` if the host ever refuses FTPS |
 
 `FTP_SERVER_DIR` defaults to `domains/ayanaurbanhealth.com/public_html/`, which is right for the
 main account login. To check it for another login, connect with an FTP client such as FileZilla:

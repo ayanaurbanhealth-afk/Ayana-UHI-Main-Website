@@ -145,7 +145,7 @@ ayana-uhi-site/
 | H3 duplicated facts                         | Done: phone link, address, team-size sentence, asset URLs and theme colour are each defined once (the theme colour is noted as mirroring the CSS token) |
 | H4 type checking                            | Done: `tsconfig` (strict), content types, `npm run check`                                                                                               |
 | H5 formatter                                | Done: Prettier + Astro + Tailwind plugins, `npm run format`                                                                                             |
-| H6 plain FTP                                | **Open**: needs approval and confirmation that WhoGoHost supports FTPS                                                                                  |
+| H6 plain FTP                                | **Done**: deploy defaults to `ftps`; set the `FTP_PROTOCOL` variable to `ftp` to fall back                                                              |
 | M1–M4 repeated markup, ternaries, SVGs, nav | Done: `Container`, `Section`, `SectionHeading`, `Icon`, `cardStyles`, `mainNav`/`primaryCta`                                                            |
 | M5 asset URLs                               | Done: one `assetUrl()` helper                                                                                                                           |
 | M6 client script                            | Done: `src/scripts/*`, one module per behaviour                                                                                                         |
