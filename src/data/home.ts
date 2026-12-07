@@ -248,6 +248,14 @@ export const team = {
       note: 'Spent over a decade as an Acquisition and Assistance Specialist with the USAID Nigeria Mission.',
       portrait,
     },
+    {
+      // Added 7 Dec 2026. Bio word for word as supplied by the owner; no note supplied.
+      name: 'Ms Favour Onyeche Adams',
+      role: 'Public Health Specialist',
+      credentials: 'MBA, DPro',
+      bio: 'Favour Onyeche Adams, MBA, DPro is a gender and public health specialist with over 15 years’ experience in gender equality, GBV prevention and response, safeguarding, SRHR and health systems strengthening. She brings extensive experience working with governments, donors and civil society to strengthen inclusive, evidence-informed health programmes.',
+      portrait,
+    },
   ] satisfies TeamMember[],
   governance: {
     title: 'Governance',
