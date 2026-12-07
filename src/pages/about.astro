@@ -68,7 +68,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
                 <Icon name={statement.icon} size={36} />
               </span>
               <dt class="label text-ink-soft">{statement.title}</dt>
-              <dd class="mt-3 font-display text-h4 italic">{statement.text}</dd>
+              <dd class="mt-3 max-w-measure">{statement.text}</dd>
             </div>
           ))}
         </dl>
@@ -118,7 +118,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
         </h2>
         <div class:list={[bodyClass, 'space-y-5']}>
           {s.whyAyana.paragraphs.map((paragraph) => (
-            <p class="max-w-measure text-lede">{paragraph}</p>
+            <p class="max-w-measure">{paragraph}</p>
           ))}
         </div>
       </section>
