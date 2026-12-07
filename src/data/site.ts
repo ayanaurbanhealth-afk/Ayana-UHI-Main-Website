@@ -62,7 +62,7 @@ export const site = {
 
 /** Header navigation. Home-page anchors are written as "/#id" so they work from every page. */
 export const mainNav: Link[] = [
-  { href: '/#about', label: 'About' },
+  { href: '/about/', label: 'About us' },
   { href: '/#practice', label: 'What we do' },
   { href: '/#work', label: 'Our work' },
   { href: '/people/', label: 'Our people' },
