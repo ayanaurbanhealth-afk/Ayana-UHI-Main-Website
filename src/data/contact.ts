@@ -1,4 +1,5 @@
 // Copy for the contact page (/contact/). Edit text here, not in the page.
+import { contact } from './home';
 import { site } from './site';
 import type { SelectOption } from './types';
 
@@ -6,14 +7,15 @@ export const contactPage = {
   title: `Contact | ${site.name}`,
   description: `Contact ${site.short} in ${site.address.country} about a health programme, proposal or evaluation.`,
   label: 'Contact',
-  heading: 'Tell us about your programme.',
+  // Owner request, 7 Dec 2026: every contact section uses the exact same heading and text, so they
+  // come from the homepage contact section (home.ts) and always match.
+  heading: contact.intro.title,
   /** Shown with the enquiry form (site.formEnabled). */
-  intro:
-    'A few lines is enough to start: who funds the work, where it is, the timeline, and the help you need. If you would rather talk, use the phone number on this page.',
-  /** Shown while the form is off: the phone is the way in. */
-  introPhone:
-    'Call us to talk it through: who funds the work, where it is, the timeline, and the help you need.',
-  introDirect: 'Call or email us with a few details: where the work is, the timeline, and the help you need.',
+  intro: contact.text,
+  /** Shown while the form is off and the email isn't confirmed. */
+  introPhone: contact.text,
+  /** Shown while the form is off and the email is confirmed. */
+  introDirect: contact.text,
   phoneLabel: 'Phone',
   emailLabel: 'Email',
   fields: {
