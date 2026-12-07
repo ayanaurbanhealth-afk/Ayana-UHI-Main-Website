@@ -1,0 +1,356 @@
+---
+import { Image } from 'astro:assets';
+import { initials, type Person } from '../../data/people';
+
+/**
+ * DRAFT (profiles-card-deck branch): one group of people as a deck of large portrait cards, with
+ * the name and position on each card. Used in the About page's Governance section.
+ *
+ * Wider screens: the cards overlap in a row, each showing a strip of itself behind the next.
+ * Pointing at, tapping or tabbing to a card brings it to the front.
+ * Phones: the cards sit in a pile, the next two peeking out below the top one. Swipe the top card
+ * either way and it slides out and tucks in at the back; the previous arrow brings the back card
+ * to the top.
+ * Both: the arrow buttons and the arrow keys step through the deck; it loops at the end.
+ */
+interface Props {
+  people: Person[];
+  /** Read out by screen readers, e.g. "Our core team". */
+  label: string;
+}
+const { people, label } = Astro.props;
+---
+
+<div class="profile-deck" data-deck>
+  <ul class="deck-cards" style={`--n: ${people.length}`} aria-label={label}>
+    {people.map((person, i) => (
+      <li class="deck-card" style={`--i: ${i}; --d: ${i}`} data-card>
+        <button type="button" class="deck-face" aria-label={`${person.name}, ${person.position}`}>
+          {person.photo ? (
+            <Image
+              src={person.photo.src}
+              alt=""
+              widths={[320, 480, 640]}
+              sizes="(min-width: 640px) 20rem, 80vw"
+              class="deck-photo"
+              draggable="false"
+              style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+            />
+          ) : (
+            <span class="deck-initials font-display" aria-hidden="true">
+              {initials(person.name)}
+            </span>
+          )}
+          <span class="deck-caption" aria-hidden="true">
+            <span class="block font-display text-h4">{person.name}</span>
+            {person.credentials && (
+              <span class="label mt-1 block text-on-ink-soft">{person.credentials}</span>
+            )}
+            <span class="mt-1 block text-small text-on-ink-soft">{person.position}</span>
+          </span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-6 flex items-center gap-3">
+    <button type="button" class="deck-step" data-step="-1" aria-label="Previous person">
+      ←
+    </button>
+    <button type="button" class="deck-step" data-step="1" aria-label="Next person">
+      →
+    </button>
+    <p class="text-small text-ink-soft" aria-live="polite" data-count></p>
+  </div>
+</div>
+
+<style>
+  /* The deck measures its own width, so a card is never wider than the column it sits in. */
+  .profile-deck {
+    container-type: inline-size;
+  }
+
+  .deck-cards {
+    --card-w: min(20rem, 100cqw);
+    --card-h: calc(var(--card-w) * 1.25);
+  }
+
+  .deck-face {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: var(--card-h);
+    overflow: hidden;
+    border: 2px solid var(--color-paper);
+    border-radius: var(--radius-portrait);
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    text-align: left;
+    cursor: pointer;
+    box-shadow:
+      0 1px 2px rgb(18 28 59 / 0.12),
+      0 12px 32px -12px rgb(18 28 59 / 0.45);
+  }
+
+  .deck-face:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .deck-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .deck-initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+  }
+
+  /* Name and position on a navy fade at the foot of the card; only the front card shows it. */
+  .deck-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 4rem 1.25rem 1.25rem;
+    background: linear-gradient(to top, rgb(18 28 59 / 0.94) 0%, rgb(18 28 59 / 0.8) 55%, transparent 100%);
+    opacity: 0;
+  }
+
+  .deck-card[data-active] .deck-caption {
+    opacity: 1;
+  }
+
+  .deck-step {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-full);
+    font-size: 1.125rem;
+    cursor: pointer;
+  }
+
+  .deck-step:hover {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
+
+  /* Phones: a pile. --d is how far back a card sits (0 = top); the next two peek out below. */
+  .deck-cards {
+    position: relative;
+    height: calc(var(--card-h) + 2rem);
+  }
+
+  .deck-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--card-w);
+    z-index: calc(var(--n) - var(--d));
+    transform: translateX(-50%) translateY(calc(min(var(--d), 2) * 0.9rem))
+      scale(calc(1 - min(var(--d), 2) * 0.06));
+    transform-origin: 50% 100%;
+  }
+
+  .deck-card[data-buried] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* A card on its way to or from the back of the pile stays visible while it moves. */
+  .deck-card[data-tucking] {
+    opacity: 1;
+  }
+
+  .deck-card:not([data-active]) .deck-face {
+    filter: saturate(0.75) brightness(0.9);
+  }
+
+  .deck-card[data-active] .deck-face {
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  /* Wider screens: one row, each card showing a strip of itself behind the next. */
+  @media (min-width: 40rem) {
+    .deck-card,
+    .deck-card[data-buried] {
+      top: 1rem;
+      left: calc(var(--i) * (100% - var(--card-w)) / max(var(--n) - 1, 1));
+      z-index: var(--z, 1);
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .deck-face {
+      transform: translateY(0.75rem) scale(0.96);
+    }
+
+    .deck-card[data-active] .deck-face {
+      transform: translateY(-0.5rem) scale(1);
+      cursor: pointer;
+      box-shadow:
+        0 2px 4px rgb(18 28 59 / 0.15),
+        0 28px 48px -16px rgb(18 28 59 / 0.55);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .deck-card,
+    .deck-face,
+    .deck-caption {
+      transition:
+        transform 400ms var(--ease-out),
+        filter 400ms var(--ease-out),
+        box-shadow 400ms var(--ease-out),
+        opacity 300ms var(--ease-out);
+    }
+
+    .deck-face[data-dragging] {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stacked = window.matchMedia('(min-width: 40rem)');
+
+  for (const deck of document.querySelectorAll<HTMLElement>('[data-deck]')) {
+    const cards = [...deck.querySelectorAll<HTMLElement>('[data-card]')];
+    const faces = cards.map((card) => card.querySelector('button')!);
+    const count = deck.querySelector<HTMLElement>('[data-count]');
+    const n = cards.length;
+    let active = 0;
+
+    const show = (index: number) => {
+      active = (index + n) % n;
+      cards.forEach((card, i) => {
+        const depth = (i - active + n) % n; // phones: how far back in the pile
+        card.toggleAttribute('data-active', i === active);
+        card.toggleAttribute('data-buried', depth > 2);
+        card.style.setProperty('--d', String(depth));
+        card.style.setProperty('--z', String(n - Math.abs(i - active))); // wider screens
+      });
+      if (count) count.textContent = `${active + 1} of ${n}`;
+    };
+
+    // Phones: cards move like a real pile. "Next" slides the top card out to one side and tucks
+    // it in at the back; "previous" slides the back card out and lays it on top.
+    const OUT = 340; // ms, sliding out (gentle start and finish)
+    const IN = 520; // ms, settling into place
+    const slideOut = 'cubic-bezier(0.45, 0, 0.55, 1)';
+    const settle = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const aside = (direction: number) => `translateX(${direction * 108}%) rotate(${direction * 5}deg)`;
+    let moving = false;
+    const finish = (card: HTMLElement, face: HTMLElement) => {
+      window.setTimeout(() => {
+        card.removeAttribute('data-tucking');
+        face.style.transition = '';
+        moving = false;
+      }, IN);
+    };
+
+    // direction -1 = out to the left, 1 = out to the right.
+    const sendToBack = (direction: number) => {
+      if (stacked.matches || reducedMotion.matches) return show(active + 1);
+      if (moving) return;
+      moving = true;
+      const card = cards[active]!;
+      const face = faces[active]!;
+      face.removeAttribute('data-dragging');
+      face.style.transition = `transform ${OUT}ms ${slideOut}`;
+      face.style.transform = aside(direction);
+      window.setTimeout(() => {
+        card.setAttribute('data-tucking', '');
+        show(active + 1); // now the bottom of the pile: it slides back in underneath
+        face.style.transition = `transform ${IN}ms ${settle}`;
+        face.style.transform = '';
+        finish(card, face);
+      }, OUT);
+    };
+
+    const bringFromBack = () => {
+      const previous = active - 1;
+      if (stacked.matches || reducedMotion.matches) return show(previous);
+      if (moving) return;
+      moving = true;
+      const index = (previous + n) % n;
+      const card = cards[index]!;
+      const face = faces[index]!;
+      // Start beside the pile, out of sight behind the top card's edge, then lay it on top.
+      face.style.transition = 'none';
+      face.style.transform = aside(-1);
+      card.setAttribute('data-tucking', '');
+      face.getBoundingClientRect();
+      show(previous);
+      requestAnimationFrame(() => {
+        face.style.transition = `transform ${IN}ms ${settle}`;
+        face.style.transform = '';
+        finish(card, face);
+      });
+    };
+
+    faces.forEach((face, i) => {
+      face.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse' && stacked.matches) show(i);
+      });
+      face.addEventListener('focus', () => stacked.matches && show(i));
+      face.addEventListener('click', () => stacked.matches && show(i));
+      face.addEventListener('keydown', (event) => {
+        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        show(active + step);
+        faces[active]!.focus();
+      });
+
+      // Swiping the top card on phones.
+      let startX = 0;
+      let dx = 0;
+      face.addEventListener('pointerdown', (event) => {
+        if (stacked.matches || i !== active || moving) return;
+        startX = event.clientX;
+        dx = 0;
+        face.setPointerCapture(event.pointerId);
+        face.setAttribute('data-dragging', '');
+      });
+      face.addEventListener('pointermove', (event) => {
+        if (!face.hasAttribute('data-dragging') || stacked.matches) return;
+        dx = event.clientX - startX;
+        face.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`;
+      });
+      const release = () => {
+        if (!face.hasAttribute('data-dragging') || stacked.matches) return;
+        if (Math.abs(dx) > 70) {
+          sendToBack(dx < 0 ? -1 : 1);
+        } else {
+          face.removeAttribute('data-dragging');
+          face.style.transform = '';
+        }
+      };
+      face.addEventListener('pointerup', release);
+      face.addEventListener('pointercancel', release);
+    });
+
+    // The arrows: next sends the top card to the back; previous brings the back card to the top.
+    for (const button of deck.querySelectorAll<HTMLElement>('[data-step]')) {
+      button.addEventListener('click', () =>
+        button.dataset.step === '1' ? sendToBack(-1) : bringFromBack(),
+      );
+    }
+
+    stacked.addEventListener('change', () => show(active));
+    show(0);
+  }
+</script>
