@@ -64,7 +64,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
         <dl class:list={[bodyClass, 'grid gap-10 md:grid-cols-2 md:gap-8']}>
           {s.missionVision.statements.map((statement) => (
             <div>
-              <span class="mb-4 block text-ink" aria-hidden="true">
+              <span class="mb-4 block text-orange" aria-hidden="true">
                 <Icon name={statement.icon} size={36} />
               </span>
               <dt class="label text-ink-soft">{statement.title}</dt>
@@ -82,7 +82,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
           <dl class="grid gap-x-8 md:grid-cols-2">
             {s.values.items.map((value) => (
               <div class="border-t border-rule py-5">
-                <span class="mb-3 block text-ink" aria-hidden="true">
+                <span class="mb-3 block text-orange" aria-hidden="true">
                   <Icon name={value.icon} size={28} />
                 </span>
                 <dt class="font-display text-h4">{value.title}</dt>

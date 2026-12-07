@@ -171,11 +171,14 @@ Captions carry no figure numbers.
   exception is portraits: a 4:5 rectangle with softened 8px corners (`rounded-portrait`), owner
   choice 7 Dec 2026, so faces don't sit in hard-edged blocks.
 - No decorative icons. The only icons are menu, close and arrows, plus the thin-line target and eye
-  that mark Mission and Vision on the About page (owner request, 7 Dec 2026).
+  that mark Mission and Vision and the scale, linked circles, bulb and star that mark the four values
+  on the About page (owner requests, 7 Dec 2026).
 - Partner logos and names scroll on the page background in a 40-second loop with soft edges. Hovering pauses the strip. Reduced motion shows a static layout. Organisations without logos use semibold Public Sans and sit between logos in the loop.
 - No motion beyond the entrance and reveals above: no bouncing, parallax, looping effects or
   animated numbers. The partner strip is the one loop.
-- No gold text on paper, and no second accent colour.
+- No gold text on paper, and no second accent colour. One exception: the About page icons are
+  `orange` (#CC7410, Ayana's logo orange deepened to 3.12:1 on paper; owner request, 7 Dec 2026).
+  Never use it for text: it is too pale to read.
 - Real photos of the team and the work come first. Credited stand-ins are allowed for now (see
   Photos), never presented as Ayana's own.
 - No centred section layouts. Text aligns to the grid's left edge.

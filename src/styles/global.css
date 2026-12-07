@@ -33,6 +33,9 @@
 
   /* The one accent. Gold is a FILL behind ink (9.09:1), never text on paper. */
   --color-gold: #f2b523;
+  /* Ayana logo orange (#E8901C) deepened just enough for line icons: 3.12:1 on paper (icons need
+     3:1). Used only for the About page icons (owner request, 7 Dec 2026). Never for text. */
+  --color-orange: #cc7410;
 
   /* Links on light surfaces */
   --color-link: #1f5f82; /* 6.28:1 paper, 5.64:1 paper-sunk */
