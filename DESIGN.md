@@ -239,7 +239,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **News page:** a "News and articles" label with a full-width rule on top (the menu says "News and articles" too; owner request, 7 Dec 2026), then the title and Ayana's intro below (stacked on every screen size), the featured panel, then "All stories" as a grid of
   cards with quiet filter tabs (blue underline when active). Filters appear only with JavaScript.
 - **Articles** (owner request, 7 Dec 2026): longer thought pieces, type `Article`, with their own "Articles"
-  filter tab. They may have no photo: then the card shows a navy text cover (the white Ayana logo at the top, then a short gold line and the pulled
+  filter tab. They may have no photo: then the card shows a navy cover (the white Ayana logo filling most of it, then a short excerpt of the pulled
   quote in italic serif) where the photo would be, the story page shows the Ayana logo on a white panel in the cover photo's place, and link previews use
   the logo card. Every other story still needs at least one photo.
 - **Story page:** "At a glance" facts (type, partner, place, date; no reading time or photo
