@@ -3,15 +3,18 @@ import { Image } from 'astro:assets';
 import { initials, type Person } from '../../data/people';
 
 /**
- * DRAFT (profiles-card-deck branch): one group of people as a deck of large portrait cards.
- * The cards overlap, each showing a strip of itself behind the next. Hovering, tapping or
- * focusing a card brings it to the front, with the person's name and position on it. The
- * arrow buttons (and the arrow keys) move through the deck one card at a time.
- * On phones the deck becomes a row of cards you swipe through.
+ * DRAFT (profiles-card-deck branch): one group of people as a deck of large portrait cards, with
+ * the name and position on each card. Used in the About page's Governance section.
+ *
+ * Wider screens: the cards overlap in a row, each showing a strip of itself behind the next.
+ * Pointing at, tapping or tabbing to a card brings it to the front.
+ * Phones: the cards sit in a pile, the next two peeking out below the top one. Swipe the top card
+ * away (left for the next person, right for the previous one) to show the next.
+ * Both: the arrow buttons and the arrow keys step through the deck; it loops at the end.
  */
 interface Props {
   people: Person[];
-  /** Read out by screen readers, e.g. "Core team". */
+  /** Read out by screen readers, e.g. "Our core team". */
   label: string;
 }
 const { people, label } = Astro.props;
@@ -20,15 +23,16 @@ const { people, label } = Astro.props;
 <div class="profile-deck" data-deck>
   <ul class="deck-cards" style={`--n: ${people.length}`} aria-label={label}>
     {people.map((person, i) => (
-      <li class="deck-card" style={`--i: ${i}`} data-card>
+      <li class="deck-card" style={`--i: ${i}; --d: ${i}`} data-card>
         <button type="button" class="deck-face" aria-label={`${person.name}, ${person.position}`}>
           {person.photo ? (
             <Image
               src={person.photo.src}
               alt=""
               widths={[320, 480, 640]}
-              sizes="(min-width: 640px) 20rem, 78vw"
+              sizes="(min-width: 640px) 20rem, 80vw"
               class="deck-photo"
+              draggable="false"
               style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
             />
           ) : (
@@ -60,24 +64,14 @@ const { people, label } = Astro.props;
 </div>
 
 <style>
+  /* The deck measures its own width, so a card is never wider than the column it sits in. */
   .profile-deck {
-    --card-w: min(20rem, 78vw);
-    --card-h: calc(var(--card-w) * 1.25);
+    container-type: inline-size;
   }
 
-  /* Phones: a row of cards to swipe through, the next one peeking in. */
   .deck-cards {
-    display: flex;
-    gap: 0.75rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-block: 1rem;
-    scrollbar-width: none;
-  }
-
-  .deck-card {
-    flex: 0 0 var(--card-w);
-    scroll-snap-align: center;
+    --card-w: min(20rem, 100cqw);
+    --card-h: calc(var(--card-w) * 1.25);
   }
 
   .deck-face {
@@ -108,6 +102,8 @@ const { people, label } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    pointer-events: none;
+    user-select: none;
   }
 
   .deck-initials {
@@ -118,12 +114,17 @@ const { people, label } = Astro.props;
     font-size: 4rem;
   }
 
-  /* Name and position on a navy fade at the foot of the card. */
+  /* Name and position on a navy fade at the foot of the card; only the front card shows it. */
   .deck-caption {
     position: absolute;
     inset: auto 0 0 0;
     padding: 4rem 1.25rem 1.25rem;
     background: linear-gradient(to top, rgb(18 28 59 / 0.94) 0%, rgb(18 28 59 / 0.8) 55%, transparent 100%);
+    opacity: 0;
+  }
+
+  .deck-card[data-active] .deck-caption {
+    opacity: 1;
   }
 
   .deck-step {
@@ -142,98 +143,168 @@ const { people, label } = Astro.props;
     color: var(--color-on-ink);
   }
 
-  /* Wider screens: the cards are stacked as one deck, each showing a strip behind the next. */
-  @media (min-width: 40rem) {
-    .deck-cards {
-      position: relative;
-      display: block;
-      height: calc(var(--card-h) + 2rem);
-      overflow: visible;
-      padding: 0;
-    }
+  /* Phones: a pile. --d is how far back a card sits (0 = top); the next two peek out below. */
+  .deck-cards {
+    position: relative;
+    height: calc(var(--card-h) + 2rem);
+  }
 
-    .deck-card {
-      position: absolute;
+  .deck-card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--card-w);
+    z-index: calc(var(--n) - var(--d));
+    transform: translateX(-50%) translateY(calc(min(var(--d), 2) * 0.9rem))
+      scale(calc(1 - min(var(--d), 2) * 0.06));
+    transform-origin: 50% 100%;
+  }
+
+  .deck-card[data-buried] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .deck-card:not([data-active]) .deck-face {
+    filter: saturate(0.75) brightness(0.9);
+  }
+
+  .deck-card[data-active] .deck-face {
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  /* Wider screens: one row, each card showing a strip of itself behind the next. */
+  @media (min-width: 40rem) {
+    .deck-card,
+    .deck-card[data-buried] {
       top: 1rem;
       left: calc(var(--i) * (100% - var(--card-w)) / max(var(--n) - 1, 1));
-      width: var(--card-w);
       z-index: var(--z, 1);
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .deck-face {
       transform: translateY(0.75rem) scale(0.96);
-      filter: saturate(0.75) brightness(0.92);
-    }
-
-    .deck-face .deck-caption {
-      opacity: 0;
     }
 
     .deck-card[data-active] .deck-face {
       transform: translateY(-0.5rem) scale(1);
-      filter: none;
+      cursor: pointer;
       box-shadow:
         0 2px 4px rgb(18 28 59 / 0.15),
         0 28px 48px -16px rgb(18 28 59 / 0.55);
     }
+  }
 
-    .deck-card[data-active] .deck-caption {
-      opacity: 1;
+  @media (prefers-reduced-motion: no-preference) {
+    .deck-card,
+    .deck-face,
+    .deck-caption {
+      transition:
+        transform 400ms var(--ease-out),
+        filter 400ms var(--ease-out),
+        box-shadow 400ms var(--ease-out),
+        opacity 300ms var(--ease-out);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .deck-face,
-      .deck-caption {
-        transition:
-          transform 400ms var(--ease-out),
-          filter 400ms var(--ease-out),
-          box-shadow 400ms var(--ease-out),
-          opacity 300ms var(--ease-out);
-      }
+    .deck-face[data-dragging] {
+      transition: none;
     }
   }
 </style>
 
 <script>
-  // Each deck keeps track of its front card. The cards nearest the front sit highest.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stacked = window.matchMedia('(min-width: 40rem)');
+
   for (const deck of document.querySelectorAll<HTMLElement>('[data-deck]')) {
     const cards = [...deck.querySelectorAll<HTMLElement>('[data-card]')];
+    const faces = cards.map((card) => card.querySelector('button')!);
     const count = deck.querySelector<HTMLElement>('[data-count]');
-    const stacked = window.matchMedia('(min-width: 40rem)');
+    const n = cards.length;
     let active = 0;
 
-    const show = (index: number, scroll = false) => {
-      active = (index + cards.length) % cards.length;
+    const show = (index: number) => {
+      active = (index + n) % n;
       cards.forEach((card, i) => {
+        const depth = (i - active + n) % n; // phones: how far back in the pile
         card.toggleAttribute('data-active', i === active);
-        card.style.setProperty('--z', String(cards.length - Math.abs(i - active)));
+        card.toggleAttribute('data-buried', depth > 2);
+        card.style.setProperty('--d', String(depth));
+        card.style.setProperty('--z', String(n - Math.abs(i - active))); // wider screens
       });
-      if (count) count.textContent = `${active + 1} of ${cards.length}`;
-      if (scroll && !stacked.matches) {
-        cards[active]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
+      if (count) count.textContent = `${active + 1} of ${n}`;
     };
 
-    cards.forEach((card, i) => {
-      const face = card.querySelector('button')!;
+    // Phones: the top card flies off to one side, then the pile moves up.
+    // direction -1 = thrown left (next person), 1 = thrown right (previous person).
+    const throwCard = (direction: number) => {
+      const face = faces[active]!;
+      const next = active - direction;
+      if (stacked.matches || reducedMotion.matches) return show(next);
+      face.removeAttribute('data-dragging');
+      face.style.transform = `translateX(${direction * 130}%) rotate(${direction * 14}deg)`;
+      face.style.opacity = '0';
+      window.setTimeout(() => {
+        face.setAttribute('data-dragging', '');
+        face.style.transform = '';
+        face.style.opacity = '';
+        show(next);
+        requestAnimationFrame(() => face.removeAttribute('data-dragging'));
+      }, 260);
+    };
+
+    faces.forEach((face, i) => {
       face.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') show(i);
+        if (event.pointerType === 'mouse' && stacked.matches) show(i);
       });
-      face.addEventListener('focus', () => show(i));
-      face.addEventListener('click', () => show(i, true));
+      face.addEventListener('focus', () => stacked.matches && show(i));
+      face.addEventListener('click', () => stacked.matches && show(i));
       face.addEventListener('keydown', (event) => {
         const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
         if (!step) return;
         event.preventDefault();
-        show(active + step, true);
-        cards[active]?.querySelector('button')?.focus();
+        show(active + step);
+        faces[active]!.focus();
       });
+
+      // Swiping the top card on phones.
+      let startX = 0;
+      let dx = 0;
+      face.addEventListener('pointerdown', (event) => {
+        if (stacked.matches || i !== active) return;
+        startX = event.clientX;
+        dx = 0;
+        face.setPointerCapture(event.pointerId);
+        face.setAttribute('data-dragging', '');
+      });
+      face.addEventListener('pointermove', (event) => {
+        if (!face.hasAttribute('data-dragging') || stacked.matches) return;
+        dx = event.clientX - startX;
+        face.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`;
+      });
+      const release = () => {
+        if (!face.hasAttribute('data-dragging') || stacked.matches) return;
+        if (Math.abs(dx) > 70) {
+          throwCard(dx < 0 ? -1 : 1);
+        } else {
+          face.removeAttribute('data-dragging');
+          face.style.transform = '';
+        }
+      };
+      face.addEventListener('pointerup', release);
+      face.addEventListener('pointercancel', release);
     });
 
+    // The arrows: next throws the top card left, previous throws it right.
     for (const button of deck.querySelectorAll<HTMLElement>('[data-step]')) {
-      button.addEventListener('click', () => show(active + Number(button.dataset.step), true));
+      button.addEventListener('click', () => throwCard(-Number(button.dataset.step)));
     }
 
+    stacked.addEventListener('change', () => show(active));
     show(0);
   }
 </script>
