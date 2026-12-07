@@ -1,4 +1,5 @@
 ---
+import TextLink from '../../components/ui/TextLink.astro';
 import { Image, getImage } from 'astro:assets';
 import ShareLinks from '../../components/news/ShareLinks.astro';
 import { render } from 'astro:content';
@@ -94,12 +95,7 @@ const glance = [
     <Container class="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8" revealGroup>
       <p class="label flex flex-wrap items-baseline justify-between gap-4 border-t-4 border-ink pt-3 text-ink-soft lg:col-span-12">
         <span>{page.label}</span>
-        <a
-          href="/news/"
-          class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-        >
-          {page.backToNews}
-        </a>
+        <TextLink href="/news/">{page.backToNews}</TextLink>
       </p>
       <header class="lg:col-span-9 lg:col-start-4">
         <NewsDetails story={story} class="mb-4" />

@@ -1,4 +1,5 @@
 ---
+import TextLink from '../../components/ui/TextLink.astro';
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
@@ -31,12 +32,9 @@ const channels = contactChannels({ phone: page.phoneLabel, email: page.emailLabe
               <div class="border-b border-rule py-5">
                 <dt class="label text-ink-soft">{channel.label}</dt>
                 <dd class="mt-1 font-display text-h3 break-words">
-                  <a
-                    href={channel.href}
-                    class="inline-flex min-h-11 max-w-full items-center [overflow-wrap:anywhere] underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
-                  >
+                  <TextLink href={channel.href} hover="gold" class="max-w-full [overflow-wrap:anywhere]">
                     {channel.value}
-                  </a>
+                  </TextLink>
                 </dd>
               </div>
             ))}

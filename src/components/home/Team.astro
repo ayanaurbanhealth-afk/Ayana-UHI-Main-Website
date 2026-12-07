@@ -1,4 +1,5 @@
 ---
+import TextLink from '../ui/TextLink.astro';
 import Figure from '../ui/Figure.astro';
 import Section from '../ui/Section.astro';
 import Sidenote from '../ui/Sidenote.astro';
@@ -29,12 +30,9 @@ const allHavePortraits = team.members.every((member) => member.portrait.photo);
     <h3 class="label text-ink-soft lg:col-span-3">{team.governance.title}</h3>
     <div class="lg:col-span-6">
       <p class="max-w-measure">{team.governance.text}</p>
-      <a
-        href={boardLink.href}
-        class="mt-2 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-      >
+      <TextLink href={boardLink.href} class="mt-2">
         {boardLink.label}
-      </a>
+      </TextLink>
     </div>
   </div>
   <div class="mt-10">

@@ -1,4 +1,5 @@
 ---
+import TextLink from '../ui/TextLink.astro';
 import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
 import { contact } from '../../data/home';
@@ -15,12 +16,9 @@ const channels = contactChannels(contact.channels);
       <div class="grid gap-y-1 border-b border-rule py-5 sm:grid-cols-[--spacing(28)_1fr] sm:items-baseline">
         <dt class="label text-ink-soft">{channel.label}</dt>
         <dd class="font-display text-h3 break-words">
-          <a
-            href={channel.href}
-            class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 transition-colors hover:decoration-gold hover:decoration-4"
-          >
+          <TextLink href={channel.href} hover="gold">
             {channel.value}
-          </a>
+          </TextLink>
         </dd>
       </div>
     ))}

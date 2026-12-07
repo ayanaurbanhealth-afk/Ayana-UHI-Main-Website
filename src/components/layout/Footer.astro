@@ -1,4 +1,5 @@
 ---
+import TextLink from '../ui/TextLink.astro';
 import Container from '../ui/Container.astro';
 import { mainNav, primaryCta, site } from '../../data/site';
 import { assetUrl } from '../../lib/asset-url';
@@ -18,30 +19,21 @@ const photoCredits = trim(Astro.url.pathname) === trim(import.meta.env.BASE_URL)
       <p class="label mb-3 text-on-ink-soft">Contact</p>
       {site.emailConfirmed && (
         <p>
-          <a
-            href={site.emailHref}
-            class="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-          >
+          <TextLink href={site.emailHref} class="min-w-11">
             {site.email}
-          </a>
+          </TextLink>
         </p>
       )}
       <p>
-        <a
-          href={site.phoneHref}
-          class="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-        >
+        <TextLink href={site.phoneHref} class="min-w-11">
           {site.phone}
-        </a>
+        </TextLink>
       </p>
       <p class="text-on-ink-soft">{site.location}</p>
       <p>
-        <a
-          href={site.linkedin.href}
-          class="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-        >
+        <TextLink href={site.linkedin.href} class="min-w-11">
           {site.linkedin.label}
-        </a>
+        </TextLink>
       </p>
     </address>
     <nav aria-label="Footer" class="text-small lg:col-span-3 lg:col-start-10">
@@ -49,12 +41,9 @@ const photoCredits = trim(Astro.url.pathname) === trim(import.meta.env.BASE_URL)
       <ul>
         {[...mainNav, primaryCta].map((link) => (
           <li>
-            <a
-              href={link.href}
-              class="inline-flex min-h-11 min-w-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-            >
+            <TextLink href={link.href} class="min-w-11">
               {link.label}
-            </a>
+            </TextLink>
           </li>
         ))}
       </ul>
@@ -66,18 +55,15 @@ const photoCredits = trim(Astro.url.pathname) === trim(import.meta.env.BASE_URL)
         <>
           {' '}
           Photo: {photo.caption.replace(/\.$/, '')}, by{' '}
-          <a href={photo.sourceUrl} class="underline decoration-1 underline-offset-4 hover:decoration-2">
+          <TextLink href={photo.sourceUrl} inSentence>
             {photo.credit}
-          </a>
+          </TextLink>
           {photo.licence && (
             <>
               ,{' '}
-              <a
-                href={photo.licence.url}
-                class="underline decoration-1 underline-offset-4 hover:decoration-2"
-              >
+              <TextLink href={photo.licence.url} inSentence>
                 {photo.licence.name}
-              </a>
+              </TextLink>
             </>
           )}
           {photo.cropped && ', cropped'}.

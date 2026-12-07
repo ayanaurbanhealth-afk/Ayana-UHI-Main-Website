@@ -1,4 +1,5 @@
 ---
+import TextLink from '../components/ui/TextLink.astro';
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
 import PageHeader from '../components/layout/PageHeader.astro';
@@ -130,12 +131,9 @@ const bodyClass = 'min-w-0 lg:col-span-9';
               <div class="mt-6">
                 <ProfileGrid people={group.people} label={group.title} />
               </div>
-              <a
-                href={group.link.href}
-                class="mt-4 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-              >
+              <TextLink href={group.link.href} class="mt-4">
                 {group.link.label}
-              </a>
+              </TextLink>
             </div>
           ))}
         </div>

@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/**
+ * A plain underlined text link, the site's standard link outside running prose.
+ * - By default it is a 44px-tall tap target (WCAG 2.5.8); `inSentence` drops that for links inside a sentence.
+ * - `hover`: 'thicken' (the default) makes the underline bolder; 'gold' turns it into a thick gold rule,
+ *   used for the large contact details.
+ * Any other attribute (target, rel, aria-*) is passed to the <a>.
+ */
+interface Props extends HTMLAttributes<'a'> {
+  inSentence?: boolean;
+  hover?: 'thicken' | 'gold';
+}
+const { href, inSentence = false, hover = 'thicken', class: className, ...attributes } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    inSentence ? undefined : 'inline-flex min-h-11 items-center',
+    'underline decoration-1 underline-offset-4',
+    hover === 'gold' ? 'transition-colors hover:decoration-gold hover:decoration-4' : 'hover:decoration-2',
+    className,
+  ]}
+  {...attributes}
+>
+  <slot />
+</a>

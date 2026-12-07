@@ -1,4 +1,5 @@
 ---
+import TextLink from '../components/ui/TextLink.astro';
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
 import PageHeader from '../components/layout/PageHeader.astro';
@@ -19,13 +20,10 @@ const sections = peopleSections.filter((section) => section.members.length > 0);
             <ul class="flex flex-wrap gap-x-6 text-small font-semibold">
               {sections.map((section) => (
                 <li>
-                  <a
-                    href={`#${section.id}`}
-                    class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-                  >
+                  <TextLink href={`#${section.id}`}>
                     {section.title}
                     <span class="ml-1.5 font-normal text-ink-soft">{section.members.length}</span>
-                  </a>
+                  </TextLink>
                 </li>
               ))}
             </ul>
