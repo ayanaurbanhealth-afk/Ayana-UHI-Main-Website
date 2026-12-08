@@ -42,7 +42,7 @@ const coverIsPortrait = cover ? cover.src.height > cover.src.width : false;
 const blocks = storyBlocks(story);
 // A story can keep its opening text free of photos, or show only its tall or only its wide
 // photos in the text.
-const bodyPhotos = gallery
+const bodyPhotos = (story.data.bodyPhotos === 'none' ? [] : gallery)
   .map((photo, index) => ({ photo, index }))
   .filter(({ photo }) => {
     const tall = photo.src.height > photo.src.width;

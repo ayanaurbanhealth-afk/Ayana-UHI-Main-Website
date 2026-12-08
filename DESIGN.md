@@ -255,7 +255,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
   the navy panel) and the photo lifts slightly (off with reduced motion). Blue is on trial;
   gold was the earlier choice.
 
-- **Story extras (optional):** `figures` in a story's details shows a row of headline figures under the title (e.g. 2 days · 11 participants · 4 methods). Section headings (`##`) and bullet lists in the story text are styled. At most one photo sits after each paragraph or list; the rest appear only in the photo strip. Tall phone photos in the text are capped at 75% of the screen height.
+- **Story extras (optional):** `figures` in a story's details shows a row of headline figures under the title (e.g. 2 days · 11 participants · 4 methods). Section headings (`##`) and bullet lists in the story text are styled. At most one photo sits after each paragraph or list; the rest appear only in the photo strip. Tall phone photos in the text are capped at 75% of the screen height. Set bodyPhotos to none in the story metadata to place the cover above the text and every image in the gallery below.
 
 - For the ECEWS strategic communications story, three landscape photos appear in the body, beginning after the first paragraph under “Our Approach to Strategic Communications Training”. The eight-photo gallery includes the cover and all four portraits. In the story's front matter, bodyPhotos: landscape filters the body images and firstBodyPhotoAfterBlock: 5 sets the first position. Count top-level rendered blocks from one, including headings and each whole list, and recheck the placement if the opening text is restructured.
 

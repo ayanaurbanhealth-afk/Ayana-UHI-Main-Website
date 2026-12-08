@@ -59,9 +59,9 @@ export const boardLink = { href: '/people/#board', label: 'Board of Trustees' };
 
 // The consultants come from the homepage data (home.ts), so both places always match.
 // Portraits for people who appear in more than one section (same person, same photo).
-// Dr Ndulue is both Founding Partner and a trustee (confirmed by the owner, 5 Dec 2026).
+// Dr. Ndulue is both Founding Partner and a trustee (confirmed by the owner, 5 Dec 2026).
 const sharedPhotos: Record<string, Person['photo']> = {
-  'Dr Nwokedi Austin Ndulue': { src: nwokediAustinNdulue, focus: '50% 25%' },
+  'Dr. Nwokedi Austin Ndulue': { src: nwokediAustinNdulue, focus: '50% 25%' },
 };
 
 // Square crops of tall portraits: "top" keeps the head and shoulders in frame.
@@ -80,7 +80,7 @@ const consultants: Person[] = team.members.map((member) => ({
 
 const trustees: Person[] = [
   {
-    name: 'Dr Olawale Salami',
+    name: 'Dr. Olawale Salami',
     position: 'Head of Clinical Trials, University of Global Health Equity, Kigali, Rwanda',
     bio: [
       'Physician, clinical researcher and drug development specialist with over 15 years of experience leading Phase I–IV clinical trials.',
@@ -89,7 +89,7 @@ const trustees: Person[] = [
     photo: { src: olawaleSalami, focus: '50% 30%' },
   },
   {
-    name: 'Dr Terrence Epie Beteck',
+    name: 'Dr. Terrence Epie Beteck',
     credentials: 'MD, MSc, MBA',
     position: 'Co-Founder and CEO, Ensuram',
     bio: [
@@ -99,7 +99,7 @@ const trustees: Person[] = [
     photo: { src: terrenceEpieBeteck, focus: '50% 20%' },
   },
   {
-    name: 'Ms Philomena Orji',
+    name: 'Ms. Philomena Orji',
     position: 'Program Director, Transforming Lives Through Nutrition, Helen Keller Intl',
     bio: [
       'Public health leader at Helen Keller Intl, leading nutrition programming across multiple countries in Africa and global initiatives.',
@@ -107,7 +107,7 @@ const trustees: Person[] = [
     note: 'Previously Helen Keller Intl’s Country Director in Nigeria, supporting 14 million children and family members annually.',
   },
   {
-    name: 'Ms Chioma Nwuba',
+    name: 'Ms. Chioma Nwuba',
     position: 'Global health and supply chain management consultant',
     bio: [
       'Global health and supply chain management consultant working on health systems strengthening, procurement and programme coordination across Sub-Saharan Africa and Southeast Asia.',
@@ -116,7 +116,7 @@ const trustees: Person[] = [
     photo: { src: chiomaNwuba, focus: '50% 20%' },
   },
   {
-    name: 'Mr Ugochukwu Ifesi',
+    name: 'Mr. Ugochukwu Ifesi',
     position: 'Director of Licensing, Insurance Council of British Columbia, Canada',
     bio: [
       'Regulatory leader in Vancouver, Canada, with several years of experience in programme, project, relationship, risk and complaints management.',
@@ -125,7 +125,7 @@ const trustees: Person[] = [
     photo: { src: ugochukwuIfesi, focus: '50% 30%' },
   },
   {
-    name: 'Mr Andy Eyo',
+    name: 'Mr. Andy Eyo',
     position: 'Chief Executive Officer, ECEWS',
     bio: [
       'Over 20 years of experience leading and managing high-impact projects in health, education and economic empowerment.',
@@ -134,14 +134,14 @@ const trustees: Person[] = [
     photo: { src: andyEyo, focus: '50% 38%' },
   },
   {
-    name: 'Dr Nwokedi Austin Ndulue',
+    name: 'Dr. Nwokedi Austin Ndulue',
     credentials: 'MBBS, DipRH, MSc Public Health',
     position: 'Founding Partner, Ayana Urban Health Initiative',
     bio: [
       'Senior international development and public health leader with over 20 years of experience managing complex donor-funded programmes across Africa.',
     ],
     note: 'Has led multi-million-dollar initiatives funded by PEPFAR-USAID, CDC, the European Union and other international partners.',
-    photo: sharedPhotos['Dr Nwokedi Austin Ndulue'],
+    photo: sharedPhotos['Dr. Nwokedi Austin Ndulue'],
   },
 ];
 
@@ -160,9 +160,9 @@ export const peopleSections: PeopleSection[] = [
   },
 ];
 
-/** "PO" for Ms Philomena Orji: the initials shown when there's no photo (titles skipped). */
+/** "PO" for Ms. Philomena Orji: the initials shown when there's no photo (titles skipped). */
 export function initials(name: string): string {
-  const parts = name.split(' ').filter((part) => !/^(Dr|Mr|Ms|Mrs|Prof)$/.test(part));
+  const parts = name.split(' ').filter((part) => !/^(Dr|Mr|Ms|Mrs|Prof)\.?$/.test(part));
   return [parts[0], parts.at(-1)]
     .filter(Boolean)
     .map((part) => part![0])

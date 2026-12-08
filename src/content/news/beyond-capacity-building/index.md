@@ -8,7 +8,9 @@ date: '2019-07'
 type: Article
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'locally led development becomes sustainable when local organisations have both the technical capability to deliver and the institutional strength to lead.'
-# No photo yet: the article shows a navy text cover with the quote. Add photos: [...] when Ayana sends one.
+photos:
+  - src: ./biyem-assi-district-hospital.jpg
+    alt: 'Street vendors outside the entrance to Biyem-Assi District Hospital in Cameroon.'
 ---
 
 Across Africa, local organisations are leading some of the most important responses to health and development challenges. Yet strong technical expertise and community credibility do not always translate into the organisational readiness needed to attract, manage and sustain significant donor investment.

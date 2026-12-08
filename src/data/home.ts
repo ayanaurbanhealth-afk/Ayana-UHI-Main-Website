@@ -211,7 +211,7 @@ export const team = {
   } satisfies SectionIntro,
   members: [
     {
-      name: 'Dr Nwokedi Austin Ndulue',
+      name: 'Dr. Nwokedi Austin Ndulue',
       role: 'Founding Partner',
       credentials: 'MBBS, MSc Public Health',
       bio: 'International development and public health leader with more than 20 years managing complex donor-funded programmes across Africa.',
@@ -220,7 +220,7 @@ export const team = {
     },
     {
       // Added 5 Dec 2026. Part of the management team. Bio and note summarised from his own profile.
-      name: 'Mr Dino Nsima',
+      name: 'Mr. Dino Nsima',
       role: 'Strategic Information and Business Insight Consultant',
       bio: 'Monitoring, evaluation, research and learning professional with over a decade of experience across public health, humanitarian response, education and governance.',
       note: 'Applies digital technology and AI-powered automation to data collection, analysis, reporting and visualisation.',
@@ -228,7 +228,7 @@ export const team = {
         ...portrait,
         photo: {
           src: dinoNsima,
-          alt: 'Portrait of Mr Dino Nsima.',
+          alt: 'Portrait of Mr. Dino Nsima.',
           caption: 'Portrait supplied by Ayana Urban Health Initiative.',
           credit: 'Ayana Urban Health Initiative',
           hideCaption: true,
@@ -237,7 +237,7 @@ export const team = {
       },
     },
     {
-      name: 'Dr Kenechukwu Michael Dibor',
+      name: 'Dr. Kenechukwu Michael Dibor',
       role: 'Programme Consultant',
       credentials: 'MD, MSc Health Economics',
       bio: 'Medical doctor and health economist with more than 20 years managing programmes and partnerships with government, donors, civil society and the private sector.',
@@ -247,7 +247,7 @@ export const team = {
         // Photo supplied by the owner, 7 Dec 2026.
         photo: {
           src: kenechukwuDibor,
-          alt: 'Portrait of Dr Kenechukwu Michael Dibor.',
+          alt: 'Portrait of Dr. Kenechukwu Michael Dibor.',
           caption: 'Portrait supplied by Ayana Urban Health Initiative.',
           credit: 'Ayana Urban Health Initiative',
           hideCaption: true,
@@ -256,7 +256,7 @@ export const team = {
       },
     },
     {
-      name: 'Mr Faruk Suleiman',
+      name: 'Mr. Faruk Suleiman',
       role: 'Finance and Grants Management Consultant',
       credentials: 'MBA',
       bio: 'Finance, grants and procurement specialist with more than 21 years of experience.',
@@ -265,7 +265,7 @@ export const team = {
         ...portrait,
         photo: {
           src: farukSuleiman,
-          alt: 'Portrait of Mr Faruk Suleiman.',
+          alt: 'Portrait of Mr. Faruk Suleiman.',
           caption: 'Portrait supplied by Ayana Urban Health Initiative.',
           credit: 'Ayana Urban Health Initiative',
           hideCaption: true,
@@ -275,7 +275,7 @@ export const team = {
     },
     {
       // Added 7 Dec 2026. Bio and note word for word as supplied by the owner (second version, same day).
-      name: 'Ms Favour Onyeche Adams',
+      name: 'Ms. Favour Onyeche Adams',
       role: 'Gender Equality and Social Inclusion (GESI) Consultant',
       credentials: 'MBA, DPro',
       bio: 'Gender equality, GBV prevention and response, safeguarding, SRHR and health systems strengthening Specialist.',
