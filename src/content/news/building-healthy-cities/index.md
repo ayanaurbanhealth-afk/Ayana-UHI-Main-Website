@@ -8,7 +8,7 @@ type: Perspective
 place: 'Lagos'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'Sustainable cities are built by planning with communities, not merely around them.'
-# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+date: '2024-09'
 photos:
   - src: ./photo-1.jpg
     alt: 'The Lekki coastline: waves break on a beach lined with makeshift shelters, under a cloudy sky.'

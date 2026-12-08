@@ -8,7 +8,7 @@ type: Perspective
 place: 'Abuja, FCT'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'Clean, healthy, and green cities are no longer aspirational—they are the global standard.'
-# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+date: '2024-05'
 photos:
   - src: ./photo-1.jpg
     alt: 'A man carries a large sack past heaps of rubbish along a dirt road, with a housing block behind.'

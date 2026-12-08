@@ -15,7 +15,7 @@ quote: 'The result is strategic communications training that is tailored, practi
 # Count top-level content blocks through the first paragraph under “Our Approach”.
 firstBodyPhotoAfterBlock: 5
 bodyPhotos: landscape
-# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+date: '2025-12'
 photos:
   - src: ./ecews-communications-vision.jpg
     alt: 'A workshop participant speaks beside a screen showing the ECEWS communications vision.'

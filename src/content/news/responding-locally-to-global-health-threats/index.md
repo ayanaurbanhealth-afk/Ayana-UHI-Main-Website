@@ -11,7 +11,7 @@ place: 'Nigeria'
 summary: 'Lessons from Ayana UHI’s COVID-19 Community Response'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'global health threats may cross borders, but effective preparedness and response must reach the communities where people live and where health systems meet everyday realities.'
-# date: 2020-04-18   (add when Ayana confirms it; dated stories sort newest first)
+date: '2020-04'
 photos:
   - src: ./photo-1.jpg
     alt: 'Ayana Urban Health Initiative flyer for COVID-19 web-based training for nurses: “COVID-19: what you need to know!”, for nursing professionals, starting Saturday 18 April 2020. A nurse wears a mask, goggles and a hair cover.'

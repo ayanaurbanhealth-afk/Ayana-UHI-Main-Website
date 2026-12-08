@@ -2,13 +2,12 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type NewsStory = CollectionEntry<'news'>;
 
-/** All stories, newest first: by date when both have one, otherwise by `order` (1 = newest). */
+/** Dated stories first, newest to oldest. Editorial order breaks ties and orders undated stories. */
 export async function getNews(): Promise<NewsStory[]> {
   const stories = await getCollection('news');
-  return stories.sort((a, b) => {
-    if (a.data.date && b.data.date) return b.data.date.getTime() - a.data.date.getTime();
-    return a.data.order - b.data.order;
-  });
+  return stories.sort(
+    (a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || a.data.order - b.data.order,
+  );
 }
 
 /** The story in the news page's featured panel: the one marked `featured: true`, else the newest. */
@@ -36,9 +35,17 @@ export function newsSummary(story: NewsStory, maxLength = 180): string {
   return first.slice(0, first.lastIndexOf(' ', maxLength)).replace(/[,;:—–-]$/, '') + '…';
 }
 
-/** "4 December 2026", or nothing while the story has no date. */
-export const newsDate = (story: NewsStory) =>
-  story.data.date?.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+/** Display the date at the precision Ayana supplied. */
+export function newsDate(story: NewsStory): string | undefined {
+  const { date } = story.data;
+  if (!date) return undefined;
+  return new Date(date).toLocaleDateString('en-GB', {
+    day: date.length === 10 ? 'numeric' : undefined,
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 /** Story types in filter order, with their plural labels for the news page tabs. */
 export const newsTypes = [

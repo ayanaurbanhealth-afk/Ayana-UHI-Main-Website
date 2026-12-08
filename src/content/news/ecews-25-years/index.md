@@ -9,7 +9,7 @@ partner: 'ECEWS'
 place: 'Nigeria'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'when opportunities are nurtured with purpose and responsible stewardship, their impact can multiply far beyond where they began.'
-# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+date: '2026-06'
 photos:
   - src: ./photo-1.jpg
     alt: 'A man in a green outfit and cap speaks at a podium in front of the ECEWS 25th-anniversary backdrop.'

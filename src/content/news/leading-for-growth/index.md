@@ -3,6 +3,7 @@ title: 'Leading for Growth: Three Priorities for Africa’s Non-Profit Leaders'
 # 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured).
 # From Ayana's document "Leading for Growth- NGO Executive story" (Blog 1), word for word.
 order: 10
+date: '2019-11'
 # Story type, shown in the details line and used by the news page filters.
 type: Article
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.

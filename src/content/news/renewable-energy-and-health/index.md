@@ -8,7 +8,7 @@ type: Perspective
 place: 'Nigeria'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'Clean energy is not only about powering the future.'
-# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+date: '2026-03'
 # Text word for word from Ayana's document, except one typo fixed for Ayana to confirm:
 # "accelerate hee renewable energy transition" is written as "accelerate her renewable energy transition".
 photos:

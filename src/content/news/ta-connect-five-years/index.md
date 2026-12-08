@@ -11,7 +11,7 @@ partner: 'TA Connect'
 place: 'Nigeria'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'Here’s to stronger local leadership, deeper partnerships and lasting impact across Nigeria and Africa.'
-# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+date: '2026-07'
 photos:
   - src: ./photo-1.jpg
     alt: 'A speaker at a podium presents “TAConnect @ 5: Journey so far” to a seated audience.'

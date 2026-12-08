@@ -9,7 +9,7 @@ partner: 'NM House'
 place: 'Yaoundé, Cameroon'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'At Ayana, we believe sustainable change starts with strong local organisations.'
-# date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
+date: '2020-12'
 photos:
   - src: ./photo-1.jpg
     alt: 'Flyer for NM Street Invasion, an NM House street event in Yaoundé, Cameroon, with a boy and the line “Get them off the streets”.'

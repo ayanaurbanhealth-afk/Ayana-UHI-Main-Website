@@ -221,7 +221,7 @@ export const team = {
     {
       // Added 5 Dec 2026. Part of the management team. Bio and note summarised from his own profile.
       name: 'Mr Dino Nsima',
-      role: 'Strategic Information and Business Insight Lead',
+      role: 'Strategic Information and Business Insight Consultant',
       bio: 'Monitoring, evaluation, research and learning professional with over a decade of experience across public health, humanitarian response, education and governance.',
       note: 'Applies digital technology and AI-powered automation to data collection, analysis, reporting and visualisation.',
       portrait: {
@@ -276,7 +276,7 @@ export const team = {
     {
       // Added 7 Dec 2026. Bio and note word for word as supplied by the owner (second version, same day).
       name: 'Ms Favour Onyeche Adams',
-      role: 'Public Health Specialist',
+      role: 'Gender Equality and Social Inclusion (GESI) Consultant',
       credentials: 'MBA, DPro',
       bio: 'Gender equality, GBV prevention and response, safeguarding, SRHR and health systems strengthening Specialist.',
       note: 'Brings over 15 years experience working with governments, donors and civil society to strengthen inclusive, evidence-informed health programmes.',

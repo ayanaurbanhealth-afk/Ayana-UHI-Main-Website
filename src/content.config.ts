@@ -13,8 +13,11 @@ const news = defineCollection({
     z
       .object({
         title: z.string(),
-        /** Publication date. Optional until Ayana confirms dates; dated stories sort newest first. */
-        date: z.coerce.date().optional(),
+        /** Use YYYY-MM when only the month is known, or YYYY-MM-DD for an exact date. */
+        date: z.preprocess(
+          (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
+          z.union([z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), z.iso.date()]).optional(),
+        ),
         /** Fallback order while there are no dates: 1 = most recent. */
         order: z.number().int().positive(),
         /** Show this story in the featured panel at the top of the news page. Without one, the newest story is featured. */

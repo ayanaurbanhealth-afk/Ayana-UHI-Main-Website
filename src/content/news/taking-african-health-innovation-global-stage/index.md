@@ -10,7 +10,7 @@ summary: 'Building the ideas, partnerships and technical capability to compete f
 # suggested pull quote ("Strong organisations are built not only by the opportunities they win…")
 # is not in the story text, so this is the closest sentence from the story itself.
 quote: 'building a strong African-led organisation requires the confidence to develop ideas, compete, learn, adapt and keep moving forward.'
-# date: 2020-04-01   (add when Ayana confirms it; dated stories sort newest first)
+date: '2020-05'
 photos:
   - src: ./photo-1.jpg
     alt: 'The HITLAB Breakthrough Alliance email to applicants to its Spring 2020 Call for Innovator Applications, headed “Thanks for applying as an innovator”.'

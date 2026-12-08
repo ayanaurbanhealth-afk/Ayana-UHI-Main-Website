@@ -78,6 +78,22 @@ tests/
 
 Create `src/components/home/<Name>.astro`, put its copy in `src/data/home.ts`, and add `<Name />` to `src/pages/index.astro` in the right position. Then review the snapshot diff and run `npm run test:update-snapshots`.
 
+## Adding a date to a news story or article
+
+Open the story's `src/content/news/<slug>/index.md` file. Add one of these lines between the opening and closing `---` above the story text:
+
+```yaml
+date: '2026-03' # Displays as March 2026
+```
+
+```yaml
+date: '2026-03-18' # Displays as 18 March 2026
+```
+
+Use the month-only format when the exact day is unknown. Omit the field when no date is available. The same date appears on the story and its cards. Dated stories sort newest first. Within a month, exact dates appear before month-only entries, and `order` breaks ties and sorts undated stories at the end. The featured story is still selected separately.
+
+Run `npm run dev` and check the story and `/news/`. Review the expected page changes before refreshing the snapshots with `npm run test:update-snapshots`.
+
 ## Before going live
 
 - Add an email address to the contact section once Ayana has one on their domain.
