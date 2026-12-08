@@ -33,6 +33,8 @@ const news = defineCollection({
         summary: z.string().optional(),
         /** Optional: keep the opening text (everything before the first heading) free of photos. */
         openingWithoutPhotos: z.boolean().optional(),
+        /** Optional: place the first inline photo after this 1-based rendered story block. */
+        firstBodyPhotoAfterBlock: z.number().int().positive().optional(),
         /** Optional: 'portrait' or 'landscape' puts only the tall or only the wide photos between
          *  paragraphs; the others stay in the photo strip at the end. */
         bodyPhotos: z.enum(['all', 'portrait', 'landscape']).optional(),

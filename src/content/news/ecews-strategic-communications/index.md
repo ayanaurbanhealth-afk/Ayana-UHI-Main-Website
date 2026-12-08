@@ -12,32 +12,27 @@ partner: 'ECEWS'
 # No place: the story doesn't state one.
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'The result is strategic communications training that is tailored, practical and grounded in organisational reality'
-# Owner request, 7 Dec 2026: the opening paragraph and key results stay together with no photo
-# between them, and only the wide (landscape) photos sit in the text; the rest are in the photo strip.
-openingWithoutPhotos: true
+# Count top-level content blocks through the first paragraph under “Our Approach”.
+firstBodyPhotoAfterBlock: 5
 bodyPhotos: landscape
 # date: 2026-11-20   (add when Ayana confirms it; dated stories sort newest first)
 photos:
-  - src: ./photo-1.jpg
-    alt: 'A facilitator in white speaks beside a screen showing the ECEWS communications vision.'
-  - src: ./photo-2.jpg
-    alt: 'Participants seated around a long conference table with laptops and papers during the training.'
-  - src: ./photo-3.jpg
-    alt: 'A participant presents his “River of Life” chart, with the exercise slide on the screen behind him.'
-  - src: ./photo-4.jpg
-    alt: 'A small group sits in a circle, discussing a sheet of paper during a group exercise.'
-  - src: ./photo-5.jpg
-    alt: 'Two participants read out their group’s answers in front of a slide titled “Group Task – the critical eye”.'
-  - src: ./photo-6.jpg
-    alt: 'A participant reads from a sheet beside a flip chart, with a “Group Task: Fix it with RACI” slide on a laptop.'
-  - src: ./photo-7.jpg
-    alt: 'Participants lean in to review printed material together during a group task.'
-  - src: ./photo-8.jpg
-    alt: 'Two participants stand to present their group’s work, holding their notes.'
-  - src: ./photo-9.jpg
-    alt: 'A participant in a cap explains his hand-drawn flip chart.'
-  - src: ./photo-10.jpg
-    alt: 'Participants work at the conference table, writing and reviewing handouts.'
+  - src: ./ecews-communications-vision.jpg
+    alt: 'A workshop participant speaks beside a screen showing the ECEWS communications vision.'
+  - src: ./river-of-life-exercise.jpg
+    alt: 'A participant presents his River of Life chart beside the workshop slide.'
+  - src: ./group-task-presentation.jpg
+    alt: 'Two participants present beside a slide titled “Group Task – the critical eye”.'
+  - src: ./workshop-roundtable.jpg
+    alt: 'Workshop participants sit around a conference table with laptops and papers.'
+  - src: ./raci-exercise.jpg
+    alt: 'A participant reads from a sheet beside a flip chart while a laptop displays the RACI group exercise.'
+  - src: ./flip-chart-presentation.jpg
+    alt: 'A participant in a cap points to a hand-drawn flip chart.'
+  - src: ./reviewing-workshop-materials.jpg
+    alt: 'Workshop participants review printed materials and a laptop in a small group.'
+  - src: ./small-group-exercise.jpg
+    alt: 'Workshop participants sit in a circle and discuss a group exercise.'
 ---
 
 Ayana Urban Health Initiative delivered a two-day strategic communications training for Excellence Community Education Welfare Scheme (ECEWS) communications team. The engagement aimed to align communications practice with ECEWS' mission and vision, strengthen collaboration across project workstreams, and improve the quality and impact of internal and external communications. Over two days, 11 communications professionals engaged in practical, interactive learning through presentations, exercises, case studies and group discussions with particular attention to storytelling, audience-centred messaging, team cohesion and strategic planning.

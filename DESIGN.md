@@ -257,6 +257,8 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 
 - **Story extras (optional):** `figures` in a story's details shows a row of headline figures under the title (e.g. 2 days · 11 participants · 4 methods). Section headings (`##`) and bullet lists in the story text are styled. At most one photo sits after each paragraph or list; the rest appear only in the photo strip. Tall phone photos in the text are capped at 75% of the screen height.
 
+- For the ECEWS strategic communications story, three landscape photos appear in the body, beginning after the first paragraph under “Our Approach to Strategic Communications Training”. The eight-photo gallery includes the cover and all four portraits. In the story's front matter, bodyPhotos: landscape filters the body images and firstBodyPhotoAfterBlock: 5 sets the first position. Count top-level rendered blocks from one, including headings and each whole list, and recheck the placement if the opening text is restructured.
+
 ## Our people page
 
 `/people/` holds the whole team, in sections. The sections and people live in

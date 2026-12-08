@@ -12,18 +12,18 @@ quote: 'Clean energy is not only about powering the future.'
 # Text word for word from Ayana's document, except one typo fixed for Ayana to confirm:
 # "accelerate hee renewable energy transition" is written as "accelerate her renewable energy transition".
 photos:
-  - src: ./photo-1.jpg
-    alt: 'Houses with solar panels on their roofs in a Nigerian residential area.'
-  - src: ./photo-2.jpg
-    alt: 'A green electric bus marked “100% Electric Bus” drives along a busy city road.'
-  - src: ./photo-3.png
-    alt: 'A row of houses, several with solar panels on their roofs.'
-  - src: ./photo-4.png
-    alt: 'A large house whose roof is almost entirely covered in solar panels.'
-  - src: ./photo-5.png
-    alt: 'A blue two-storey house with a row of solar panels across its roof.'
-  - src: ./photo-6.png
-    alt: 'A house behind a fence and hedges, with solar panels on its roof.'
+  - src: ./solar-rooftops-neighbourhood.jpg
+    alt: 'A row of houses with solar panels on several rooftops.'
+  - src: ./solar-panels-grey-house.jpg
+    alt: 'Rows of solar panels across the sloping roof of a grey house.'
+  - src: ./solar-panels-behind-gate.jpg
+    alt: 'Solar panels cover several roof sections of a house behind a gate and trimmed hedges.'
+  - src: ./solar-neighbouring-homes.jpg
+    alt: 'Neighbouring houses with solar panels on their roofs and above a driveway.'
+  - src: ./electric-bus.jpg
+    alt: 'A green bus marked “100% Electric Bus” travels along a busy road.'
+  - src: ./solar-roof-detail.jpg
+    alt: 'A close view of solar panels mounted across the dark tiled roof of a white house.'
 ---
 
 Across major cities in Nigeria, the renewable energy transition is becoming increasingly visible. Solar panels are appearing on rooftops in residential and commercial areas, solar-powered streetlights are becoming more common, and electric vehicles and charging infrastructure are gradually emerging.

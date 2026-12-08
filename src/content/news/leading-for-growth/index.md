@@ -7,7 +7,9 @@ order: 10
 type: Article
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'What must we strengthen today to ensure our organisation remains relevant, resilient and able to deliver impact tomorrow?'
-# No photo yet: the article shows a navy text cover with the quote. Add photos: [...] when Ayana sends one.
+photos:
+  - src: ./entrenous-connect.jpg
+    alt: 'Two people shake hands beside an EntreNous Connect banner, one holding a certificate.'
 ---
 
 Local and national organisations are increasingly at the centre of delivering development and humanitarian solutions across Africa. Yet strong programmes and sound management systems alone do not guarantee organisational sustainability.

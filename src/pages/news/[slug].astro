@@ -49,7 +49,12 @@ const bodyPhotos = gallery
     return story.data.bodyPhotos === 'portrait' ? tall : story.data.bodyPhotos === 'landscape' ? !tall : true;
   })
   .map(({ index }) => index);
-const placement = photoPlacement(blocks, bodyPhotos, story.data.openingWithoutPhotos);
+const placement = photoPlacement(
+  blocks,
+  bodyPhotos,
+  story.data.openingWithoutPhotos,
+  story.data.firstBodyPhotoAfterBlock,
+);
 const more = stories.filter((other) => other.id !== story.id).slice(0, 3);
 
 // Link preview for WhatsApp, LinkedIn and X: the story's main photo as a JPEG.

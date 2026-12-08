@@ -86,17 +86,28 @@ export function photoPlacement(
   blocks: string[],
   photos: number[],
   afterFirstHeading = false,
+  firstPhotoAfterBlock?: number,
 ): Map<number, number[]> {
   const placement = new Map<number, number[]>();
   const firstHeading = blocks.findIndex((block) => /^<h[1-6]\b/.test(block));
-  const start = afterFirstHeading && firstHeading > 0 ? firstHeading - 1 : 0;
+  const openingStart = afterFirstHeading && firstHeading > 0 ? firstHeading - 1 : 0;
+  const firstPhotoIndex = (firstPhotoAfterBlock ?? 0) - 1;
   const slots = blocks
     .map((block, index) => ({ block, index }))
-    .filter(({ block, index }) => /^<(p|ul|ol)\b/.test(block) && index >= start && index < blocks.length - 1)
+    .filter(
+      ({ block, index }) =>
+        /^<(p|ul|ol)\b/.test(block) &&
+        index >= openingStart &&
+        index >= firstPhotoIndex &&
+        index < blocks.length - 1,
+    )
     .map(({ index }) => index);
-  const inline = Math.min(photos.length, slots.length);
+  const firstSlot = firstPhotoAfterBlock !== undefined && photos.length ? slots.shift() : undefined;
+  const inlinePhotos = firstSlot === undefined ? photos : photos.slice(1);
+  if (firstSlot !== undefined) placement.set(firstSlot, [photos[0]]);
+  const inline = Math.min(inlinePhotos.length, slots.length);
   for (let photo = 0; photo < inline; photo++) {
-    placement.set(slots[Math.floor(((photo + 1) * slots.length) / (inline + 1))], [photos[photo]]);
+    placement.set(slots[Math.floor(((photo + 1) * slots.length) / (inline + 1))], [inlinePhotos[photo]]);
   }
   return placement;
 }

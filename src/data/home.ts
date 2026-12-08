@@ -2,6 +2,7 @@
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
 import ayanaAerial from '../assets/photos/ayana-aerial-rooftops.jpg';
 import dinoNsima from '../assets/team/dino-nsima.jpg';
+import farukSuleiman from '../assets/team/faruk-suleiman.jpg';
 import kenechukwuDibor from '../assets/team/kenechukwu-michael-dibor.jpg';
 import { mockup } from './photo-mockups';
 import { site } from './site';
@@ -260,7 +261,17 @@ export const team = {
       credentials: 'MBA',
       bio: 'Finance, grants and procurement specialist with more than 21 years of experience.',
       note: 'Spent over a decade as an Acquisition and Assistance Specialist with the USAID Nigeria Mission.',
-      portrait,
+      portrait: {
+        ...portrait,
+        photo: {
+          src: farukSuleiman,
+          alt: 'Portrait of Mr Faruk Suleiman.',
+          caption: 'Portrait supplied by Ayana Urban Health Initiative.',
+          credit: 'Ayana Urban Health Initiative',
+          hideCaption: true,
+          focus: 'top',
+        },
+      },
     },
     {
       // Added 7 Dec 2026. Bio and note word for word as supplied by the owner (second version, same day).
