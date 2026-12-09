@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
+import PeopleHero from '../components/people/PeopleHero.astro';
 import PersonRow from '../components/people/PersonRow.astro';
 import { peoplePage as page, peopleSections, personAnchor } from '../data/people';
 
@@ -9,16 +10,12 @@ import { peoplePage as page, peopleSections, personAnchor } from '../data/people
 const sections = peopleSections.filter((section) => section.members.length > 0);
 ---
 
-<Layout title={page.title} description={page.description}>
-  <section aria-labelledby="people-title" class="pt-10 pb-section sm:pt-16">
-    <Container revealGroup>
-      {/* Same heading pattern as the news page: label and rule on top, then the title. */}
+<Layout title={page.title} description={page.description} overlayHeader>
+  <PeopleHero />
+  <div class="pt-8 pb-section sm:pt-12">
+    <Container>
       <div>
-        <p class="label border-t-2 border-ink pt-3 text-ink-soft">{page.label}</p>
-        <h1 id="people-title" class="mt-6 font-display text-h1 font-normal text-balance">
-          {page.heading}
-        </h1>
-        <p class="mt-5 max-w-4xl text-lede text-ink-soft">{page.intro}</p>
+        <p class="max-w-4xl text-lede text-ink-soft">{page.intro}</p>
         {sections.length > 1 && (
           <nav aria-label={page.jumpLabel} class="mt-8">
             <ul class="flex flex-wrap gap-x-6 text-small font-semibold">
@@ -46,13 +43,41 @@ const sections = peopleSections.filter((section) => section.members.length > 0);
             </h2>
             {section.intro && <p class="mt-4 max-w-measure text-ink-soft">{section.intro}</p>}
           </div>
-          <ul class="mt-8 border-t border-rule">
+          <ul class="people-grid mt-8 grid" data-people-grid>
             {section.members.map((person) => (
-              <PersonRow id={personAnchor(section.id, person.name)} person={person} />
+              <PersonRow id={personAnchor(section.id, person.name)} group={section.id} person={person} />
             ))}
           </ul>
         </section>
       ))}
     </Container>
-  </section>
+  </div>
 </Layout>
+
+<style>
+  .people-grid {
+    --people-columns: 2;
+    --people-gap: 0.75rem;
+    grid-template-columns: repeat(var(--people-columns), minmax(0, 1fr));
+    gap: var(--people-gap);
+    overflow-anchor: none;
+  }
+
+  @media (min-width: 48rem) {
+    .people-grid {
+      --people-columns: 3;
+      --people-gap: 1rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .people-grid {
+      --people-columns: 5;
+    }
+  }
+</style>
+
+<script>
+  import { initPeopleAccordion } from '../scripts/people-accordion';
+  initPeopleAccordion();
+</script>

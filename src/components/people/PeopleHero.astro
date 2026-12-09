@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import { peoplePage, peopleSections, personAnchor } from '../../data/people';
+import { site } from '../../data/site';
+import { assetUrl } from '../../lib/asset-url';
+
+const team = peopleSections.find((section) => section.id === 'team')?.members ?? [];
+const founder = team.find((person) => person.position === 'Founding Partner');
+const consultant = team.find(
+  (person) => personAnchor('team', person.name) === 'team-dr-kenechukwu-michael-dibor',
+);
+const trustee = peopleSections
+  .find((section) => section.id === 'board')
+  ?.members.find((person) => personAnchor('board', person.name) === 'board-ms-chioma-nwuba');
+const portraits = [consultant, founder, trustee].flatMap((person) =>
+  person?.photo ? [{ ...person.photo, priority: person === founder }] : [],
+);
+---
+
+<section class="people-hero surface-ink relative isolate grid overflow-hidden" aria-labelledby="people-title">
+  <div class="people-hero__art relative z-0 flex flex-col [grid-area:1/1]" aria-hidden="true">
+    {portraits.length > 0 && (
+      <div class="people-hero__portraits grid auto-cols-fr grid-flow-col items-start">
+        {portraits.map(({ src, focus, priority }) => (
+          <div class="people-hero__portrait min-w-0 overflow-hidden rounded-full">
+            <Image
+              src={src}
+              alt=""
+              widths={[240, 360, 480, 640]}
+              sizes="(min-width: 1024px) 21vw, (min-width: 640px) 11rem, 37vw"
+              fetchpriority={priority ? 'high' : undefined}
+              loading="eager"
+              class="h-full w-full object-cover"
+              style={focus ? `object-position: ${focus}` : undefined}
+            />
+          </div>
+        ))}
+      </div>
+    )}
+    <img
+      src={assetUrl(site.logo.iconLarge)}
+      alt=""
+      width="192"
+      height="192"
+      class="people-hero__mark absolute"
+    />
+    <div class="people-hero__fade"></div>
+  </div>
+
+  <Container class="relative z-10 flex min-h-[20.5rem] items-end pt-[var(--spacing-header)] pb-12 [grid-area:1/1] sm:pb-14 lg:items-center lg:pb-[var(--people-hero-fade-height)]">
+    <h1
+      id="people-title"
+      class="max-w-[13ch] font-display text-[clamp(2.75rem,6.5vw,5.5rem)] leading-[1.02] font-normal text-balance"
+    >
+      {peoplePage.heading}
+    </h1>
+  </Container>
+</section>
+
+<style>
+  .people-hero {
+    --people-hero-fade-height: clamp(5.5rem, 7vw, 6.5rem);
+  }
+
+  .people-hero__fade {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    min-height: var(--people-hero-fade-height);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--color-ink) 89%, var(--color-link-on-ink)) 22%,
+      color-mix(in srgb, var(--color-ink) 64%, var(--color-link-on-ink)) 47%,
+      color-mix(in srgb, var(--color-link-on-ink) 42%, var(--color-paper)) 78%,
+      var(--color-paper) 100%
+    );
+  }
+
+  .people-hero__art {
+    background: radial-gradient(
+      ellipse at 72% 38%,
+      color-mix(in srgb, var(--color-link-on-ink) 13%, var(--color-ink)),
+      var(--color-ink) 72%
+    );
+  }
+
+  .people-hero__portraits {
+    --portrait-step: 0.875rem;
+    margin-block-start: calc(var(--spacing-header) + 0.5rem);
+    width: min(calc(100% - 3.5rem), 19.5rem);
+    margin-inline: auto;
+    gap: clamp(0.55rem, 2vw, 1.5rem);
+  }
+
+  .people-hero__portrait {
+    aspect-ratio: 5 / 8;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 59%, rgb(0 0 0 / 0.72) 76%, transparent 100%);
+  }
+
+  .people-hero__portrait:nth-child(2) {
+    margin-block-start: var(--portrait-step);
+  }
+
+  .people-hero__portrait:nth-child(3) {
+    margin-block-start: calc(2 * var(--portrait-step));
+  }
+
+  .people-hero__art::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 36%,
+      color-mix(in srgb, var(--color-ink) 53%, transparent) 58%,
+      var(--color-ink) 91%
+    );
+    content: '';
+  }
+
+  .people-hero__mark {
+    z-index: 2;
+    right: -2rem;
+    bottom: calc(var(--people-hero-fade-height) - 4.5rem);
+    width: clamp(12rem, 32vw, 20rem);
+    height: auto;
+    opacity: 0.07;
+    filter: grayscale(1);
+  }
+
+  @media (min-width: 40rem) {
+    .people-hero__portraits {
+      --portrait-step: 1.125rem;
+      width: min(52vw, 22.5rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .people-hero__portraits {
+      --portrait-step: clamp(1rem, 1.5vw, 1.5rem);
+      margin-block-start: calc(var(--spacing-header) + 0.75rem);
+      width: min(42vw, 34rem);
+      margin-inline-end: max(2rem, calc((100% - var(--container-page)) / 2 + 2rem));
+    }
+
+    .people-hero__art::after {
+      background: linear-gradient(
+        to right,
+        var(--color-ink) 0%,
+        color-mix(in srgb, var(--color-ink) 92%, transparent) 31%,
+        color-mix(in srgb, var(--color-ink) 22%, transparent) 55%,
+        transparent 76%
+      );
+    }
+
+    .people-hero__mark {
+      right: auto;
+      bottom: calc(var(--people-hero-fade-height) - 8rem);
+      left: max(-3rem, calc((100% - var(--container-page)) / 2 - 6rem));
+      width: clamp(16rem, 27vw, 24rem);
+    }
+  }
+</style>

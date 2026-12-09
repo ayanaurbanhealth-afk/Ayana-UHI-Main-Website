@@ -265,14 +265,11 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 `src/data/people.ts`: add a person to a section's `members`, or add a new section (id, title,
 optional intro, members) and it appears on the page with its own jump link (`/people/#id`).
 
-- **Heading:** the same pattern as the news page: label and rule on top, large title, intro.
-  Jump links to each section sit under the intro when there is more than one section.
-- **Sections:** "Our team" (the consultants, taken from the homepage data so both always
-  match), then "Board of Trustees" (intro from the homepage Governance note).
-- **Each person:** a row with a portrait (4:5, softened corners), name, degrees and position, then the bio and an
-  optional short note with a gold rule. Rules between rows, no boxes. On phones the portrait
-  sits beside the name and the bio runs full width below.
-- **No photo:** a navy tile with the person's initials, the same shape and size as a portrait.
+- **Hero:** The serif title sits over a compact, full-width navy backdrop with three diagonal capsule portraits. The header uses the homepage overlay behavior, turning solid on scroll or when the mobile menu opens. Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba come from shared profile data. The lower edges of the capsules fade into navy. Directly beneath the lowest capsule, a gradient runs through lighter blues into the responsive page background. A separate gradient keeps the title readable, and the Ayana symbol appears as a faint watermark. The introduction and section links sit below the hero on paper.
+- **Portrait accordion:** the grid uses two columns on phones, three from 768px and five from 1024px. Each portrait has a gold plus sign and its name over a soft navy gradient rising from the bottom left. On larger screens, hover or keyboard focus sweeps a translucent navy mist diagonally across the portrait over 460ms and brings the name and role into the upper left. The portrait stays visible with a 3px blur. Reduced motion shows the same states without the transition. Select a portrait to open a navy biography panel in its row. The portrait and nearby tiles animate in place over 330ms, with a short biography fade on close. The row keeps its scroll position as it rearranges. Reduced motion uses the native disclosure without those effects. The other rows stay available, and the focused portrait can close the panel with Escape. On phones, a smaller portrait and the person's role sit above the full-width biography.
+- **Profile links:** each person has a section-specific anchor. A direct link opens that person's panel automatically. The native disclosure still works with JavaScript disabled, and reduced motion skips the panel entrance.
+- **No photo:** use the person's initials on a navy tile.
+
 - **Homepage preview:** an edge-to-edge navy band with up to four core-team portraits and one trustee portrait.
   On phones and tablets, the label, heading and "Meet the whole team" link are centered above
   the staggered capsule portraits. From 1024px, the copy aligns to the page's text margin
