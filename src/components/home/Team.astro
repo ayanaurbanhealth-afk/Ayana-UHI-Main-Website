@@ -1,43 +1,122 @@
 ---
-import Figure from '../ui/Figure.astro';
-import Section from '../ui/Section.astro';
-import Sidenote from '../ui/Sidenote.astro';
+import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import { team } from '../../data/home';
-import { boardLink, peopleLink } from '../../data/people';
+import { peopleLink, peopleSections, personAnchor } from '../../data/people';
 
-// Render portraits only when the full team has photos.
-const allHavePortraits = team.members.every((member) => member.portrait.photo);
+const coreTeam = peopleSections.find((section) => section.id === 'team')?.members ?? [];
+const portraits = coreTeam
+  .flatMap(({ name, photo }) => (photo ? [{ name, ...photo, section: 'team' }] : []))
+  .slice(0, 4);
+const previewTrustee = peopleSections
+  .find((section) => section.id === 'board')
+  ?.members.find(({ name }) => name === 'Ms Chioma Nwuba');
+if (previewTrustee?.photo) {
+  portraits.push({ name: previewTrustee.name, ...previewTrustee.photo, section: 'board' });
+}
 ---
 
-<Section id="people" intro={team.intro}>
-  <ul class="mt-12 border-t border-ink">
-    {team.members.map((member) => (
-      <li class="grid gap-y-4 border-b border-rule py-8 lg:grid-cols-9 lg:gap-x-8">
-        <div class="lg:col-span-3">
-          {allHavePortraits && <Figure photoSlot={member.portrait} sizes="128px" class="mb-5 w-32" />}
-          <h3 class="font-display text-h4">{member.name}</h3>
-          <p class="mt-1 text-small">{member.role}</p>
-          {member.credentials && <p class="label mt-2 text-ink-soft">{member.credentials}</p>}
-        </div>
-        <p class="text-ink-soft lg:col-span-3">{member.bio}</p>
-        {member.note && <Sidenote class="self-start lg:col-span-3">{member.note}</Sidenote>}
-      </li>
-    ))}
-  </ul>
-  <div class="mt-12 grid gap-y-3 lg:grid-cols-9 lg:gap-x-8">
-    <h3 class="label text-ink-soft lg:col-span-3">{team.governance.title}</h3>
-    <div class="lg:col-span-6">
-      <p class="max-w-measure">{team.governance.text}</p>
-      <a
-        href={boardLink.href}
-        class="mt-2 inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2"
-      >
-        {boardLink.label}
-      </a>
-    </div>
+<section
+  id="people"
+  aria-labelledby="people-title"
+  class:list={['surface-ink grid py-10 sm:py-14 lg:py-18', portraits.length > 0 && 'team-preview--portraits']}
+>
+  <div class="team-preview__copy px-5 py-8 text-center sm:px-8 sm:py-10 lg:self-center lg:py-12 lg:text-left">
+    <p class="label flex items-center justify-center gap-3 text-on-ink-soft lg:justify-start">
+      <span class="h-px w-6 bg-gold" aria-hidden="true"></span>
+      {team.intro.label}
+    </p>
+    <h2 id="people-title" class="mx-auto mt-4 max-w-[16ch] font-display text-h2 font-normal lg:mx-0">
+      {team.intro.title}
+    </h2>
+    <Button href={peopleLink.href} variant="quiet" class="mt-3">
+      {peopleLink.label}
+    </Button>
   </div>
-  <div class="mt-10">
-    <Button href={peopleLink.href}>{peopleLink.label}</Button>
-  </div>
-</Section>
+  {portraits.length > 0 && (
+    <ul
+      class="team-preview__portraits relative grid w-full max-w-[44rem] auto-cols-fr grid-flow-col items-start gap-2 justify-self-center px-4 pb-9 [--reveal-duration:520ms] [--reveal-travel:0.625rem] sm:gap-4 sm:px-8 sm:pb-12 lg:py-10"
+      data-reveal-group
+    >
+      {portraits.map(({ name, src, focus, section }) => (
+        <li class="min-w-0 even:mt-5 sm:even:mt-8 lg:even:mt-10">
+          <a
+            class="team-preview__person block rounded-full"
+            href={`${peopleLink.href}#${personAnchor(section, name)}`}
+            aria-label={name}
+          >
+            <Image
+              src={src}
+              alt=""
+              widths={[144, 240, 360, 480]}
+              sizes={
+                src.width / src.height > 0.9
+                  ? '(min-width: 640px) 15rem, 42vw'
+                  : '(min-width: 640px) 11rem, 28vw'
+              }
+              class="aspect-[5/9] w-full rounded-full object-cover"
+              style={focus ? `object-position: ${focus}` : undefined}
+            />
+          </a>
+          <span class="team-preview__name text-caption font-medium" aria-hidden="true">
+            {name}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .team-preview__portraits[data-reveal-group] > li:focus-within {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0ms;
+  }
+
+  .team-preview__name {
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 0.5rem;
+    display: none;
+    text-align: center;
+  }
+
+  .team-preview__person:focus-visible + .team-preview__name {
+    display: block;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .team-preview__portraits:not(:has(.team-preview__person:focus-visible))
+      .team-preview__person:hover
+      + .team-preview__name {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .team-preview__person img {
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .team-preview__person:focus-visible img {
+      transform: translateY(-4px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .team-preview__person:hover img {
+        transform: translateY(-4px);
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .team-preview--portraits {
+      grid-template-columns: minmax(0, calc(50% - 7rem)) minmax(0, 1fr);
+    }
+
+    .team-preview__copy {
+      padding-inline-start: max(3rem, calc((100vw - var(--container-page)) / 2 + 3rem));
+    }
+  }
+</style>

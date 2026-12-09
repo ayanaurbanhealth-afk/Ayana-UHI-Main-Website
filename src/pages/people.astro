@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
 import PersonRow from '../components/people/PersonRow.astro';
-import { peoplePage as page, peopleSections } from '../data/people';
+import { peoplePage as page, peopleSections, personAnchor } from '../data/people';
 
 // Built from the sections list in src/data/people.ts: a new section there appears here, with its
 // own jump link, without changing this file.
@@ -48,7 +48,7 @@ const sections = peopleSections.filter((section) => section.members.length > 0);
           </div>
           <ul class="mt-8 border-t border-rule">
             {section.members.map((person) => (
-              <PersonRow person={person} />
+              <PersonRow id={personAnchor(section.id, person.name)} person={person} />
             ))}
           </ul>
         </section>

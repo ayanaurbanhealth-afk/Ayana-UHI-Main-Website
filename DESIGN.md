@@ -133,12 +133,12 @@ photo should show.
 
 Captions carry no figure numbers.
 
-| Slot                      | Where                                                     | Ratio            |
-| ------------------------- | --------------------------------------------------------- | ---------------- |
-| `hero.figure`             | Full-width background behind the opening copy and actions | Responsive cover |
-| `about.figure`            | About, between paragraphs or beside them on desktop       | 3:2              |
-| `record.featured.figure`  | Our work, under LOCATE HIV when a photo is supplied       | 3:2              |
-| `team.members[].portrait` | Our people, above each name (128px wide)                  | 4:5              |
+| Slot                      | Where                                                                   | Ratio            |
+| ------------------------- | ----------------------------------------------------------------------- | ---------------- |
+| `hero.figure`             | Full-width background behind the opening copy and actions               | Responsive cover |
+| `about.figure`            | About, between paragraphs or beside them on desktop                     | 3:2              |
+| `record.featured.figure`  | Our work, under LOCATE HIV when a photo is supplied                     | 3:2              |
+| `team.members[].portrait` | Core team portraits, used by Our People, About and the homepage preview | 4:5              |
 
 - **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
   add `photo: { src, alt, caption, credit }` to the slot. Astro makes WebP versions in four sizes.
@@ -273,7 +273,14 @@ optional intro, members) and it appears on the page with its own jump link (`/pe
   optional short note with a gold rule. Rules between rows, no boxes. On phones the portrait
   sits beside the name and the bio runs full width below.
 - **No photo:** a navy tile with the person's initials, the same shape and size as a portrait.
-- **Homepage:** the "Our people" section keeps its three consultants and links to the page:
-  "Board of Trustees" under the Governance note and a "Meet the whole team" button.
+- **Homepage preview:** an edge-to-edge navy band with up to four core-team portraits and one trustee portrait.
+  On phones and tablets, the label, heading and "Meet the whole team" link are centered above
+  the staggered capsule portraits. From 1024px, the copy aligns to the page's text margin
+  and the portraits sit to its right. The band adds 40px of top and bottom padding on phones, 56px on tablets and 72px on desktop. The portraits fade up once as they enter the viewport,
+  using a 520ms transition and the site's 140ms stagger. Hover or keyboard focus shows the
+  person's name and raises the photo 4px. Selecting the portrait opens that person's row on
+  Our People. Reduced motion turns off the entrance and lift while keeping the names and links.
+  Full bios and governance details live on Our People and About. The preview uses the
+  same portrait data and can render with just the heading and link if photos are unavailable.
 - **Copy:** bios are the organisation's own words; only titles and punctuation around names
   are tidied. Never invent a bio line or a board role.

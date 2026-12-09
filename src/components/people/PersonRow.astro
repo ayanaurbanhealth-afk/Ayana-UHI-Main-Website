@@ -7,12 +7,16 @@ import { initials, type Person } from '../../data/people';
  * the bio and an optional short note. A rule under each row; no boxes.
  */
 interface Props {
+  id: string;
   person: Person;
 }
-const { person } = Astro.props;
+const { id, person } = Astro.props;
 ---
 
-<li class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-5 gap-y-5 border-b border-rule py-8 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-12 lg:py-10">
+<li
+  id={id}
+  class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-5 gap-y-5 border-b border-rule py-8 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-12 lg:py-10"
+>
   <div class="lg:col-span-2">
     {person.photo ? (
       <Image
