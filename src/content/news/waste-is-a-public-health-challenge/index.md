@@ -16,6 +16,10 @@ photos:
     alt: 'Cattle feed on a pile of mixed waste by a roadside, below power lines and a housing block.'
   - src: ./photo-3.jpg
     alt: 'A large heap of rubbish beside a dirt road, with a housing block and power lines behind.'
+  - src: ./roadside-waste-close-up.jpg
+    alt: 'Mixed waste and woven baskets sit in standing water beside roadside shops and parked cars.'
+  - src: ./roadside-waste-wide-view.jpg
+    alt: 'A pedestrian walks along a waterlogged street beside a pile of waste, with shops and buildings in the distance.'
 ---
 
 As Nigeria's cities continue to grow, managing the increasing volume of municipal waste is becoming one of our greatest urban challenges.
