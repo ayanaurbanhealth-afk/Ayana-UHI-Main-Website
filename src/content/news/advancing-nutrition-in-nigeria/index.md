@@ -6,7 +6,10 @@ type: Engagement
 place: 'Abuja, Nigeria'
 summary: 'Ayana UHI joins stakeholders to reflect on lessons from the USAID Advancing Nutrition Project and the importance of multisectoral approaches to improving nutrition outcomes.'
 bodyPhotos: none
+uncroppedCover: true
 photos:
+  - src: ./group-by-usaid-backdrop.jpg
+    alt: 'Four attendees pose in front of a USAID backdrop.'
   - src: ./nutrition-presentation-slide.jpg
     alt: 'A presentation slide summarises lessons from the Advancing Nutrition project as attendees listen.'
   - src: ./speaker-at-podium.webp
@@ -21,8 +24,6 @@ photos:
     alt: 'Attendees face the stage and a large presentation screen.'
   - src: ./speaker-and-video-screen.webp
     alt: 'A speaker stands beside a screen showing a video participant.'
-  - src: ./group-by-usaid-backdrop.webp
-    alt: 'Four attendees pose in front of a USAID backdrop.'
 ---
 
 _Ayana UHI joins stakeholders to reflect on lessons from the USAID Advancing Nutrition Project and the importance of multisectoral approaches to improving nutrition outcomes._

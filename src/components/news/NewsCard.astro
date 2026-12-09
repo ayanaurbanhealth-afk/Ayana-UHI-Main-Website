@@ -66,7 +66,10 @@ const details = [story.data.type, story.data.place, date].filter(Boolean);
           widths={[480, 800, 1200, 1600]}
           sizes="(min-width: 1024px) 58vw, 100vw"
           loading={eager ? 'eager' : 'lazy'}
-          class="news-photo aspect-3/2 w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+          class:list={[
+            'news-photo aspect-3/2 w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full',
+            story.data.uncroppedCover ? 'object-contain' : 'object-cover',
+          ]}
         />
       ) : (
         <div
@@ -93,7 +96,10 @@ const details = [story.data.type, story.data.place, date].filter(Boolean);
           widths={[400, 640, 960]}
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
           loading={eager ? 'eager' : 'lazy'}
-          class="news-photo aspect-3/2 w-full object-cover"
+          class:list={[
+            'news-photo aspect-3/2 w-full',
+            story.data.uncroppedCover ? 'object-contain' : 'object-cover',
+          ]}
         />
       </div>
     ) : (
