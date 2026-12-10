@@ -147,7 +147,8 @@ const trustees: Person[] = [
       'Over 20 years of experience leading and managing high-impact projects in health, education and economic empowerment.',
     ],
     note: 'Holds an MBA in leadership from the University of Liverpool and is an experienced grants management specialist.',
-    photo: { src: andyEyo, focus: '50% 38%' },
+    // Cropped to a head-and-shoulders portrait (owner, 10 Dec 2026): the original had a lot of space above his head.
+    photo: { src: andyEyo, focus: '50% 25%' },
   },
   {
     name: 'Dr. Nwokedi Austin Ndulue',
