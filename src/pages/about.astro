@@ -27,13 +27,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
 
 <Layout title={page.title} description={page.description} overlayHeader>
   {/* Ayana's aerial photo opens the page in the hero, so "Who we are" is text only. */}
-  <PageHero
-    titleId="about-title"
-    label={page.label}
-    heading={page.heading}
-    intro={page.intro}
-    photo={page.figure.photo}
-  />
+  <PageHero titleId="about-title" heading={page.heading} intro={page.intro} photo={page.figure.photo} />
   <div class="pb-section">
     <Container revealGroup>
       <section id={s.whoWeAre.id} aria-labelledby="who-we-are-title" class={sectionClass}>

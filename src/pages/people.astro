@@ -13,7 +13,7 @@ const sections = peopleSections.filter((section) => section.members.length > 0);
 ---
 
 <Layout title={page.title} description={page.description} overlayHeader>
-  <PageHero titleId="people-title" label={page.label} heading={page.heading}>
+  <PageHero titleId="people-title" heading={page.heading}>
     <PeoplePortraits slot="art" />
   </PageHero>
   <div class="pt-8 pb-section sm:pt-12">

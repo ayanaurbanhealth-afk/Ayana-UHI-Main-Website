@@ -98,12 +98,14 @@ paper. Text colours are unchanged and contrast goes up: ink 16.73 white · 15.21
 | Form status | hidden (empty) · error (`role="alert"`) · success (`role="status"`); takes focus after a submit                                                                 |
 
 - **Inner-page hero (`PageHero`, owner direction 10 Dec 2026):** About, What we do, Our work,
-  Contact and Our people open with the same navy band (`surface-ink`, header overlaid via
-  `Layout overlayHeader`), `--spacing-page-hero` (38rem) tall from 1024px. Label, h1 and intro
-  on the left half, top-aligned so the title sits in the same place on every page; a sharp photo
-  whole at 3:2 on the right half (Our people passes its portraits in the `art` slot; Contact has
-  no picture). No text on photos. Straight bottom edge. On phones the picture follows the intro.
-  Entrance: `.hero-rise` (label, title, intro, picture). News and stories keep `PageHeader`.
+  Contact and Our people open with the same navy band, header overlaid (`Layout overlayHeader`),
+  `--spacing-page-hero` (38rem) tall from 1024px. No label above the title: the h1 comes first,
+  then the intro, top-aligned on the left. With a page photo (About, What we do, Our work) the
+  photo fills the band behind the homepage hero's navy wash (`.hero-background`, `.hero-photo`
+  zoom-in), the one other sanctioned use of text on a photo; text measured at 7:1 or more over
+  the real photos. Our people shows its portraits on the right half of a plain navy band;
+  Contact is plain navy. Straight bottom edge. News and stories keep `PageHeader`. The earlier
+  photo-beside-text version is kept on the `hero-split` branch.
 - **Focus:** a 2px outline with a 3px offset on everything focusable, ink on light, paper on
   `.surface-ink`. Never remove it.
 - **Motion:** colour and position transitions only, 180ms, `ease-out` (`cubic-bezier(.22,1,.36,1)`).
@@ -166,7 +168,8 @@ Captions carry no figure numbers.
   What we do has the photo on the left; Selected engagements has it on the right. On
   phones the photo sits between the heading (or sentence) and the list. Lists in these two
   sections have no hairlines between rows; space separates them.
-- **Photo behind text** is limited to the hero and the homepage About band (`.photo-band`).
+- **Photo behind text** is limited to the homepage hero, the inner-page heroes (`PageHero`) and
+  the homepage About band (`.photo-band`).
 - **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
   `figure` entry in `home.ts`.
 - **Portraits are all or nothing.** They show only when every team member has one. Until then, the People section shows text bios.
@@ -284,7 +287,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 
 `/what-we-do/` reads like the scope section of a report, in the order its title promises.
 
-- **Order:** the opening (`PageHero`: label, h1, lede, office photo), then Fields of practice, then How we help
+- **Order:** the opening (`PageHero`: h1 and lede over the office photo), then Fields of practice, then How we help
   (the five services), then How we work with the page's one solid button.
 - **Block names:** each block's name is an `h2` set as `.label` over a 2px ink rule in the margin
   (columns 1–3). Its content hangs from column 4 under a 1px ink rule, with `rule` hairlines
@@ -309,7 +312,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 `/our-work/` reads like the record of engagements in a capability statement, with the same frame
 as What we do.
 
-- **Order:** the opening (`PageHero`: label, h1, clinic photo; an introduction only once Ayana supplies
+- **Order:** the opening (`PageHero`: h1 over the clinic photo; an introduction only once Ayana supplies
   `record.intro.summary`), then Featured (LOCATE HIV), then Other engagements, then the page's one
   solid button, aligned to column 4 with block-sized space above it.
 - **Block names:** "Featured" and "Other engagements" are `h2`s set as `.label` over a 2px ink
@@ -333,7 +336,7 @@ as What we do.
 `src/data/people.ts`: add a person to a section's `members`, or add a new section (id, title,
 optional intro, members) and it appears on the page with its own jump link (`/people/#id`).
 
-- **Hero:** the shared `PageHero` (see Components): label and title on the left, and in the right half `PeoplePortraits`, three staggered capsule portraits (Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba, from shared profile data) whose lower edges fade into the navy. Straight bottom edge like the other heroes. The introduction and section links sit below the hero on paper.
+- **Hero:** the shared `PageHero` (see Components): the title on the left, and in the right half `PeoplePortraits`, three staggered capsule portraits (Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba, from shared profile data) whose lower edges fade into the navy. Straight bottom edge like the other heroes. The introduction and section links sit below the hero on paper.
 - **Portrait accordion:** the grid uses two columns on phones, three from 768px and five from 1024px. Each portrait has a gold plus sign and its name over a soft navy gradient rising from the bottom left. On larger screens, hover or keyboard focus sweeps a translucent navy mist diagonally across the portrait over 460ms and brings the name and role into the upper left. The portrait stays visible with a 3px blur. Reduced motion shows the same states without the transition. Select a portrait to open a navy biography panel in its row. The portrait and nearby tiles animate in place over 330ms, with a short biography fade on close. The row keeps its scroll position as it rearranges. Reduced motion uses the native disclosure without those effects. The other rows stay available, and the focused portrait can close the panel with Escape. On phones, a smaller portrait and the person's role sit above the full-width biography.
 - **Profile links:** each person has a section-specific anchor. A direct link opens that person's panel automatically. The native disclosure still works with JavaScript disabled, and reduced motion skips the panel entrance.
 - **No photo:** use the person's initials on a navy tile.

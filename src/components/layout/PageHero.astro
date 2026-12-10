@@ -5,22 +5,25 @@ import Container from '../ui/Container.astro';
 
 /**
  * The opening of the inner pages (About, What we do, Our work, Contact, Our people): a navy band
- * of one fixed height (`--spacing-page-hero`) with the header over it. The label, title and intro
- * sit on the left half; a sharp photo, whole at 3:2, sits on the right half. No text on the photo.
- * Pass `photo`, or fill the `art` slot for a custom picture (Our people's portraits). Anything
- * passed as children goes under the intro. The page must pass `overlayHeader` to `Layout`.
- * News and stories keep `PageHeader`. Owner direction, 10 Dec 2026.
+ * of one fixed height (`--spacing-page-hero`) with the header over it, the title and intro on the
+ * left. Owner direction, 10 Dec 2026.
+ * - With `photo`: the photo fills the band behind a navy wash, exactly like the homepage hero
+ *   (`.hero-background` in global.css): strong behind the text, lighter to the right.
+ * - With the `art` slot (Our people's portraits): plain navy, the art on the right half.
+ * - With neither (Contact): plain navy.
+ * No label above the title. Anything passed as children goes under the intro. The page must pass
+ * `overlayHeader` to `Layout`. News and stories keep `PageHeader`. The earlier version, with the
+ * photo beside the text, is kept on the `hero-split` branch.
  */
 interface Props {
   /** The id the hero's <section aria-labelledby> points at. */
   titleId: string;
-  label: string;
   heading: string;
   intro?: string;
   photo?: Photo;
 }
-const { titleId, label, heading, intro, photo } = Astro.props;
-const hasArt = Boolean(photo) || Astro.slots.has('art');
+const { titleId, heading, intro, photo } = Astro.props;
+const hasArt = Astro.slots.has('art');
 const focus = {
   center: 'object-center',
   top: 'object-top',
@@ -30,19 +33,32 @@ const focus = {
 };
 ---
 
-<section aria-labelledby={titleId} class="surface-ink relative isolate overflow-hidden">
+<section
+  aria-labelledby={titleId}
+  class:list={['surface-ink relative isolate overflow-hidden', photo && 'hero-background']}
+>
+  {photo && (
+    <Image
+      src={photo.src}
+      alt=""
+      widths={[640, 960, 1280, 1536]}
+      sizes="100vw"
+      quality={90}
+      loading="eager"
+      fetchpriority="high"
+      class:list={[
+        'hero-photo absolute inset-0 z-[-2] h-full w-full object-cover',
+        focus[photo.focus ?? 'center'],
+      ]}
+    />
+  )}
   <Container class="grid gap-y-10 pt-[calc(var(--spacing-header)+2.5rem)] pb-12 sm:pb-14 lg:min-h-(--spacing-page-hero) lg:grid-cols-12 lg:items-start lg:gap-x-12 lg:pt-[calc(var(--spacing-header)+2rem)] lg:pb-16">
-    <div class:list={[hasArt ? 'lg:col-span-6' : 'lg:col-span-9']}>
-      <p class="hero-rise label border-t-2 border-on-ink pt-3 text-on-ink-soft">{label}</p>
-      <h1
-        id={titleId}
-        class="hero-rise mt-6 font-display text-h1 font-normal text-balance"
-        style="--rise-order: 1"
-      >
+    <div class:list={[hasArt ? 'lg:col-span-6' : 'lg:col-span-7']}>
+      <h1 id={titleId} class="hero-rise font-display text-h1 font-normal text-balance">
         {heading}
       </h1>
       {intro && (
-        <p class="hero-rise mt-5 max-w-measure text-lede text-on-ink" style="--rise-order: 2">
+        <p class="hero-rise mt-5 max-w-measure text-lede text-on-ink" style="--rise-order: 1">
           {intro}
         </p>
       )}
@@ -50,21 +66,8 @@ const focus = {
     </div>
 
     {hasArt && (
-      <div class="hero-rise lg:col-span-6" style="--rise-order: 3">
-        {photo ? (
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            widths={[640, 960, 1280, 1536]}
-            sizes="(min-width: 1024px) 46vw, 100vw"
-            quality={90}
-            loading="eager"
-            fetchpriority="high"
-            class:list={['aspect-3/2 w-full object-cover', focus[photo.focus ?? 'center']]}
-          />
-        ) : (
-          <slot name="art" />
-        )}
+      <div class="hero-rise lg:col-span-6" style="--rise-order: 2">
+        <slot name="art" />
       </div>
     )}
   </Container>
