@@ -45,7 +45,7 @@ Scale (ratio 1.25, base 17px): `text-caption` 13 · `text-small` 15 · `text-bod
 ## Colour
 
 One accent, gold, used as a **fill behind ink**: the highlighter stroke (`.highlight`, once per
-page), the source-entry rule, the featured-engagement rule and text selection. It is never text on paper.
+page), the arrival highlight on What we do, the source-entry rule, the featured-engagement rule and text selection. It is never text on paper.
 
 | Token         | Hex       | Use                                  | Contrast                    |
 | ------------- | --------- | ------------------------------------ | --------------------------- |
@@ -258,6 +258,28 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **Story extras (optional):** `figures` in a story's details shows a row of headline figures under the title (e.g. 2 days · 11 participants · 4 methods). Section headings (`##`) and bullet lists in the story text are styled. At most one photo sits after each paragraph or list; the rest appear only in the photo strip. Tall phone photos in the text are capped at 75% of the screen height. Set bodyPhotos to none in the story metadata to place the cover above the text and every image in the gallery below.
 
 - For the ECEWS strategic communications story, three landscape photos appear in the body, beginning after the first paragraph under “Our Approach to Strategic Communications Training”. The eight-photo gallery includes the cover and all four portraits. In the story's front matter, bodyPhotos: landscape filters the body images and firstBodyPhotoAfterBlock: 5 sets the first position. Count top-level rendered blocks from one, including headings and each whole list, and recheck the placement if the opening text is restructured.
+
+## What we do page
+
+`/what-we-do/` reads like the scope section of a report, in the order its title promises.
+
+- **Order:** the opening (`PageHeader`: label, h1, lede), then Fields of practice, then How we help
+  (the five services), then How we work with the page's one solid button.
+- **Block names:** each block's name is an `h2` set as `.label` over a 2px ink rule in the margin
+  (columns 1–3). Its content hangs from column 4 under a 1px ink rule, with `rule` hairlines
+  between items. Nothing but the opening spans from column 1. Service titles are `h3` at
+  `text-h3` and field titles `h3` at `text-h4`, so the services read as the main content.
+- **Jump list:** beside the services from 1024px, sticky. On phones only the block's label shows.
+- **Example links:** under a service, an underlined ink text link (15px semibold, 16px arrow that
+  follows the last word, 44px tap target), quieter than a `Button`. Set in
+  `practice.services[].example`. An optional lead-in (`practice.exampleLeadIn`) shows above each
+  link as a label, only once Ayana supplies the words.
+- **Arrival highlight:** opening `/what-we-do/#<service id>` (as the homepage rows do) draws the
+  gold `.highlight` stroke behind that service's title, using `:target`. No motion, no JavaScript.
+  A sanctioned use of the highlight, and the only one on the page.
+- **Homepage section:** a `paper-sunk` band. Hover or keyboard focus on a row draws the news
+  card's blue line under the service title and nudges the arrow; focus uses the standard ring
+  outside the row.
 
 ## Our people page
 

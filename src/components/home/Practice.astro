@@ -8,6 +8,7 @@ import { whatWeDoLink } from '../../data/site';
 
 <Section
   id="practice"
+  tone="sunk"
   intro={{ label: practice.intro.label, title: practice.servicesTitle }}
   class="scroll-mt-24"
 >
@@ -17,17 +18,19 @@ import { whatWeDoLink } from '../../data/site';
     {practice.services.map((service) => (
       <li class="border-b border-rule">
         <a
-          class="group/service grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink active:bg-paper-sunk md:gap-x-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_auto]"
+          class="group/service service-row grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 active:bg-paper md:gap-x-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_auto]"
           href={`${whatWeDoLink.href}#${service.id}`}
         >
-          <h3 class="font-display text-[1.5rem]/[1.15]">{service.title}</h3>
-          <p class="col-start-1 row-start-2 text-base/relaxed text-ink-soft lg:col-start-2 lg:row-start-1">
+          <h3 class="font-display text-h4">
+            <span class="news-title-link">{service.title}</span>
+          </h3>
+          <p class="col-start-1 row-start-2 text-small text-ink-soft lg:col-start-2 lg:row-start-1">
             {service.summary}
           </p>
           <Icon
             name="arrowRight"
             size={20}
-            class="col-start-2 row-span-2 row-start-1 motion-safe:transition-transform motion-safe:duration-[160ms] motion-safe:ease-out motion-safe:group-hover/service:translate-x-1 lg:col-start-3 lg:row-span-1"
+            class="col-start-2 row-start-1 self-center motion-safe:transition-transform motion-safe:group-hover/service:translate-x-1 lg:col-start-3"
           />
         </a>
       </li>

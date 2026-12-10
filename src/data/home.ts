@@ -5,7 +5,7 @@ import dinoNsima from '../assets/team/dino-nsima.jpg';
 import farukSuleiman from '../assets/team/faruk-suleiman.jpg';
 import kenechukwuDibor from '../assets/team/kenechukwu-michael-dibor.jpg';
 import { mockup } from './photo-mockups';
-import { site } from './site';
+import { ourWorkLink, site } from './site';
 import type {
   EmphasizedText,
   Engagement,
@@ -19,6 +19,9 @@ import type {
 } from './types';
 
 const teamSize = { coreStaff: '5', seniorConsultants: '10+', networkExperts: '25+' };
+
+/** The featured engagement on Our work, also linked from its service on What we do. */
+const locateHiv = { id: 'ecews-locate-hiv', organisation: 'ECEWS LOCATE HIV Project' };
 
 export const hero = {
   // Owner direction, 4 December 2026: one plain headline, one short sentence, one solid action and
@@ -114,12 +117,17 @@ export const practice = {
   servicesTitle: 'How we help',
   previewSummary: 'We help organisations plan, deliver and improve health programmes.',
   servicesLinkLabel: 'Explore all services',
-  whereWeWorkTitle: 'Where we work',
+  /** Optional words shown before each service's example link. Use Ayana's exact words; leave undefined until supplied. */
+  exampleLeadIn: undefined as string | undefined,
   howWeWorkTitle: 'How we work',
   servicesSummary: `Each engagement is staffed from ${teamSize.coreStaff} core staff, ${teamSize.seniorConsultants} senior consultants and a network of ${teamSize.networkExperts} specialists.`,
   services: [
     {
       id: 'strategy-and-programme-management',
+      example: {
+        label: locateHiv.organisation,
+        href: `${ourWorkLink.href}#${locateHiv.id}`,
+      },
       title: 'Proposals, strategy and programme management',
       summary: 'Funding proposals, strategic plans, workplans and hands-on management of complex programmes.',
     },
@@ -163,8 +171,8 @@ export const record = {
   } satisfies SectionIntro,
   featured: {
     label: 'Featured',
-    id: 'ecews-locate-hiv',
-    organisation: 'ECEWS LOCATE HIV Project',
+    id: locateHiv.id,
+    organisation: locateHiv.organisation,
     service: 'Proposal development',
     summary: 'Ayana provided technical leadership on the LOCATE HIV proposal development.',
     facts: [

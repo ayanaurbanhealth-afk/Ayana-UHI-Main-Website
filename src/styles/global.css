@@ -167,8 +167,10 @@
     text-transform: uppercase;
   }
 
-  /* Gold highlighter stroke behind a phrase: the accent's signature use. */
-  .highlight {
+  /* Gold highlighter stroke behind a phrase: the accent's signature use. It also marks the service a
+     visitor arrived at on What we do (/what-we-do/#<service id>). */
+  .highlight,
+  .service-entry:target .service-title-text {
     background-image: linear-gradient(
       to top,
       transparent 0.08em,
@@ -350,7 +352,9 @@
     transition: background-size 450ms var(--ease-reveal);
   }
   .news-card:hover .news-title-link,
-  .news-title-link:focus-visible {
+  .news-title-link:focus-visible,
+  .service-row:hover .news-title-link,
+  .service-row:focus-visible .news-title-link {
     background-size: 100% 2px;
   }
   /* On the navy featured panel the line is a lighter blue so it stays visible. */

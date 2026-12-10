@@ -82,9 +82,9 @@ Create `src/components/home/<Name>.astro`, put its copy in `src/data/home.ts`, a
 
 The [homepage index](src/components/home/Practice.astro) lists the five services, with each row linking to its section on the [What we do page](src/pages/what-we-do.astro). The dedicated page also shows the four fields of practice and how Ayana staffs its work. The main navigation opens the dedicated page. Existing `/#practice` links still reach the homepage index.
 
-Edit titles, descriptions, and optional links to related work in the `practice` section of [home.ts](src/data/home.ts). Keep each service ID stable so shared links continue to open the right section.
+Edit titles, descriptions, and optional links to related work (`example`) in the `practice` section of [home.ts](src/data/home.ts). Keep each service ID stable so shared links continue to open the right section. `exampleLeadIn` holds optional words shown above every example link; leave it `undefined` until Ayana supplies the exact wording.
 
-Run `npm run dev`, open `/#practice`, and follow each service link. Check that its heading is visible below the main navigation and that the page's jump list works with the keyboard.
+Run `npm run dev`, open `/#practice`, and follow each service link. Check that its heading is visible below the main navigation and carries the gold highlight. On screens 1024px and wider, check that the jump list beside the services works with the keyboard; phones show only the "How we help" label, without the list.
 
 ## Editing Our work
 

@@ -97,3 +97,9 @@ const aboutHtml = readFileSync(join(root, 'dist', 'about', 'index.html'), 'utf8'
 test('about page HTML matches snapshot', () => {
   matchesSnapshot('about.html', normalizeHtml(aboutHtml));
 });
+
+const whatWeDoHtml = readFileSync(join(root, 'dist', 'what-we-do', 'index.html'), 'utf8');
+
+test('what we do page HTML matches snapshot', () => {
+  matchesSnapshot('what-we-do.html', normalizeHtml(whatWeDoHtml));
+});

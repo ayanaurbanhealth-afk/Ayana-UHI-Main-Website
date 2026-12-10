@@ -1,98 +1,106 @@
 ---
+import PageHeader from '../components/layout/PageHeader.astro';
 import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import Icon from '../components/ui/Icon.astro';
-import { practice, record } from '../data/home';
-import { ourWorkLink, primaryCta, site } from '../data/site';
+import TextLink from '../components/ui/TextLink.astro';
+import { practice } from '../data/home';
+import { primaryCta, site } from '../data/site';
 import Layout from '../layouts/Layout.astro';
+
+// Every block hangs from column 4, with its name (an h2 set as a label) in the margin.
+const blockClass = 'grid gap-y-6 lg:grid-cols-12 lg:gap-x-8';
+const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
 ---
 
 <Layout title={`${practice.intro.label} | ${site.name}`} description={practice.previewSummary}>
-  <Container class="pt-10 pb-section sm:pt-16">
-    <header>
-      <p class="label border-t-2 border-ink pt-3 text-ink-soft">{practice.intro.label}</p>
-      <h1 class="mt-6 max-w-4xl font-display text-h1 font-normal text-balance">{practice.intro.title}</h1>
-    </header>
+  <section aria-labelledby="what-we-do-title">
+    <Container class="pt-10 pb-section sm:pt-16">
+      <PageHeader
+        titleId="what-we-do-title"
+        label={practice.intro.label}
+        heading={practice.intro.title}
+        intro={practice.previewSummary}
+      />
 
-    <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-      <nav class="lg:sticky lg:top-28 lg:col-span-3 lg:self-start" aria-labelledby="service-navigation">
-        <h2 id="service-navigation" class="label border-t-2 border-ink pt-3 text-ink-soft">
-          {practice.servicesTitle}
-        </h2>
-        <ul class="mt-3 divide-y divide-rule">
-          {practice.services.map((service) => (
-            <li>
-              <a
-                href={`#${service.id}`}
-                class="group flex min-h-11 items-center justify-between gap-3 py-2 text-base leading-snug hover:underline focus-visible:underline"
-              >
-                {service.title}
-                <Icon name="arrowDown" size={16} class="shrink-0" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div class="min-w-0 lg:col-span-9">
-        {practice.services.map((service) => (
-          <section
-            id={service.id}
-            aria-labelledby={`${service.id}-title`}
-            tabindex="-1"
-            class="scroll-mt-[calc(var(--spacing-header)+1rem)] border-t border-rule py-6 first:border-ink sm:py-8"
-          >
-            <h2 id={`${service.id}-title`} class="max-w-2xl font-display text-h3 font-normal text-balance">
-              {service.title}
-            </h2>
-            <p class="mt-3 max-w-measure text-ink-soft">{service.summary}</p>
-            {service.id === 'strategy-and-programme-management' && (
-              <Button variant="quiet" href={`${ourWorkLink.href}#${record.featured.id}`} class="mt-2">
-                {record.featured.organisation}
-              </Button>
-            )}
-            {service.example && (
-              <Button variant="quiet" href={service.example.href} class="mt-2">
-                {service.example.label}
-              </Button>
-            )}
-          </section>
-        ))}
-      </div>
-    </div>
-
-    <section aria-labelledby="practice-fields" class="mt-14 grid gap-6 sm:mt-20 lg:grid-cols-12 lg:gap-8">
-      <div class="border-t-2 border-ink pt-3 lg:col-span-3">
-        <p class="label text-ink-soft">{practice.whereWeWorkTitle}</p>
-      </div>
-      <div class="min-w-0 lg:col-span-9">
-        <h2 id="practice-fields" class="font-display text-h2 font-normal">
+      <section aria-labelledby="practice-fields" class:list={[blockClass, 'mt-12 sm:mt-16']}>
+        <h2 id="practice-fields" class:list={[nameClass, 'lg:col-span-3 lg:self-start']}>
           {practice.fieldsTitle}
         </h2>
-        <ul class="mt-6 grid gap-x-8 md:grid-cols-2">
+        <ul class="grid min-w-0 border-t border-ink md:grid-cols-2 md:gap-x-8 lg:col-span-9">
           {practice.fields.map((field) => (
-            <li class="border-t border-rule py-5">
+            <li class="border-b border-rule py-5">
               <h3 class="font-display text-h4">{field.title}</h3>
-              <p class="mt-2 text-ink-soft">{field.summary}</p>
+              <p class="mt-2 max-w-measure text-small text-ink-soft">{field.summary}</p>
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section
-      aria-labelledby="practice-team"
-      class="mt-12 border-t border-ink pt-6 sm:mt-16 sm:grid sm:grid-cols-[1fr_auto] sm:items-end sm:gap-8"
-    >
-      <div>
-        <h2 id="practice-team" class="font-display text-h3 font-normal">
+      <div class:list={[blockClass, 'mt-16 sm:mt-24']}>
+        <nav aria-labelledby="service-navigation" class="lg:sticky lg:top-28 lg:col-span-3 lg:self-start">
+          <h2 id="service-navigation" class={nameClass}>
+            {practice.servicesTitle}
+          </h2>
+          <ul class="mt-3 hidden divide-y divide-rule lg:block">
+            {practice.services.map((service) => (
+              <li>
+                <a
+                  href={`#${service.id}`}
+                  class="flex min-h-11 items-center justify-between gap-3 py-2 text-small hover:underline focus-visible:underline"
+                >
+                  {service.title}
+                  <Icon name="arrowDown" size={16} class="shrink-0" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="min-w-0 border-t border-ink lg:col-span-9">
+          {practice.services.map((service) => (
+            <section
+              id={service.id}
+              tabindex="-1"
+              aria-labelledby={`${service.id}-title`}
+              class="service-entry scroll-mt-[calc(var(--spacing-header)+1rem)] border-b border-rule py-8 sm:py-10"
+            >
+              <h3 id={`${service.id}-title`} class="max-w-2xl font-display text-h3 font-normal">
+                <span class="service-title-text">{service.title}</span>
+              </h3>
+              <p class="mt-3 max-w-measure text-ink-soft">{service.summary}</p>
+              {service.example && practice.exampleLeadIn && (
+                <span class="mt-4 block label text-ink-soft">{practice.exampleLeadIn}</span>
+              )}
+              {service.example && (
+                <TextLink
+                  href={service.example.href}
+                  inSentence
+                  class:list={[
+                    practice.exampleLeadIn ? 'mt-1' : 'mt-4',
+                    'block w-fit py-3 text-small font-semibold',
+                  ]}
+                >
+                  {service.example.label}
+                  <Icon name="arrowRight" size={16} class="ml-2 inline align-middle" />
+                </TextLink>
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <section aria-labelledby="practice-team" class:list={[blockClass, 'mt-16 sm:mt-24']}>
+        <h2 id="practice-team" class:list={[nameClass, 'lg:col-span-3 lg:self-start']}>
           {practice.howWeWorkTitle}
         </h2>
-        <p class="mt-3 max-w-measure text-ink-soft">{practice.servicesSummary}</p>
-      </div>
-      <Button href={primaryCta.href} class="mt-5 sm:mt-0">
-        {primaryCta.label}
-      </Button>
-    </section>
-  </Container>
+        <div class="min-w-0 border-t border-ink pt-6 lg:col-span-9">
+          <p class="max-w-measure text-lede">{practice.servicesSummary}</p>
+          <Button href={primaryCta.href} class="mt-8">
+            {primaryCta.label}
+          </Button>
+        </div>
+      </section>
+    </Container>
+  </section>
 </Layout>
