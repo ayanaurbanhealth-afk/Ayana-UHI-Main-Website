@@ -7,7 +7,8 @@ import Partners from './Partners.astro';
 import { record } from '../../data/home';
 import { ourWorkLink } from '../../data/site';
 
-const entries = [record.featured, ...record.items];
+const featured = record.featured;
+const others = record.items;
 // Owner direction (10 Dec 2026): a split like What we do, mirrored. The words and the engagements on
 // the left half, the photo whole and large on the right half; rows separated by space, not lines.
 // On phones the photo sits between the heading and the list.
@@ -23,14 +24,44 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
       </h2>
       <Figure photoSlot={record.bandFigure} tone="ink" sizes="100vw" {...photoProps} class="mt-7 lg:hidden" />
 
-      <ul class="mt-6">
-        {entries.map((entry) => (
+      {/* Step 03 of the homepage story (01 and 02 are in What we do): the featured engagement as a
+          short case with its facts, then the others in one line each. */}
+      <h3 class="mt-10 flex items-baseline gap-3">
+        <span class="label text-on-ink-soft tabular-nums">03</span>
+        <span class="label text-on-ink">{featured.label}</span>
+      </h3>
+      <a href={`${ourWorkLink.href}#${featured.id}`} class="group/work mt-4 block">
+        <h4 class="flex items-center justify-between gap-4 font-display text-h3 font-normal">
+          {featured.organisation}
+          <Icon
+            name="arrowRight"
+            size={20}
+            class="shrink-0 motion-safe:transition-transform motion-safe:group-hover/work:translate-x-1"
+          />
+        </h4>
+        <p class="mt-2 max-w-measure text-on-ink-soft">{featured.summary}</p>
+      </a>
+      <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+        {featured.facts.map((fact) => (
+          <div>
+            <dt class="label text-on-ink-soft">{fact.term}</dt>
+            <dd class="mt-1 text-small font-semibold">{fact.detail}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="mt-10 label text-on-ink-soft">{record.tableCaption}</p>
+      <ul class="mt-2">
+        {others.map((entry) => (
           <li>
             <a
               href={`${ourWorkLink.href}#${entry.id}`}
               class="group/work grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3 active:bg-white/10 md:gap-x-6"
             >
-              <h3 class="font-display text-h4">{entry.organisation}</h3>
+              <h4 class="font-display text-h4">
+                {entry.organisation}
+                <span class="text-small font-sans text-on-ink-soft"> · {entry.place}</span>
+              </h4>
               <p class="col-start-1 row-start-2 text-small text-on-ink-soft">{entry.service}</p>
               <Icon
                 name="arrowRight"

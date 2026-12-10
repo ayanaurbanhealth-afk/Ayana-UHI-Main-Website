@@ -20,23 +20,41 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
   <Container class="grid gap-y-10 lg:grid-cols-12 lg:items-center lg:gap-x-12">
     <div class="lg:col-span-6" data-reveal-group>
       <p class="label border-t-2 border-ink pt-3 text-ink-soft">{practice.intro.label}</p>
-      <h2 id="practice-title" class="mt-6 font-display text-h2 font-normal">
-        {practice.servicesTitle}
+      <h2 id="practice-title" class="mt-6 font-display text-h2 font-normal text-balance">
+        {practice.intro.title}
       </h2>
       <p class="mt-4 max-w-measure text-ink-soft">{practice.previewSummary}</p>
       <Figure photoSlot={practice.figure} sizes="100vw" {...photoProps} class="mt-7 lg:hidden" />
 
+      {/* Owner direction (10 Dec 2026): a simple story in steps, 01 and 02 here, 03 in Our work. */}
+      <h3 class="mt-10 flex items-baseline gap-3">
+        <span class="label text-ink-soft tabular-nums">01</span>
+        <span class="label text-ink">{practice.fieldsTitle}</span>
+      </h3>
+      <ul class="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        {practice.fields.map((field) => (
+          <li>
+            <h4 class="font-display text-h4 text-balance">{field.title}</h4>
+            <p class="mt-1 text-small text-ink-soft">{field.summary}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="mt-10 flex items-baseline gap-3">
+        <span class="label text-ink-soft tabular-nums">02</span>
+        <span class="label text-ink">{practice.servicesTitle}</span>
+      </h3>
       {/* An index of the services: titles only. The descriptions are on the What we do page. */}
-      <ul class="mt-6">
+      <ul class="mt-2">
         {practice.services.map((service) => (
           <li>
             <a
               class="group/service service-row grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3 active:bg-paper md:gap-x-6"
               href={`${whatWeDoLink.href}#${service.id}`}
             >
-              <h3 class="font-display text-h4">
+              <h4 class="font-display text-h4">
                 <span class="news-title-link">{service.title}</span>
-              </h3>
+              </h4>
               <Icon
                 name="arrowRight"
                 size={20}
