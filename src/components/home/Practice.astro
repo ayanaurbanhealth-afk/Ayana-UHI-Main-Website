@@ -20,29 +20,35 @@ const phoneFigure = { ...practice.figure, ratio: 'landscape' as const };
   <Figure
     slot="margin"
     photoSlot={practice.figure}
-    sizes="(min-width: 1024px) 18rem, 100vw"
+    sizes="(min-width: 1024px) 40rem, 100vw"
+    widths={[640, 960, 1280, 1536]}
+    quality={90}
     class="mt-8 hidden lg:block"
   />
   <p class="mt-4 max-w-measure text-ink-soft">{practice.previewSummary}</p>
-  <Figure photoSlot={phoneFigure} sizes="100vw" class="mt-7 lg:hidden" />
+  <Figure
+    photoSlot={phoneFigure}
+    sizes="100vw"
+    widths={[640, 960, 1280, 1536]}
+    quality={90}
+    class="mt-7 lg:hidden"
+  />
 
-  <ul class="mt-7 border-t border-rule">
+  {/* An index of the services: titles only. The descriptions are on the What we do page. */}
+  <ul class="mt-7 border-t border-rule lg:max-w-2xl">
     {practice.services.map((service) => (
       <li class="border-b border-rule">
         <a
-          class="group/service service-row grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 active:bg-paper md:gap-x-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_auto]"
+          class="group/service service-row grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-5 active:bg-paper md:gap-x-6"
           href={`${whatWeDoLink.href}#${service.id}`}
         >
           <h3 class="font-display text-h4">
             <span class="news-title-link">{service.title}</span>
           </h3>
-          <p class="col-start-1 row-start-2 text-small text-ink-soft lg:col-start-2 lg:row-start-1">
-            {service.summary}
-          </p>
           <Icon
             name="arrowRight"
             size={20}
-            class="col-start-2 row-start-1 self-center motion-safe:transition-transform motion-safe:group-hover/service:translate-x-1 lg:col-start-3"
+            class="self-center motion-safe:transition-transform motion-safe:group-hover/service:translate-x-1"
           />
         </a>
       </li>
