@@ -241,9 +241,10 @@
   );
 }
 
-/* .photo-band-left: the mirror of .photo-band, on the sunk band (homepage What we do, owner's
-   choice). The photo is clearest at the left edge and fades into the band colour towards the right,
-   where the list sits. The overlay stays strong enough behind text for 4.5:1. */
+/* .photo-band-left: a photo behind the sunk band (homepage What we do, owner's choice). On desktop
+   the photo shows clear and sharp in the empty left margin, then fades quickly into the band colour
+   where the list starts (column 4, ~28% of the width), so text keeps 4.5:1. On phones the list
+   spans the width, so the photo stays faint behind it. */
 .photo-band-left::before {
   background: linear-gradient(
     180deg,
@@ -259,14 +260,16 @@
       linear-gradient(
         180deg,
         color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 0,
-        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 11rem,
-        transparent 17rem
+        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 12rem,
+        transparent 14.5rem
       ),
       linear-gradient(
         90deg,
-        color-mix(in srgb, var(--color-paper-sunk) 40%, transparent) 0%,
-        color-mix(in srgb, var(--color-paper-sunk) 80%, transparent) 25%,
-        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 50%,
+        transparent 0%,
+        color-mix(in srgb, var(--color-paper-sunk) 4%, transparent) 16%,
+        color-mix(in srgb, var(--color-paper-sunk) 60%, transparent) 21%,
+        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 26%,
+        color-mix(in srgb, var(--color-paper-sunk) 94%, transparent) 55%,
         var(--color-paper-sunk) 100%
       );
   }
