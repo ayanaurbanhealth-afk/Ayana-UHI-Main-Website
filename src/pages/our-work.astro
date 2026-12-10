@@ -1,5 +1,5 @@
 ---
-import PageHeader from '../components/layout/PageHeader.astro';
+import PageHero from '../components/layout/PageHero.astro';
 import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import Figure from '../components/ui/Figure.astro';
@@ -19,16 +19,16 @@ const blockClass = 'grid gap-y-6 lg:grid-cols-12 lg:gap-x-8';
 const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
 ---
 
-<Layout title={`${record.intro.label} | ${site.name}`} description={featured.summary}>
-  <section aria-labelledby="our-work-title">
-    <Container class="pt-10 pb-section sm:pt-16">
-      <PageHeader
-        titleId="our-work-title"
-        label={record.intro.label}
-        heading={record.intro.title}
-        intro={record.intro.summary}
-      />
-
+<Layout title={`${record.intro.label} | ${site.name}`} description={featured.summary} overlayHeader>
+  <PageHero
+    titleId="our-work-title"
+    label={record.intro.label}
+    heading={record.intro.title}
+    intro={record.intro.summary}
+    photo={record.bandFigure.photo}
+  />
+  <div>
+    <Container class="pb-section">
       <section aria-labelledby="featured-engagement" class:list={[blockClass, 'mt-12 sm:mt-16']}>
         <div class="lg:col-span-3 lg:self-start">
           <h2 id="featured-engagement" class={nameClass}>
@@ -122,5 +122,5 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
         </div>
       </div>
     </Container>
-  </section>
+  </div>
 </Layout>

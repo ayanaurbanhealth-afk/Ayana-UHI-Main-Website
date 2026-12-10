@@ -1,5 +1,5 @@
 ---
-import PageHeader from '../components/layout/PageHeader.astro';
+import PageHero from '../components/layout/PageHero.astro';
 import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import Icon from '../components/ui/Icon.astro';
@@ -13,16 +13,16 @@ const blockClass = 'grid gap-y-6 lg:grid-cols-12 lg:gap-x-8';
 const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
 ---
 
-<Layout title={`${practice.intro.label} | ${site.name}`} description={practice.previewSummary}>
-  <section aria-labelledby="what-we-do-title">
-    <Container class="pt-10 pb-section sm:pt-16">
-      <PageHeader
-        titleId="what-we-do-title"
-        label={practice.intro.label}
-        heading={practice.intro.title}
-        intro={practice.previewSummary}
-      />
-
+<Layout title={`${practice.intro.label} | ${site.name}`} description={practice.previewSummary} overlayHeader>
+  <PageHero
+    titleId="what-we-do-title"
+    label={practice.intro.label}
+    heading={practice.intro.title}
+    intro={practice.previewSummary}
+    photo={practice.figure.photo}
+  />
+  <div>
+    <Container class="pb-section">
       <section aria-labelledby="practice-fields" class:list={[blockClass, 'mt-12 sm:mt-16']}>
         <h2 id="practice-fields" class:list={[nameClass, 'lg:col-span-3 lg:self-start']}>
           {practice.fieldsTitle}
@@ -102,5 +102,5 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
         </div>
       </section>
     </Container>
-  </section>
+  </div>
 </Layout>

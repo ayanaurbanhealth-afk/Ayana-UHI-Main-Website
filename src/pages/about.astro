@@ -2,8 +2,7 @@
 import TextLink from '../components/ui/TextLink.astro';
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
-import PageHeader from '../components/layout/PageHeader.astro';
-import Figure from '../components/ui/Figure.astro';
+import PageHero from '../components/layout/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
 import Contact from '../components/home/Contact.astro';
 import Partners from '../components/home/Partners.astro';
@@ -26,29 +25,25 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft lg:col-span-3'
 const bodyClass = 'min-w-0 lg:col-span-9';
 ---
 
-<Layout title={page.title} description={page.description}>
-  <section aria-labelledby="about-title" class="pt-10 pb-section sm:pt-16">
+<Layout title={page.title} description={page.description} overlayHeader>
+  {/* Ayana's aerial photo opens the page in the hero, so "Who we are" is text only. */}
+  <PageHero
+    titleId="about-title"
+    label={page.label}
+    heading={page.heading}
+    intro={page.intro}
+    photo={page.figure.photo}
+  />
+  <div class="pb-section">
     <Container revealGroup>
-      <PageHeader titleId="about-title" label={page.label} heading={page.heading} intro={page.intro} />
-
       <section id={s.whoWeAre.id} aria-labelledby="who-we-are-title" class={sectionClass}>
         <h2 id="who-we-are-title" class={nameClass}>
           {s.whoWeAre.title}
         </h2>
-        <div class:list={[bodyClass, 'grid gap-8 lg:grid-cols-9']}>
-          <div class="max-w-measure space-y-5 lg:col-span-5">
-            {s.whoWeAre.paragraphs.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-          <Figure
-            photoSlot={page.figure}
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            widths={[640, 960, 1280, 1600]}
-            quality={84}
-            fill
-            class="lg:col-span-4"
-          />
+        <div class:list={[bodyClass, 'max-w-measure space-y-5']}>
+          {s.whoWeAre.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </div>
       </section>
 
@@ -146,7 +141,7 @@ const bodyClass = 'min-w-0 lg:col-span-9';
         <p class:list={[bodyClass, 'max-w-measure']}>{s.partners.text}</p>
       </section>
     </Container>
-  </section>
+  </div>
   {/* The same partner strip and contact section as the homepage. */}
   <Partners />
   <Contact />

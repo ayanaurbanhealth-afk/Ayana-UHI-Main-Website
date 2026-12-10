@@ -78,6 +78,8 @@
   --spacing-section: clamp(4rem, 3rem + 5vw, 8rem);
   --spacing-section-tight: clamp(3rem, 2.5rem + 2.5vw, 5rem);
   --spacing-header: 4.5rem;
+  /* Inner-page hero (PageHero): the same height on every page from 1024px, header included. */
+  --spacing-page-hero: 38rem;
 
   /* Measure */
   --container-page: 80rem;

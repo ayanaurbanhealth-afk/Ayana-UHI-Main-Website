@@ -97,6 +97,13 @@ paper. Text colours are unchanged and contrast goes up: ink 16.73 white · 15.21
 | Nav links   | hover underline; `aria-current="page"` gets a 2px underline                                                                                                     |
 | Form status | hidden (empty) · error (`role="alert"`) · success (`role="status"`); takes focus after a submit                                                                 |
 
+- **Inner-page hero (`PageHero`, owner direction 10 Dec 2026):** About, What we do, Our work,
+  Contact and Our people open with the same navy band (`surface-ink`, header overlaid via
+  `Layout overlayHeader`), `--spacing-page-hero` (38rem) tall from 1024px. Label, h1 and intro
+  on the left half, top-aligned so the title sits in the same place on every page; a sharp photo
+  whole at 3:2 on the right half (Our people passes its portraits in the `art` slot; Contact has
+  no picture). No text on photos. Straight bottom edge. On phones the picture follows the intro.
+  Entrance: `.hero-rise` (label, title, intro, picture). News and stories keep `PageHeader`.
 - **Focus:** a 2px outline with a 3px offset on everything focusable, ink on light, paper on
   `.surface-ink`. Never remove it.
 - **Motion:** colour and position transitions only, 180ms, `ease-out` (`cubic-bezier(.22,1,.36,1)`).
@@ -277,7 +284,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 
 `/what-we-do/` reads like the scope section of a report, in the order its title promises.
 
-- **Order:** the opening (`PageHeader`: label, h1, lede), then Fields of practice, then How we help
+- **Order:** the opening (`PageHero`: label, h1, lede, office photo), then Fields of practice, then How we help
   (the five services), then How we work with the page's one solid button.
 - **Block names:** each block's name is an `h2` set as `.label` over a 2px ink rule in the margin
   (columns 1–3). Its content hangs from column 4 under a 1px ink rule, with `rule` hairlines
@@ -302,7 +309,7 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 `/our-work/` reads like the record of engagements in a capability statement, with the same frame
 as What we do.
 
-- **Order:** the opening (`PageHeader`: label and h1; an introduction only once Ayana supplies
+- **Order:** the opening (`PageHero`: label, h1, clinic photo; an introduction only once Ayana supplies
   `record.intro.summary`), then Featured (LOCATE HIV), then Other engagements, then the page's one
   solid button, aligned to column 4 with block-sized space above it.
 - **Block names:** "Featured" and "Other engagements" are `h2`s set as `.label` over a 2px ink
@@ -326,7 +333,7 @@ as What we do.
 `src/data/people.ts`: add a person to a section's `members`, or add a new section (id, title,
 optional intro, members) and it appears on the page with its own jump link (`/people/#id`).
 
-- **Hero:** The serif title sits over a compact, full-width navy backdrop with three diagonal capsule portraits. The header uses the homepage overlay behavior, turning solid on scroll or when the mobile menu opens. Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba come from shared profile data. The lower edges of the capsules fade into navy. Directly beneath the lowest capsule, a gradient runs through lighter blues into the responsive page background. A separate gradient keeps the title readable, and the Ayana symbol appears as a faint watermark. The introduction and section links sit below the hero on paper.
+- **Hero:** the shared `PageHero` (see Components): label and title on the left, and in the right half `PeoplePortraits`, three staggered capsule portraits (Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba, from shared profile data) whose lower edges fade into the navy. Straight bottom edge like the other heroes. The introduction and section links sit below the hero on paper.
 - **Portrait accordion:** the grid uses two columns on phones, three from 768px and five from 1024px. Each portrait has a gold plus sign and its name over a soft navy gradient rising from the bottom left. On larger screens, hover or keyboard focus sweeps a translucent navy mist diagonally across the portrait over 460ms and brings the name and role into the upper left. The portrait stays visible with a 3px blur. Reduced motion shows the same states without the transition. Select a portrait to open a navy biography panel in its row. The portrait and nearby tiles animate in place over 330ms, with a short biography fade on close. The row keeps its scroll position as it rearranges. Reduced motion uses the native disclosure without those effects. The other rows stay available, and the focused portrait can close the panel with Escape. On phones, a smaller portrait and the person's role sit above the full-width biography.
 - **Profile links:** each person has a section-specific anchor. A direct link opens that person's panel automatically. The native disclosure still works with JavaScript disabled, and reduced motion skips the panel entrance.
 - **No photo:** use the person's initials on a navy tile.

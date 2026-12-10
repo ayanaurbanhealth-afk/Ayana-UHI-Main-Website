@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import { peopleSections, personAnchor } from '../../data/people';
+
+/**
+ * The three staggered oval portraits that fill the right half of the Our people hero (PageHero's
+ * `art` slot). Decorative: the same people are named further down the page.
+ */
+const team = peopleSections.find((section) => section.id === 'team')?.members ?? [];
+const founder = team.find((person) => person.position === 'Founding Partner');
+const consultant = team.find(
+  (person) => personAnchor('team', person.name) === 'team-dr-kenechukwu-michael-dibor',
+);
+const trustee = peopleSections
+  .find((section) => section.id === 'board')
+  ?.members.find((person) => personAnchor('board', person.name) === 'board-ms-chioma-nwuba');
+const portraits = [consultant, founder, trustee].flatMap((person) =>
+  person?.photo ? [{ ...person.photo, priority: person === founder }] : [],
+);
+---
+
+{portraits.length > 0 && (
+  <div class="people-portraits grid auto-cols-fr grid-flow-col items-start" aria-hidden="true">
+    {portraits.map(({ src, focus, priority }) => (
+      <div class="people-portraits__item min-w-0 overflow-hidden rounded-full">
+        <Image
+          src={src}
+          alt=""
+          widths={[240, 360, 480, 640]}
+          sizes="(min-width: 1024px) 15vw, 30vw"
+          fetchpriority={priority ? 'high' : undefined}
+          loading="eager"
+          class="h-full w-full object-cover"
+          style={focus ? `object-position: ${focus}` : undefined}
+        />
+      </div>
+    ))}
+  </div>
+)}
+
+<style>
+  .people-portraits {
+    --portrait-step: 1rem;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+
+  .people-portraits__item {
+    aspect-ratio: 5 / 8;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgb(0 0 0 / 0.72) 80%, transparent 100%);
+  }
+
+  .people-portraits__item:nth-child(2) {
+    margin-block-start: var(--portrait-step);
+  }
+
+  .people-portraits__item:nth-child(3) {
+    margin-block-start: calc(2 * var(--portrait-step));
+  }
+
+  @media (min-width: 64rem) {
+    .people-portraits {
+      --portrait-step: 1.5rem;
+      margin-inline: auto 0;
+    }
+  }
+</style>

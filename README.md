@@ -71,6 +71,8 @@ tests/
 
    The header, footer, SEO tags and scripts come from `Layout` automatically.
 
+   To open the page like the other inner pages, start it with `PageHero` (`src/components/layout/PageHero.astro`: label, heading, intro and an optional photo) and pass `overlayHeader` to `Layout`.
+
 4. Add the page to `mainNav` in `src/data/site.ts`. Once there is more than one page, change the existing in-page links such as `#about` to `/#about`, so they still work from other pages.
 5. Run `npm test`. The home page snapshot should still pass.
 

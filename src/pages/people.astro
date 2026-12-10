@@ -2,7 +2,8 @@
 import TextLink from '../components/ui/TextLink.astro';
 import Layout from '../layouts/Layout.astro';
 import Container from '../components/ui/Container.astro';
-import PeopleHero from '../components/people/PeopleHero.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import PeoplePortraits from '../components/people/PeoplePortraits.astro';
 import PersonRow from '../components/people/PersonRow.astro';
 import { peoplePage as page, peopleSections, personAnchor } from '../data/people';
 
@@ -12,7 +13,9 @@ const sections = peopleSections.filter((section) => section.members.length > 0);
 ---
 
 <Layout title={page.title} description={page.description} overlayHeader>
-  <PeopleHero />
+  <PageHero titleId="people-title" label={page.label} heading={page.heading}>
+    <PeoplePortraits slot="art" />
+  </PageHero>
   <div class="pt-8 pb-section sm:pt-12">
     <Container>
       <div>

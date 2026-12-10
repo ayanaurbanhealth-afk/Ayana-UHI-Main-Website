@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/ui/Button.astro';
 import Container from '../../components/ui/Container.astro';
 import Field from '../../components/ui/Field.astro';
+import PageHero from '../../components/layout/PageHero.astro';
 import Sidenote from '../../components/ui/Sidenote.astro';
 import { contactPage as page } from '../../data/contact';
 import { site } from '../../data/site';
@@ -14,17 +15,17 @@ const directIntro = site.emailConfirmed ? page.introDirect : page.introPhone;
 const channels = contactChannels({ phone: page.phoneLabel, email: page.emailLabel });
 ---
 
-<Layout title={page.title} description={page.description}>
-  <section aria-labelledby="contact-title" class="pt-10 pb-section sm:pt-16">
+<Layout title={page.title} description={page.description} overlayHeader>
+  {/* No photo here: the hero shows the label, heading and intro on navy only. */}
+  <PageHero
+    titleId="contact-title"
+    label={page.label}
+    heading={page.heading}
+    intro={site.formEnabled ? page.intro : directIntro}
+  />
+  <div class="pt-4 pb-section sm:pt-8">
     <Container class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-8" revealGroup>
-      <p class="label border-t-4 border-ink pt-3 text-ink-soft lg:col-span-12">{page.label}</p>
-
       <div class="lg:col-span-6 lg:col-start-4">
-        <h1 id="contact-title" class="font-display text-h2 font-normal">
-          {page.heading}
-        </h1>
-        <p class="mt-6 text-lede text-ink-soft">{site.formEnabled ? page.intro : directIntro}</p>
-
         {/* While the form is off (site.formEnabled), show the direct contact options. */}
         {!site.formEnabled && (
           <dl class="mt-10 border-t border-ink">
@@ -100,7 +101,7 @@ const channels = contactChannels({ phone: page.phoneLabel, email: page.emailLabe
       </div>
 
       {site.formEnabled && (
-        <Sidenote title={page.direct.title} class="self-start lg:col-span-3 lg:mt-24">
+        <Sidenote title={page.direct.title} class="self-start lg:col-span-3 lg:mt-10">
           {site.emailConfirmed && (
             <>
               <a href={site.emailHref}>{site.email}</a>
@@ -113,7 +114,7 @@ const channels = contactChannels({ phone: page.phoneLabel, email: page.emailLabe
         </Sidenote>
       )}
     </Container>
-  </section>
+  </div>
 </Layout>
 
 <script>
