@@ -1,79 +1,38 @@
 ---
-import Figure from '../ui/Figure.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
 import Section from '../ui/Section.astro';
 import Partners from './Partners.astro';
 import { record } from '../../data/home';
-import type { PhotoSlot } from '../../data/types';
+import { ourWorkLink } from '../../data/site';
 
-const { featured, columns } = record;
-const photoSlot: PhotoSlot = featured.figure;
+const entries = [record.featured, ...record.items];
 ---
 
-{/* "Explore our work" in the hero lands here. */}
-<Section id="work" intro={record.intro} tone="ink">
-  <article
-    aria-labelledby="locate-title"
-    class="mt-14 grid gap-y-10 border-t-2 border-gold pt-8 pb-6 lg:grid-cols-9 lg:gap-x-8"
-  >
-    <div class="lg:col-span-6">
-      <p class="label text-on-ink-soft">{featured.label}</p>
-      <h3 id="locate-title" class="mt-2 font-display text-h1 font-normal">
-        {featured.name}
-      </h3>
-      <p class="mt-6 max-w-measure text-lede">{featured.summary}</p>
-    </div>
-    <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-5 text-small lg:col-span-3 lg:grid-cols-1">
-      {featured.facts.map((fact) => (
-        <div class="border-t border-rule-on-ink pt-2">
-          <dt class="label text-on-ink-soft">{fact.term}</dt>
-          <dd class="mt-1 font-semibold">{fact.detail}</dd>
-        </div>
-      ))}
-    </dl>
-    {photoSlot.photo && (
-      <Figure
-        photoSlot={photoSlot}
-        tone="ink"
-        sizes="(min-width: 1024px) 45vw, 100vw"
-        class="lg:col-span-6"
-      />
-    )}
-  </article>
+<Section id="work" intro={record.intro} tone="ink" class="scroll-mt-24">
+  <ul class="mt-7 border-t border-rule-on-ink">
+    {entries.map((entry) => (
+      <li class="border-b border-rule-on-ink">
+        <a
+          href={`${ourWorkLink.href}#${entry.id}`}
+          class="group/work grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold active:bg-white/10 md:gap-x-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_auto]"
+        >
+          <h3 class="font-display text-[1.5rem]/[1.15]">{entry.organisation}</h3>
+          <p class="col-start-1 row-start-2 text-base/relaxed text-on-ink-soft lg:col-start-2 lg:row-start-1">
+            {entry.service}
+          </p>
+          <Icon
+            name="arrowRight"
+            size={20}
+            class="col-start-2 row-span-2 row-start-1 motion-safe:transition-transform motion-safe:duration-[160ms] motion-safe:ease-out motion-safe:group-hover/work:translate-x-1 lg:col-start-3 lg:row-span-1"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
 
-  <table class="mt-20 w-full text-left text-small">
-    <caption class="label mb-4 text-left text-on-ink-soft">{record.tableCaption}</caption>
-    <thead class="sr-only md:not-sr-only">
-      <tr class="border-b border-on-ink">
-        <th scope="col" class="label pb-3 font-semibold text-on-ink-soft md:w-1/4">
-          {columns.organisation}
-        </th>
-        <th scope="col" class="label pb-3 font-semibold text-on-ink-soft md:w-1/5">
-          {columns.place}
-        </th>
-        <th scope="col" class="label pb-3 font-semibold text-on-ink-soft">
-          {columns.service}
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      {record.items.map((item) => (
-        <tr class="block border-t border-rule-on-ink py-5 md:table-row md:border-t-0 md:border-b">
-          <th
-            scope="row"
-            class="block pb-1 align-top font-display text-h4 font-normal md:table-cell md:py-5 md:pr-6"
-          >
-            {item.organisation}
-          </th>
-          <td class="block pb-3 align-top text-on-ink-soft md:table-cell md:py-5 md:pt-6 md:pr-6">
-            {item.place}
-          </td>
-          <td class="block align-top md:table-cell md:py-5 md:pt-6">
-            <p class="font-semibold">{item.service}</p>
-            <p class="mt-2 text-on-ink-soft">{item.description}</p>
-          </td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <Button href={ourWorkLink.href} variant="quiet" class="mt-4">
+    {record.workLinkLabel}
+  </Button>
 </Section>
 <Partners />

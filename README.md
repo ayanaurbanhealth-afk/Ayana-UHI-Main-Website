@@ -78,6 +78,20 @@ tests/
 
 Create `src/components/home/<Name>.astro`, put its copy in `src/data/home.ts`, and add `<Name />` to `src/pages/index.astro` in the right position. Then review the snapshot diff and run `npm run test:update-snapshots`.
 
+## Editing What we do
+
+The [homepage index](src/components/home/Practice.astro) lists the five services, with each row linking to its section on the [What we do page](src/pages/what-we-do.astro). The dedicated page also shows the four fields of practice and how Ayana staffs its work. The main navigation opens the dedicated page. Existing `/#practice` links still reach the homepage index.
+
+Edit titles, descriptions, and optional links to related work in the `practice` section of [home.ts](src/data/home.ts). Keep each service ID stable so shared links continue to open the right section.
+
+Run `npm run dev`, open `/#practice`, and follow each service link. Check that its heading is visible below the main navigation and that the page's jump list works with the keyboard.
+
+## Editing Our work
+
+The [homepage preview](src/components/home/Record.astro) links to the featured project and three other engagements on the [Our work page](src/pages/our-work.astro). The dedicated page shows the complete project facts and engagement descriptions. The main navigation opens the dedicated page, and `/#work` still opens the homepage preview.
+
+Edit the `record` section in [home.ts](src/data/home.ts) to change an engagement. Keep its ID stable so shared links still work. Run `npm run dev` and follow each homepage link to check that it opens the matching engagement.
+
 ## Adding a date to a news story or article
 
 Open the story's `src/content/news/<slug>/index.md` file. Add one of these lines between the opening and closing `---` above the story text:

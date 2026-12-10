@@ -112,31 +112,48 @@ export const practice = {
     },
   ] satisfies TitledSummary[],
   servicesTitle: 'How we help',
+  previewSummary: 'We help organisations plan, deliver and improve health programmes.',
+  servicesLinkLabel: 'Explore all services',
+  whereWeWorkTitle: 'Where we work',
+  howWeWorkTitle: 'How we work',
   servicesSummary: `Each engagement is staffed from ${teamSize.coreStaff} core staff, ${teamSize.seniorConsultants} senior consultants and a network of ${teamSize.networkExperts} specialists.`,
   services: [
     {
+      id: 'strategy-and-programme-management',
       title: 'Proposals, strategy and programme management',
       summary: 'Funding proposals, strategic plans, workplans and hands-on management of complex programmes.',
     },
     {
+      id: 'monitoring-evaluation-and-research',
       title: 'Monitoring, evaluation and research',
       summary:
         'Evaluations, operational research and the learning systems that turn findings into decisions.',
     },
     {
+      id: 'organisational-development',
+      example: {
+        label: 'Strengthening Strategic Communications at ECEWS',
+        href: '/news/ecews-strategic-communications/',
+      },
       title: 'Capacity strengthening and organisational development',
       summary:
         'Leadership, governance and internal systems that make organisations effective and accountable.',
     },
     {
+      id: 'stakeholder-engagement-and-partnerships',
+      example: {
+        label: 'A New Partnership for Children and Communities in Cameroon',
+        href: '/news/nm-house-partnership-cameroon/',
+      },
       title: 'Stakeholder engagement and partnerships',
       summary: 'Working relationships across government, donors, civil society and the private sector.',
     },
     {
+      id: 'digital-solutions',
       title: 'Digital solutions',
       summary: 'Practical digital tools that improve data use, coordination and service delivery.',
     },
-  ] satisfies TitledSummary[],
+  ] as (TitledSummary & { id: string; example?: Link })[],
 };
 
 export const record = {
@@ -146,7 +163,9 @@ export const record = {
   } satisfies SectionIntro,
   featured: {
     label: 'Featured',
-    name: 'ECEWS LOCATE HIV Project',
+    id: 'ecews-locate-hiv',
+    organisation: 'ECEWS LOCATE HIV Project',
+    service: 'Proposal development',
     summary: 'Ayana provided technical leadership on the LOCATE HIV proposal development.',
     facts: [
       { term: 'Service', detail: 'Proposal development' },
@@ -161,9 +180,11 @@ export const record = {
     } satisfies PhotoSlot,
   },
   tableCaption: 'Other engagements',
-  columns: { organisation: 'Organisation', place: 'Where', service: 'What we did' },
+  workLinkLabel: 'View all engagements',
+  jumpLabel: 'Jump to an engagement',
   items: [
     {
+      id: 'ecews',
       organisation: 'ECEWS',
       place: 'Nigeria',
       service: 'Strategic communications support',
@@ -171,6 +192,7 @@ export const record = {
         'Ayana UHI delivered strategic communications technical services that strengthened ECEWS’ brand visibility, institutional profile and external positioning among partners and stakeholders.',
     },
     {
+      id: 'nm-house',
       organisation: 'NM House',
       place: 'Yaoundé, Cameroon',
       service: 'Organisational capacity strengthening',
@@ -178,13 +200,14 @@ export const record = {
         'Ayana UHI provided organisational capacity strengthening support focused on leadership and governance systems. The engagement contributed to improved organisational effectiveness and strengthened internal capacity.',
     },
     {
+      id: 'childplus-africa',
       organisation: 'ChildPlus Africa',
       place: 'Nigeria',
       service: 'Organisational development and strategic communications',
       description:
         'Ayana UHI supported organisational capacity strengthening, leadership and governance improvement, and strategic communications services that enhanced ChildPlus Africa’s visibility, institutional profile and partner-facing communications.',
     },
-  ] satisfies Engagement[],
+  ] satisfies (Engagement & { id: string })[],
 };
 
 export const partners = {
