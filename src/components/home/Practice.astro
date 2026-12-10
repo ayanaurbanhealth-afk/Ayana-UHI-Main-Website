@@ -7,8 +7,8 @@ import { practice } from '../../data/home';
 import { whatWeDoLink } from '../../data/site';
 
 // Owner direction (10 Dec 2026): a text-and-photo split instead of the usual label-in-the-margin
-// grid. Words and the service index on the left half, the office photo whole and large on the
-// right half. On phones the photo sits between the sentence and the list.
+// grid. The office photo whole and large on the left half, the words and the service index on the
+// right half (owner, 10 Dec 2026). On phones the photo sits between the sentence and the list.
 const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
 ---
 
@@ -52,7 +52,7 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
       </Button>
     </div>
 
-    <div class="hidden lg:col-span-6 lg:block" data-reveal>
+    <div class="hidden lg:order-first lg:col-span-6 lg:block" data-reveal>
       <Figure photoSlot={practice.figure} sizes="(min-width: 1024px) 46vw, 100vw" {...photoProps} />
     </div>
   </Container>
