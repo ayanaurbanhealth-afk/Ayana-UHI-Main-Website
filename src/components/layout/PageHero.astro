@@ -23,8 +23,10 @@ interface Props {
   heading: string;
   intro?: string;
   photo?: Photo;
+  /** Mirror the photo left to right, e.g. to move the main subject out from under the text. */
+  mirrorPhoto?: boolean;
 }
-const { titleId, heading, intro, photo } = Astro.props;
+const { titleId, heading, intro, photo, mirrorPhoto = false } = Astro.props;
 const hasArt = Astro.slots.has('art');
 // A hero with no photo and no art (Contact) shows Ayana's logo symbol on the right (owner, 10 Dec).
 const showMark = !photo && !hasArt;
@@ -53,6 +55,7 @@ const focus = {
       class:list={[
         'hero-photo absolute inset-0 z-[-2] h-full w-full object-cover',
         focus[photo.focus ?? 'center'],
+        mirrorPhoto && '-scale-x-100',
       ]}
     />
   )}
