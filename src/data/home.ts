@@ -2,8 +2,9 @@
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
 import ayanaAerial from '../assets/photos/ayana-aerial-rooftops.jpg';
 import ayanaTeamOffice from '../assets/photos/ayana-team-office.jpg';
-import districtHospitalAmbulance from '../assets/photos/district-hospital-ambulance.jpg';
+import communityHivTesting from '../assets/photos/community-hiv-testing.jpg';
 import dinoNsima from '../assets/team/dino-nsima.jpg';
+import favourAdams from '../assets/team/favour-onyeche-adams.jpg';
 import farukSuleiman from '../assets/team/faruk-suleiman.jpg';
 import kenechukwuDibor from '../assets/team/kenechukwu-michael-dibor.jpg';
 import { mockup } from './photo-mockups';
@@ -208,15 +209,17 @@ export const record = {
   },
   tableCaption: 'Other engagements',
   workLinkLabel: 'View all engagements',
-  // Owner's choice (10 Dec 2026): a figure under the Selected engagements label on desktop, 4:5
-  // (3:2 on phones). Ask Ayana for the place and date.
+  // Owner's choice (10 Dec 2026, replacing the ambulance photo): a figure under the Selected
+  // engagements label on desktop, 4:5 (3:2 on phones). Ask Ayana for the place, date and consent.
   bandFigure: {
     brief:
-      'The photo the owner chose for the homepage Selected engagements band: a district hospital with an ambulance outside.',
+      'The photo the owner chose for the homepage Selected engagements band: a health worker carrying out a finger-prick HIV test in a clinic.',
     ratio: 'portrait',
     photo: {
-      src: districtHospitalAmbulance,
-      alt: 'An ambulance marked District Health Board Hospital, Niger State, parked outside a green and yellow hospital building.',
+      src: communityHivTesting,
+      alt: 'A health worker in gloves takes a finger-prick blood sample from a woman at a clinic, beside an HIV testing poster.',
+      // The 4:5 crop keeps the left side: the health worker and the test, not the woman's face.
+      focus: 'left',
       caption: 'Supplied by Ayana Urban Health Initiative.',
       credit: 'Ayana Urban Health Initiative',
       hideCaption: true,
@@ -354,7 +357,18 @@ export const team = {
       credentials: 'MBA, DPro',
       bio: 'Gender equality, GBV prevention and response, safeguarding, SRHR and health systems strengthening Specialist.',
       note: 'Brings over 15 years experience working with governments, donors and civil society to strengthen inclusive, evidence-informed health programmes.',
-      portrait,
+      portrait: {
+        ...portrait,
+        // Photo supplied by the owner, 10 Dec 2026.
+        photo: {
+          src: favourAdams,
+          alt: 'Portrait of Ms. Favour Onyeche Adams.',
+          caption: 'Portrait supplied by Ayana Urban Health Initiative.',
+          credit: 'Ayana Urban Health Initiative',
+          hideCaption: true,
+          focus: 'top',
+        },
+      },
     },
   ] satisfies TeamMember[],
   governance: {

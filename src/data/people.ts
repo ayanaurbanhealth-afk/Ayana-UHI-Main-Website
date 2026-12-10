@@ -75,7 +75,13 @@ const sharedPhotos: Record<string, Person['photo']> = {
 };
 
 // Square crops of tall portraits: "top" keeps the head and shoulders in frame.
-const focusPosition = { top: '50% 15%', center: '50% 50%', bottom: '50% 85%', right: '100% 50%' };
+const focusPosition = {
+  top: '50% 15%',
+  center: '50% 50%',
+  bottom: '50% 85%',
+  right: '100% 50%',
+  left: '0% 50%',
+};
 
 const consultants: Person[] = team.members.map((member) => ({
   name: member.name,

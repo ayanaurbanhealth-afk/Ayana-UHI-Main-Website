@@ -308,8 +308,9 @@ as What we do.
   lead-in (`record.storyLeadIn`) shows only once Ayana supplies the words.
 - **Arrival highlight:** opening `/our-work/#<engagement id>` draws the gold `.highlight` stroke
   behind that engagement's title, using `:target`. No motion, no JavaScript.
-- **Homepage section (Selected engagements):** a plain navy band with the hospital photo as a
-  margin figure (4:5). It ends with a solid "View all engagements" button with no arrow. The
+- **Homepage section (Selected engagements):** a plain navy band with the clinic HIV-testing photo as a
+  margin figure (4:5, cropped to its left side: the health worker and the test, not the
+  woman's face). It ends with a solid "View all engagements" button with no arrow. The
   homepage Our people band's "Meet the whole team" button also has no arrow.
 
 ## Our people page
