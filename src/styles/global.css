@@ -263,18 +263,17 @@
 }
 
 @media (min-width: 64rem) {
-  /* Two layers: a soft navy oval over the list (some services run almost to the right edge), and a
-     right-to-left fade, so the photo shows clearest in the empty right-hand corners. */
+  /* One plain right-to-left fade (owner's choice: no oval). Some services run almost to the right
+     edge, so the navy is already strong by the time the text starts. */
   .photo-band-right::before {
-    background:
-      radial-gradient(48% 46% at 58% 55%, rgb(18 28 59 / 80%) 0%, rgb(18 28 59 / 80%) 75%, transparent 100%),
-      linear-gradient(
-        270deg,
-        rgb(18 28 59 / 20%) 0%,
-        rgb(18 28 59 / 45%) 25%,
-        rgb(18 28 59 / 80%) 55%,
-        rgb(18 28 59 / 92%) 75%
-      );
+    background: linear-gradient(
+      270deg,
+      rgb(18 28 59 / 20%) 0%,
+      rgb(18 28 59 / 62%) 3%,
+      rgb(18 28 59 / 82%) 7%,
+      rgb(18 28 59 / 88%) 14%,
+      rgb(18 28 59 / 92%) 40%
+    );
   }
 
   /* A soft oval glow sits behind the section label (centred on columns 1–3, wherever the page
