@@ -118,7 +118,7 @@ export const practice = {
   previewSummary: 'We help organisations plan, deliver and improve health programmes.',
   servicesLinkLabel: 'Explore all services',
   /** Optional words shown before each service's example link. Use Ayana's exact words; leave undefined until supplied. */
-  exampleLeadIn: undefined as string | undefined,
+  exampleLeadIn: 'Works' as string | undefined,
   howWeWorkTitle: 'How we work',
   servicesSummary: `Each engagement is staffed from ${teamSize.coreStaff} core staff, ${teamSize.seniorConsultants} senior consultants and a network of ${teamSize.networkExperts} specialists.`,
   services: [
