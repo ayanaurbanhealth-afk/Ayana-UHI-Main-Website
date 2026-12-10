@@ -1,50 +1,60 @@
 ---
 import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
 import Figure from '../ui/Figure.astro';
 import Icon from '../ui/Icon.astro';
-import Section from '../ui/Section.astro';
 import Partners from './Partners.astro';
 import { record } from '../../data/home';
 import { ourWorkLink } from '../../data/site';
 
 const entries = [record.featured, ...record.items];
-// The photo is a figure in the margin under the label on desktop (4:5), and a 3:2 figure between
-// the title and the list on phones and tablets. Never behind the text.
-const phoneFigure = { ...record.bandFigure, ratio: 'landscape' as const };
+// Owner direction (10 Dec 2026): the same split as What we do. The photo whole and large on the
+// left half, the words and the engagements on the right half; rows separated by space, not lines.
+// On phones the photo sits between the heading and the list.
+const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
 ---
 
-<Section id="work" intro={record.intro} tone="ink" class="scroll-mt-24">
-  <Figure
-    slot="margin"
-    photoSlot={record.bandFigure}
-    tone="ink"
-    sizes="(min-width: 1024px) 18rem, 100vw"
-    class="mt-8 hidden lg:block"
-  />
-  <Figure photoSlot={phoneFigure} tone="ink" sizes="100vw" class="mt-7 lg:hidden" />
-  <ul class="mt-7 border-t border-rule-on-ink">
-    {entries.map((entry) => (
-      <li class="border-b border-rule-on-ink">
-        <a
-          href={`${ourWorkLink.href}#${entry.id}`}
-          class="group/work grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold active:bg-white/10 md:gap-x-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_auto]"
-        >
-          <h3 class="font-display text-[1.5rem]/[1.15]">{entry.organisation}</h3>
-          <p class="col-start-1 row-start-2 text-base/relaxed text-on-ink-soft lg:col-start-2 lg:row-start-1">
-            {entry.service}
-          </p>
-          <Icon
-            name="arrowRight"
-            size={20}
-            class="col-start-2 row-span-2 row-start-1 motion-safe:transition-transform motion-safe:duration-[160ms] motion-safe:ease-out motion-safe:group-hover/work:translate-x-1 lg:col-start-3 lg:row-span-1"
-          />
-        </a>
-      </li>
-    ))}
-  </ul>
+<section id="work" aria-labelledby="work-title" class="surface-ink scroll-mt-24 py-section">
+  <Container class="grid gap-y-10 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+    <div class="lg:col-span-6" data-reveal-group>
+      <p class="label border-t-2 border-on-ink pt-3 text-on-ink-soft">{record.intro.label}</p>
+      <h2 id="work-title" class="mt-6 font-display text-h2 font-normal">
+        {record.intro.title}
+      </h2>
+      <Figure photoSlot={record.bandFigure} tone="ink" sizes="100vw" {...photoProps} class="mt-7 lg:hidden" />
 
-  <Button href={ourWorkLink.href} arrow="none" class="mt-8">
-    {record.workLinkLabel}
-  </Button>
-</Section>
+      <ul class="mt-6">
+        {entries.map((entry) => (
+          <li>
+            <a
+              href={`${ourWorkLink.href}#${entry.id}`}
+              class="group/work grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3 active:bg-white/10 md:gap-x-6"
+            >
+              <h3 class="font-display text-h4">{entry.organisation}</h3>
+              <p class="col-start-1 row-start-2 text-small text-on-ink-soft">{entry.service}</p>
+              <Icon
+                name="arrowRight"
+                size={20}
+                class="col-start-2 row-span-2 row-start-1 motion-safe:transition-transform motion-safe:group-hover/work:translate-x-1"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <Button href={ourWorkLink.href} arrow="none" class="mt-8">
+        {record.workLinkLabel}
+      </Button>
+    </div>
+
+    <div class="hidden lg:order-first lg:col-span-6 lg:block" data-reveal>
+      <Figure
+        photoSlot={record.bandFigure}
+        tone="ink"
+        sizes="(min-width: 1024px) 46vw, 100vw"
+        {...photoProps}
+      />
+    </div>
+  </Container>
+</section>
 <Partners />

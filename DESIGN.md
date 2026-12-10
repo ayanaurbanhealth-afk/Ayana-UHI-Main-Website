@@ -138,8 +138,8 @@ Captions carry no figure numbers.
 | `hero.figure`             | Full-width background behind the opening copy and actions               | Responsive cover |
 | `about.figure`            | About, between paragraphs or beside them on desktop                     | 3:2              |
 | `record.featured.figure`  | Our work, under LOCATE HIV when a photo is supplied                     | 3:2              |
-| `practice.figure`         | Homepage What we do, margin figure (see below)                          | 4:5 · 3:2 phones |
-| `record.bandFigure`       | Homepage Selected engagements, margin figure (see below)                | 4:5 · 3:2 phones |
+| `practice.figure`         | Homepage What we do, left half of a split (see below)                   | 3:2              |
+| `record.bandFigure`       | Homepage Selected engagements, left half of a split (see below)         | 3:2              |
 | `team.members[].portrait` | Core team portraits, used by Our People, About and the homepage preview | 4:5              |
 
 - **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
@@ -153,6 +153,11 @@ Captions carry no figure numbers.
   It shows from 1024px (`hidden lg:block`); on phones and tablets a 3:2 copy sits in the main
   column before the list. Text never sits on these photos. `focus: 'right'` keeps the right-hand
   side of a photo when the 4:5 frame crops it.
+- **Homepage splits (What we do, Selected engagements):** owner direction, 10 Dec 2026. From
+  1024px the band is two halves: the photo whole (3:2, uncropped, never mirrored) on the left
+  six columns, the label, heading, list and button on the right six, centred vertically. On
+  phones the photo sits between the heading (or sentence) and the list. Lists in these two
+  sections have no hairlines between rows; space separates them.
 - **Photo behind text** is limited to the hero and the homepage About band (`.photo-band`).
 - **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
   `figure` entry in `home.ts`.
@@ -285,8 +290,9 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **Arrival highlight:** opening `/what-we-do/#<service id>` (as the homepage rows do) draws the
   gold `.highlight` stroke behind that service's title, using `:target`. No motion, no JavaScript.
   A sanctioned use of the highlight, and the only one on the page.
-- **Homepage section:** a plain `paper-sunk` band, with the office photo as a margin figure (4:5,
-  cropped to its right-hand side, never mirrored). Hover or keyboard focus on a row draws the news
+- **Homepage section:** a plain `paper-sunk` band laid out as a split (see Photos): the office
+  photo on the left, and on the right the five service titles only (descriptions live on this
+  page), with no lines between rows. Hover or keyboard focus on a row draws the news
   card's blue line under the service title and nudges the arrow; focus uses the standard ring
   outside the row. It ends with a solid "Explore all services" button with no arrow.
 
@@ -308,9 +314,9 @@ as What we do.
   lead-in (`record.storyLeadIn`) shows only once Ayana supplies the words.
 - **Arrival highlight:** opening `/our-work/#<engagement id>` draws the gold `.highlight` stroke
   behind that engagement's title, using `:target`. No motion, no JavaScript.
-- **Homepage section (Selected engagements):** a plain navy band with the clinic HIV-testing photo as a
-  margin figure (4:5, cropped to its left side: the health worker and the test, not the
-  woman's face). It ends with a solid "View all engagements" button with no arrow. The
+- **Homepage section (Selected engagements):** a plain navy band laid out as a split (see Photos): the
+  clinic HIV-testing photo whole on the left, the engagements on the right (organisation over
+  service, no lines between rows). It ends with a solid "View all engagements" button with no arrow. The
   homepage Our people band's "Meet the whole team" button also has no arrow.
 
 ## Our people page

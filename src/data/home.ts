@@ -209,17 +209,15 @@ export const record = {
   },
   tableCaption: 'Other engagements',
   workLinkLabel: 'View all engagements',
-  // Owner's choice (10 Dec 2026, replacing the ambulance photo): a figure under the Selected
-  // engagements label on desktop, 4:5 (3:2 on phones). Ask Ayana for the place, date and consent.
+  // Owner's choice (10 Dec 2026, replacing the ambulance photo): shown whole (3:2) and large on the
+  // left half of the homepage Selected engagements section. Ask Ayana for the place, date and consent.
   bandFigure: {
     brief:
       'The photo the owner chose for the homepage Selected engagements band: a health worker carrying out a finger-prick HIV test in a clinic.',
-    ratio: 'portrait',
+    ratio: 'landscape',
     photo: {
       src: communityHivTesting,
       alt: 'A health worker in gloves takes a finger-prick blood sample from a woman at a clinic, beside an HIV testing poster.',
-      // The 4:5 crop keeps the left side: the health worker and the test, not the woman's face.
-      focus: 'left',
       caption: 'Supplied by Ayana Urban Health Initiative.',
       credit: 'Ayana Urban Health Initiative',
       hideCaption: true,
