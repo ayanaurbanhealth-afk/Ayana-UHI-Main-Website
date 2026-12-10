@@ -8,8 +8,8 @@ import { record } from '../../data/home';
 import { ourWorkLink } from '../../data/site';
 
 const entries = [record.featured, ...record.items];
-// Owner direction (10 Dec 2026): the same split as What we do. The photo whole and large on the
-// left half, the words and the engagements on the right half; rows separated by space, not lines.
+// Owner direction (10 Dec 2026): a split like What we do, mirrored. The words and the engagements on
+// the left half, the photo whole and large on the right half; rows separated by space, not lines.
 // On phones the photo sits between the heading and the list.
 const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
 ---
@@ -47,7 +47,7 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
       </Button>
     </div>
 
-    <div class="hidden lg:order-first lg:col-span-6 lg:block" data-reveal>
+    <div class="hidden lg:col-span-6 lg:block" data-reveal>
       <Figure
         photoSlot={record.bandFigure}
         tone="ink"

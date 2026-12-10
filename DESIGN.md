@@ -154,8 +154,9 @@ Captions carry no figure numbers.
   column before the list. Text never sits on these photos. `focus: 'right'` keeps the right-hand
   side of a photo when the 4:5 frame crops it.
 - **Homepage splits (What we do, Selected engagements):** owner direction, 10 Dec 2026. From
-  1024px the band is two halves: the photo whole (3:2, uncropped, never mirrored) on the left
-  six columns, the label, heading, list and button on the right six, centred vertically. On
+  1024px the band is two halves: the photo whole (3:2, uncropped, never mirrored) in one
+  six-column half and the label, heading, list and button in the other, centred vertically.
+  What we do has the photo on the left; Selected engagements has it on the right. On
   phones the photo sits between the heading (or sentence) and the list. Lists in these two
   sections have no hairlines between rows; space separates them.
 - **Photo behind text** is limited to the hero and the homepage About band (`.photo-band`).
@@ -315,7 +316,7 @@ as What we do.
 - **Arrival highlight:** opening `/our-work/#<engagement id>` draws the gold `.highlight` stroke
   behind that engagement's title, using `:target`. No motion, no JavaScript.
 - **Homepage section (Selected engagements):** a plain navy band laid out as a split (see Photos): the
-  clinic HIV-testing photo whole on the left, the engagements on the right (organisation over
+  clinic HIV-testing photo whole on the right, the engagements on the left (organisation over
   service, no lines between rows). It ends with a solid "View all engagements" button with no arrow. The
   homepage Our people band's "Meet the whole team" button also has no arrow.
 
