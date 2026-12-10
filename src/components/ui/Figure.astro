@@ -41,7 +41,12 @@ const {
 } = Astro.props;
 const ratio = slot.ratio === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
 const onInk = tone === 'ink';
-const focusClass = { center: 'object-center', top: 'object-top', bottom: 'object-bottom' };
+const focusClass = {
+  center: 'object-center',
+  top: 'object-top',
+  bottom: 'object-bottom',
+  right: 'object-right',
+};
 ---
 
 {slot.photo ? (

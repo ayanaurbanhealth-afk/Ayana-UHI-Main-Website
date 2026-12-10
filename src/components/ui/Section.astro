@@ -5,7 +5,7 @@ import Container from './Container.astro';
 /**
  * A page section on the 12-column grid. Its plain name ("What we do") sits in the left margin
  * (columns 1–3) above a rule; the title and content take columns 4–12. Content can use the
- * 9-column sub-grid (`lg:grid-cols-9`).
+ * 9-column sub-grid (`lg:grid-cols-9`). A `margin` slot puts a figure under the label.
  */
 interface Props {
   intro: SectionIntro;
@@ -30,6 +30,9 @@ const labelTone = tone === 'ink' ? 'text-on-ink-soft' : 'text-ink-soft';
   <Container class="grid gap-y-6 lg:grid-cols-12 lg:gap-x-8">
     <div class="lg:col-span-3" data-reveal>
       <p class:list={['label border-t-2 pt-3', ruleTone, labelTone]}>{intro.label}</p>
+      {/* Optional figure under the label. On phones this column sits above the title, so margin
+          content should be desktop-only (`hidden lg:block`) with a copy in the main column. */}
+      <slot name="margin" />
     </div>
     <div class="lg:col-span-9" data-reveal-group>
       <h2 id={headingId} class="max-w-3xl font-display text-h2 font-normal">

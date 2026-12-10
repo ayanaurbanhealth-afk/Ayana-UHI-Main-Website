@@ -81,7 +81,7 @@ export interface Photo {
   /** Adds "Cropped from the original." when the shown framing cuts the original. */
   cropped?: boolean;
   /** Which part of the photo to keep when the frame crops it (CSS object-position). */
-  focus?: 'center' | 'top' | 'bottom';
+  focus?: 'center' | 'top' | 'bottom' | 'right';
   /**
    * Shows the photo with no text under it. For stand-in photos only: the caption and credit are
    * still kept here, and any credit the licence requires goes in the footer (Footer.astro).

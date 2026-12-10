@@ -138,6 +138,8 @@ Captions carry no figure numbers.
 | `hero.figure`             | Full-width background behind the opening copy and actions               | Responsive cover |
 | `about.figure`            | About, between paragraphs or beside them on desktop                     | 3:2              |
 | `record.featured.figure`  | Our work, under LOCATE HIV when a photo is supplied                     | 3:2              |
+| `practice.figure`         | Homepage What we do, margin figure (see below)                          | 4:5 · 3:2 phones |
+| `record.bandFigure`       | Homepage Selected engagements, margin figure (see below)                | 4:5 · 3:2 phones |
 | `team.members[].portrait` | Core team portraits, used by Our People, About and the homepage preview | 4:5              |
 
 - **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
@@ -146,6 +148,12 @@ Captions carry no figure numbers.
   (the credit links to it), `licence` and, if the frame crops it, `cropped: true`.
 - **Empty slots** show a dashed "photo to come" frame while `site.showPhotoPlaceholders` is `true`
   (`src/data/site.ts`). Set it to `false` before launch: empty slots then render nothing.
+- **Margin figures:** a sharp, unfaded photo under a section's label in columns 1–3
+  (`Section`'s `margin` slot), 32px below the label, square corners, no border, shadow or tint.
+  It shows from 1024px (`hidden lg:block`); on phones and tablets a 3:2 copy sits in the main
+  column before the list. Text never sits on these photos. `focus: 'right'` keeps the right-hand
+  side of a photo when the 4:5 frame crops it.
+- **Photo behind text** is limited to the hero and the homepage About band (`.photo-band`).
 - **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
   `figure` entry in `home.ts`.
 - **Portraits are all or nothing.** They show only when every team member has one. Until then, the People section shows text bios.
@@ -277,9 +285,10 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **Arrival highlight:** opening `/what-we-do/#<service id>` (as the homepage rows do) draws the
   gold `.highlight` stroke behind that service's title, using `:target`. No motion, no JavaScript.
   A sanctioned use of the highlight, and the only one on the page.
-- **Homepage section:** a `paper-sunk` band. Hover or keyboard focus on a row draws the news
+- **Homepage section:** a plain `paper-sunk` band, with the office photo as a margin figure (4:5,
+  cropped to its right-hand side, never mirrored). Hover or keyboard focus on a row draws the news
   card's blue line under the service title and nudges the arrow; focus uses the standard ring
-  outside the row.
+  outside the row. It ends with a solid "Explore all services" button with no arrow.
 
 ## Our work page
 
@@ -299,6 +308,9 @@ as What we do.
   lead-in (`record.storyLeadIn`) shows only once Ayana supplies the words.
 - **Arrival highlight:** opening `/our-work/#<engagement id>` draws the gold `.highlight` stroke
   behind that engagement's title, using `:target`. No motion, no JavaScript.
+- **Homepage section (Selected engagements):** a plain navy band with the hospital photo as a
+  margin figure (4:5). It ends with a solid "View all engagements" button with no arrow. The
+  homepage Our people band's "Meet the whole team" button also has no arrow.
 
 ## Our people page
 
