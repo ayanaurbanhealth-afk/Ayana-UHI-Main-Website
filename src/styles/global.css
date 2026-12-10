@@ -242,9 +242,9 @@
 }
 
 /* .photo-band-left: a photo behind the sunk band (homepage What we do, owner's choice). On desktop
-   the photo shows clear and sharp in the empty left margin, then fades quickly into the band colour
-   where the list starts (column 4, ~28% of the width), so text keeps 4.5:1. On phones the list
-   spans the width, so the photo stays faint behind it. */
+   the photo shows clear and sharp in the empty left margin, then fades gently into the band colour
+   by the time the list starts (column 4, ~28% of the width), so text keeps 4.5:1. On phones the
+   list spans the width, so the photo stays faint behind it. */
 .photo-band-left::before {
   background: linear-gradient(
     180deg,
@@ -254,21 +254,22 @@
 }
 
 @media (min-width: 64rem) {
-  /* The top layer keeps the section label readable; below it, the empty left margin shows the photo. */
+  /* A soft oval glow sits behind the section label (centred on columns 1–3, wherever the page
+     column is), so the label stays readable without a hard band across the photo. */
   .photo-band-left::before {
     background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 0,
-        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 12rem,
-        transparent 14.5rem
+      radial-gradient(
+        19rem 8rem at calc(max(0px, (100% - 80rem) / 2) + 11.5rem) 8.5rem,
+        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 0%,
+        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 55%,
+        transparent 100%
       ),
       linear-gradient(
         90deg,
         transparent 0%,
-        color-mix(in srgb, var(--color-paper-sunk) 4%, transparent) 16%,
-        color-mix(in srgb, var(--color-paper-sunk) 60%, transparent) 21%,
-        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 26%,
+        transparent 6%,
+        color-mix(in srgb, var(--color-paper-sunk) 55%, transparent) 20%,
+        color-mix(in srgb, var(--color-paper-sunk) 90%, transparent) 27%,
         color-mix(in srgb, var(--color-paper-sunk) 94%, transparent) 55%,
         var(--color-paper-sunk) 100%
       );
