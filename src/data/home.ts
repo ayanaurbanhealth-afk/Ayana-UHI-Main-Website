@@ -169,7 +169,9 @@ export const record = {
     label: 'Our work',
     title: 'Selected engagements.',
     /** Optional introduction under the page title. Use Ayana's exact words; leave undefined until supplied. */
-    summary: undefined as string | undefined,
+    summary:
+      'Selected assignments delivered for partner organisations, from proposal development to organisational strengthening.' as
+        string | undefined,
   } satisfies SectionIntro & { summary?: string },
   featured: {
     label: 'Featured',
