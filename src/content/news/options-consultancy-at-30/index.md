@@ -55,7 +55,7 @@ Ayana UHI congratulates Dr Ufuoma Festus Omo-Obi and the entire Options Consulta
 
 Thirty years of engagement in global health reflects a sustained commitment to addressing complex health challenges, strengthening partnerships and contributing to better health outcomes.
 
-As Nigeria continues its journey towards universal health coverage, opportunities for innovation, collaboration and investment remain significant.
+As Nigeria continues her journey towards universal health coverage, opportunities for innovation, collaboration and investment remain significant.
 
 Ayana UHI remains committed to contributing to this journey through evidence-informed solutions, stronger local institutions and partnerships that place people and communities at the centre of health systems development.
 

@@ -10,6 +10,7 @@ uncroppedCover: true
 photos:
   - src: ./group-by-usaid-backdrop.jpg
     alt: 'Four attendees pose in front of a USAID backdrop.'
+    caption: "Working Together for Better Nutrition Outcomes in Nigeria: Lessons from USAID's Advancing Nutrition project."
   - src: ./nutrition-presentation-slide.jpg
     alt: 'A presentation slide summarises lessons from the Advancing Nutrition project as attendees listen.'
   - src: ./speaker-at-podium.webp

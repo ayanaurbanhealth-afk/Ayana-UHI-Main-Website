@@ -230,7 +230,7 @@ export const record = {
     {
       id: 'ecews',
       organisation: 'ECEWS',
-      place: 'Nigeria',
+      place: 'Uyo, Nigeria',
       story: {
         label: 'Strengthening Strategic Communications at ECEWS',
         href: '/news/ecews-strategic-communications/',
@@ -254,7 +254,7 @@ export const record = {
     {
       id: 'childplus-africa',
       organisation: 'ChildPlus Africa',
-      place: 'Nigeria',
+      place: 'Port Harcourt City, Nigeria',
       service: 'Organisational development and strategic communications',
       description:
         'Ayana UHI supported organisational capacity strengthening, leadership and governance improvement, and strategic communications services that enhanced ChildPlus Africa’s visibility, institutional profile and partner-facing communications.',
