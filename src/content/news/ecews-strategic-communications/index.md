@@ -33,6 +33,9 @@ photos:
     alt: 'Workshop participants review printed materials and a laptop in a small group.'
   - src: ./small-group-exercise.jpg
     alt: 'Workshop participants sit in a circle and discuss a group exercise.'
+  # Added 10 Dec 2026 at the owner's request (tall, so it shows in the photo strip at the end).
+  - src: ./participants-reading-reviews.jpg
+    alt: 'Two workshop participants wearing ECEWS lanyards read from printed sheets beside a slide on reviewing ECEWS stories.'
 ---
 
 Ayana Urban Health Initiative delivered a two-day strategic communications training for Excellence Community Education Welfare Scheme (ECEWS) communications team. The engagement aimed to align communications practice with ECEWS' mission and vision, strengthen collaboration across project workstreams, and improve the quality and impact of internal and external communications. Over two days, 11 communications professionals engaged in practical, interactive learning through presentations, exercises, case studies and group discussions with particular attention to storytelling, audience-centred messaging, team cohesion and strategic planning.
