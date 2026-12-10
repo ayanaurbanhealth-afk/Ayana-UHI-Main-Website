@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import ayanaMark from '../../assets/brand/ayana-mark.png';
 import type { Photo } from '../../data/types';
 import Container from '../ui/Container.astro';
 
@@ -10,7 +11,8 @@ import Container from '../ui/Container.astro';
  * - With `photo`: the photo fills the band behind a navy wash, exactly like the homepage hero
  *   (`.hero-background` in global.css): strong behind the text, lighter to the right.
  * - With the `art` slot (Our people's portraits): plain navy, the art on the right half.
- * - With neither (Contact): plain navy.
+ * - With neither (Contact): plain navy with Ayana's logo symbol in full colour on the right
+ *   (desktop only; the official mark the client sent on 4 Dec 2026).
  * No label above the title. Anything passed as children goes under the intro. The page must pass
  * `overlayHeader` to `Layout`. News and stories keep `PageHeader`. The earlier version, with the
  * photo beside the text, is kept on the `hero-split` branch.
@@ -24,6 +26,8 @@ interface Props {
 }
 const { titleId, heading, intro, photo } = Astro.props;
 const hasArt = Astro.slots.has('art');
+// A hero with no photo and no art (Contact) shows Ayana's logo symbol on the right (owner, 10 Dec).
+const showMark = !photo && !hasArt;
 const focus = {
   center: 'object-center',
   top: 'object-top',
@@ -68,6 +72,16 @@ const focus = {
     {hasArt && (
       <div class="hero-rise lg:col-span-6" style="--rise-order: 2">
         <slot name="art" />
+      </div>
+    )}
+
+    {showMark && (
+      <div
+        class="hero-rise hidden lg:col-span-4 lg:col-start-9 lg:flex lg:justify-end lg:self-center"
+        style="--rise-order: 2"
+        aria-hidden="true"
+      >
+        <Image src={ayanaMark} alt="" widths={[320, 480, 640]} sizes="20rem" loading="eager" class="w-80" />
       </div>
     )}
   </Container>

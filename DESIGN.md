@@ -104,7 +104,7 @@ paper. Text colours are unchanged and contrast goes up: ink 16.73 white · 15.21
   photo fills the band behind the homepage hero's navy wash (`.hero-background`, `.hero-photo`
   zoom-in), the one other sanctioned use of text on a photo; text measured at 7:1 or more over
   the real photos. Our people shows its portraits on the right half of a plain navy band;
-  Contact is plain navy. Straight bottom edge. News and stories keep `PageHeader`. The earlier
+  Contact is plain navy with the official logo symbol in full colour on the right (desktop only). Straight bottom edge. News and stories keep `PageHeader`. The earlier
   photo-beside-text version is kept on the `hero-split` branch.
 - **Focus:** a 2px outline with a 3px offset on everything focusable, ink on light, paper on
   `.surface-ink`. Never remove it.
