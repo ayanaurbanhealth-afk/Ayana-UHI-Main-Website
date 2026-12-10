@@ -97,18 +97,17 @@ export const practice = {
     label: 'What we do',
     title: 'Four fields of practice, five ways we help.',
   } satisfies SectionIntro,
-  // Owner's choice (10 Dec 2026): a figure under the What we do label on desktop, cropped to 4:5
-  // on its right-hand side (3:2 on phones). Ask Ayana for the place and date.
+  // Owner's choice (10 Dec 2026): shown whole (3:2) and large, on the right half of the homepage
+  // What we do section. Ask Ayana for the place and date.
   figure: {
     brief: 'The photo the owner chose for the homepage What we do section: the team at work in an office.',
-    ratio: 'portrait',
+    ratio: 'landscape',
     photo: {
       src: ayanaTeamOffice,
       alt: 'Team members working at laptops around shared desks covered in files and registers, in an office with charts on the wall.',
       caption: 'Supplied by Ayana Urban Health Initiative.',
       credit: 'Ayana Urban Health Initiative',
       hideCaption: true,
-      focus: 'right',
     },
   } satisfies PhotoSlot,
   fieldsTitle: 'Fields of practice',

@@ -1,61 +1,59 @@
 ---
 import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
 import Figure from '../ui/Figure.astro';
 import Icon from '../ui/Icon.astro';
-import Section from '../ui/Section.astro';
 import { practice } from '../../data/home';
 import { whatWeDoLink } from '../../data/site';
 
-// The photo is a figure in the margin under the label on desktop (4:5), and a 3:2 figure between
-// the sentence and the list on phones and tablets. Never behind the text.
-const phoneFigure = { ...practice.figure, ratio: 'landscape' as const };
+// Owner direction (10 Dec 2026): a text-and-photo split instead of the usual label-in-the-margin
+// grid. Words and the service index on the left half, the office photo whole and large on the
+// right half. On phones the photo sits between the sentence and the list.
+const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
 ---
 
-<Section
+<section
   id="practice"
-  tone="sunk"
-  intro={{ label: practice.intro.label, title: practice.servicesTitle }}
-  class="scroll-mt-24"
+  aria-labelledby="practice-title"
+  class="scroll-mt-24 bg-paper-sunk py-section text-ink"
 >
-  <Figure
-    slot="margin"
-    photoSlot={practice.figure}
-    sizes="(min-width: 1024px) 40rem, 100vw"
-    widths={[640, 960, 1280, 1536]}
-    quality={90}
-    class="mt-8 hidden lg:block"
-  />
-  <p class="mt-4 max-w-measure text-ink-soft">{practice.previewSummary}</p>
-  <Figure
-    photoSlot={phoneFigure}
-    sizes="100vw"
-    widths={[640, 960, 1280, 1536]}
-    quality={90}
-    class="mt-7 lg:hidden"
-  />
+  <Container class="grid gap-y-10 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+    <div class="lg:col-span-6" data-reveal-group>
+      <p class="label border-t-2 border-ink pt-3 text-ink-soft">{practice.intro.label}</p>
+      <h2 id="practice-title" class="mt-6 font-display text-h2 font-normal">
+        {practice.servicesTitle}
+      </h2>
+      <p class="mt-4 max-w-measure text-ink-soft">{practice.previewSummary}</p>
+      <Figure photoSlot={practice.figure} sizes="100vw" {...photoProps} class="mt-7 lg:hidden" />
 
-  {/* An index of the services: titles only. The descriptions are on the What we do page. */}
-  <ul class="mt-7 border-t border-rule lg:max-w-2xl">
-    {practice.services.map((service) => (
-      <li class="border-b border-rule">
-        <a
-          class="group/service service-row grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-5 active:bg-paper md:gap-x-6"
-          href={`${whatWeDoLink.href}#${service.id}`}
-        >
-          <h3 class="font-display text-h4">
-            <span class="news-title-link">{service.title}</span>
-          </h3>
-          <Icon
-            name="arrowRight"
-            size={20}
-            class="self-center motion-safe:transition-transform motion-safe:group-hover/service:translate-x-1"
-          />
-        </a>
-      </li>
-    ))}
-  </ul>
+      {/* An index of the services: titles only. The descriptions are on the What we do page. */}
+      <ul class="mt-7 border-t border-rule">
+        {practice.services.map((service) => (
+          <li class="border-b border-rule">
+            <a
+              class="group/service service-row grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-5 active:bg-paper md:gap-x-6"
+              href={`${whatWeDoLink.href}#${service.id}`}
+            >
+              <h3 class="font-display text-h4">
+                <span class="news-title-link">{service.title}</span>
+              </h3>
+              <Icon
+                name="arrowRight"
+                size={20}
+                class="self-center motion-safe:transition-transform motion-safe:group-hover/service:translate-x-1"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
 
-  <Button href={whatWeDoLink.href} arrow="none" class="mt-8">
-    {practice.servicesLinkLabel}
-  </Button>
-</Section>
+      <Button href={whatWeDoLink.href} arrow="none" class="mt-8">
+        {practice.servicesLinkLabel}
+      </Button>
+    </div>
+
+    <div class="hidden lg:col-span-6 lg:block" data-reveal>
+      <Figure photoSlot={practice.figure} sizes="(min-width: 1024px) 46vw, 100vw" {...photoProps} />
+    </div>
+  </Container>
+</section>
