@@ -60,11 +60,15 @@ export const site = {
   formEnabled: false,
 };
 
+export const whatWeDoLink: Link = { href: '/what-we-do/', label: 'What we do' };
+
+export const ourWorkLink: Link = { href: '/our-work/', label: 'Our work' };
+
 /** Header navigation. Home-page anchors are written as "/#id" so they work from every page. */
 export const mainNav: Link[] = [
   { href: '/about/', label: 'About us' },
-  { href: '/#practice', label: 'What we do' },
-  { href: '/#work', label: 'Our work' },
+  whatWeDoLink,
+  ourWorkLink,
   { href: '/people/', label: 'Our people' },
   { href: '/news/', label: 'News and articles' },
 ];

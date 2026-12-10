@@ -58,6 +58,15 @@ export const peoplePage = {
 export const peopleLink = { href: '/people/', label: 'Meet the whole team' };
 export const boardLink = { href: '/people/#board', label: 'Board of Trustees' };
 
+/** Include the section so people who serve on both groups have distinct profile links. */
+export function personAnchor(section: string, name: string): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '');
+  return `${section}-${slug}`;
+}
+
 // The consultants come from the homepage data (home.ts), so both places always match.
 // Portraits for people who appear in more than one section (same person, same photo).
 // Dr. Ndulue is both Founding Partner and a trustee (confirmed by the owner, 5 Dec 2026).
