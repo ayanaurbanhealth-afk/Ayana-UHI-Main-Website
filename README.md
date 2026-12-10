@@ -90,7 +90,9 @@ Run `npm run dev`, open `/#practice`, and follow each service link. Check that i
 
 The [homepage preview](src/components/home/Record.astro) links to the featured project and three other engagements on the [Our work page](src/pages/our-work.astro). The dedicated page shows the complete project facts and engagement descriptions. The main navigation opens the dedicated page, and `/#work` still opens the homepage preview.
 
-Edit the `record` section in [home.ts](src/data/home.ts) to change an engagement. Keep its ID stable so shared links still work. Run `npm run dev` and follow each homepage link to check that it opens the matching engagement.
+Edit the `record` section in [home.ts](src/data/home.ts) to change an engagement. Keep its ID stable so shared links still work. An engagement's optional `story` links to its news story; use the story's exact title as the label. `storyLeadIn` holds optional words shown above every story link, and `intro.summary` an optional introduction under the page title; leave both `undefined` until Ayana supplies the exact wording.
+
+Run `npm run dev` and follow each homepage link to check that it opens the matching engagement and that its title carries the gold highlight. On screens 1024px and wider, check that the jump list under "Featured" works with the keyboard; phones don't show it.
 
 ## Adding a date to a news story or article
 

@@ -168,7 +168,9 @@ export const record = {
   intro: {
     label: 'Our work',
     title: 'Selected engagements.',
-  } satisfies SectionIntro,
+    /** Optional introduction under the page title. Use Ayana's exact words; leave undefined until supplied. */
+    summary: undefined as string | undefined,
+  } satisfies SectionIntro & { summary?: string },
   featured: {
     label: 'Featured',
     id: locateHiv.id,
@@ -190,11 +192,17 @@ export const record = {
   tableCaption: 'Other engagements',
   workLinkLabel: 'View all engagements',
   jumpLabel: 'Jump to an engagement',
+  /** Optional words shown before each story link. Use Ayana's exact words; leave undefined until supplied. */
+  storyLeadIn: undefined as string | undefined,
   items: [
     {
       id: 'ecews',
       organisation: 'ECEWS',
       place: 'Nigeria',
+      story: {
+        label: 'Strengthening Strategic Communications at ECEWS',
+        href: '/news/ecews-strategic-communications/',
+      },
       service: 'Strategic communications support',
       description:
         'Ayana UHI delivered strategic communications technical services that strengthened ECEWS’ brand visibility, institutional profile and external positioning among partners and stakeholders.',
@@ -203,6 +211,10 @@ export const record = {
       id: 'nm-house',
       organisation: 'NM House',
       place: 'Yaoundé, Cameroon',
+      story: {
+        label: 'A New Partnership for Children and Communities in Cameroon',
+        href: '/news/nm-house-partnership-cameroon/',
+      },
       service: 'Organisational capacity strengthening',
       description:
         'Ayana UHI provided organisational capacity strengthening support focused on leadership and governance systems. The engagement contributed to improved organisational effectiveness and strengthened internal capacity.',
@@ -215,7 +227,7 @@ export const record = {
       description:
         'Ayana UHI supported organisational capacity strengthening, leadership and governance improvement, and strategic communications services that enhanced ChildPlus Africa’s visibility, institutional profile and partner-facing communications.',
     },
-  ] satisfies (Engagement & { id: string })[],
+  ] satisfies (Engagement & { id: string; story?: Link })[],
 };
 
 export const partners = {

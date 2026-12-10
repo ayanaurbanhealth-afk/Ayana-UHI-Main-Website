@@ -45,7 +45,7 @@ Scale (ratio 1.25, base 17px): `text-caption` 13 · `text-small` 15 · `text-bod
 ## Colour
 
 One accent, gold, used as a **fill behind ink**: the highlighter stroke (`.highlight`, once per
-page), the arrival highlight on What we do, the source-entry rule, the featured-engagement rule and text selection. It is never text on paper.
+page), the arrival highlight on What we do and Our work, the source-entry rule, the featured-engagement rule and text selection. It is never text on paper.
 
 | Token         | Hex       | Use                                  | Contrast                    |
 | ------------- | --------- | ------------------------------------ | --------------------------- |
@@ -280,6 +280,25 @@ News supports trust; it never leads. On the homepage it sits near the end, befor
 - **Homepage section:** a `paper-sunk` band. Hover or keyboard focus on a row draws the news
   card's blue line under the service title and nudges the arrow; focus uses the standard ring
   outside the row.
+
+## Our work page
+
+`/our-work/` reads like the record of engagements in a capability statement, with the same frame
+as What we do.
+
+- **Order:** the opening (`PageHeader`: label and h1; an introduction only once Ayana supplies
+  `record.intro.summary`), then Featured (LOCATE HIV), then Other engagements, then the page's one
+  solid button, aligned to column 4 with block-sized space above it.
+- **Block names:** "Featured" and "Other engagements" are `h2`s set as `.label` over a 2px ink
+  rule in the margin (columns 1–3); content hangs from column 4. The featured title is an `h3` at
+  `text-h2`, the other engagements `h3`s at `text-h3`.
+- **Featured rule:** the 2px gold rule replaces the 1px ink rule on top of the featured project.
+- **Jump list:** under the "Featured" label from 1024px, not sticky. Hidden on phones.
+- **Story links:** an engagement with a news story shows an underlined ink link with the story's
+  exact title, styled like What we do's example links. Set in `record.items[].story`; an optional
+  lead-in (`record.storyLeadIn`) shows only once Ayana supplies the words.
+- **Arrival highlight:** opening `/our-work/#<engagement id>` draws the gold `.highlight` stroke
+  behind that engagement's title, using `:target`. No motion, no JavaScript.
 
 ## Our people page
 

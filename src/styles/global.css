@@ -168,9 +168,11 @@
   }
 
   /* Gold highlighter stroke behind a phrase: the accent's signature use. It also marks the service a
-     visitor arrived at on What we do (/what-we-do/#<service id>). */
+     visitor arrived at on What we do (/what-we-do/#<service id>) and the engagement on Our work
+     (/our-work/#<engagement id>). */
   .highlight,
-  .service-entry:target .service-title-text {
+  .service-entry:target .service-title-text,
+  .engagement-entry:target .engagement-title-text {
     background-image: linear-gradient(
       to top,
       transparent 0.08em,
