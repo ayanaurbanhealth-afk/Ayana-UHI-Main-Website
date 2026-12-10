@@ -2,6 +2,7 @@
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
 import ayanaAerial from '../assets/photos/ayana-aerial-rooftops.jpg';
 import ayanaTeamOffice from '../assets/photos/ayana-team-office.jpg';
+import districtHospitalAmbulance from '../assets/photos/district-hospital-ambulance.jpg';
 import dinoNsima from '../assets/team/dino-nsima.jpg';
 import farukSuleiman from '../assets/team/faruk-suleiman.jpg';
 import kenechukwuDibor from '../assets/team/kenechukwu-michael-dibor.jpg';
@@ -207,6 +208,20 @@ export const record = {
   },
   tableCaption: 'Other engagements',
   workLinkLabel: 'View all engagements',
+  // Owner's choice (10 Dec 2026): shown behind the homepage Selected engagements band, clearest on
+  // the right and fading into the navy towards the left (.photo-band-right in global.css).
+  bandFigure: {
+    brief:
+      'The photo the owner chose for the homepage Selected engagements band: a district hospital with an ambulance outside.',
+    ratio: 'landscape',
+    photo: {
+      src: districtHospitalAmbulance,
+      alt: 'An ambulance marked District Health Board Hospital, Niger State, parked outside a green and yellow hospital building.',
+      caption: 'Supplied by Ayana Urban Health Initiative.',
+      credit: 'Ayana Urban Health Initiative',
+      hideCaption: true,
+    },
+  } satisfies PhotoSlot,
   jumpLabel: 'Jump to an engagement',
   /** Optional words shown before each story link. Use Ayana's exact words; leave undefined until supplied. */
   storyLeadIn: undefined as string | undefined,

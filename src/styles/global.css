@@ -219,7 +219,8 @@
 
 .hero-background::before,
 .photo-band::before,
-.photo-band-left::before {
+.photo-band-left::before,
+.photo-band-right::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -253,7 +254,29 @@
   );
 }
 
+/* .photo-band-right: a photo behind the navy band (homepage Selected engagements, owner's choice).
+   On desktop it shows clearest at the right edge, where the rows hold only their arrows, and fades
+   into the navy towards the left behind the titles and services, so text keeps 4.5:1. On phones
+   the list spans the width, so the navy stays strong over the whole photo. */
+.photo-band-right::before {
+  background: linear-gradient(180deg, rgb(18 28 59 / 90%), rgb(18 28 59 / 86%));
+}
+
 @media (min-width: 64rem) {
+  /* Two layers: a soft navy oval over the list (some services run almost to the right edge), and a
+     right-to-left fade, so the photo shows clearest in the empty right-hand corners. */
+  .photo-band-right::before {
+    background:
+      radial-gradient(48% 46% at 58% 55%, rgb(18 28 59 / 80%) 0%, rgb(18 28 59 / 80%) 75%, transparent 100%),
+      linear-gradient(
+        270deg,
+        rgb(18 28 59 / 20%) 0%,
+        rgb(18 28 59 / 45%) 25%,
+        rgb(18 28 59 / 80%) 55%,
+        rgb(18 28 59 / 92%) 75%
+      );
+  }
+
   /* A soft oval glow sits behind the section label (centred on columns 1–3, wherever the page
      column is), so the label stays readable without a hard band across the photo. */
   .photo-band-left::before {
