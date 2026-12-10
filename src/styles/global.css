@@ -218,7 +218,8 @@
 }
 
 .hero-background::before,
-.photo-band::before {
+.photo-band::before,
+.photo-band-left::before {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -240,7 +241,36 @@
   );
 }
 
+/* .photo-band-left: the mirror of .photo-band, on the sunk band (homepage What we do, owner's
+   choice). The photo is clearest at the left edge and fades into the band colour towards the right,
+   where the list sits. The overlay stays strong enough behind text for 4.5:1. */
+.photo-band-left::before {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-paper-sunk) 90%, transparent),
+    color-mix(in srgb, var(--color-paper-sunk) 86%, transparent)
+  );
+}
+
 @media (min-width: 64rem) {
+  /* The top layer keeps the section label readable; below it, the empty left margin shows the photo. */
+  .photo-band-left::before {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 0,
+        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 11rem,
+        transparent 17rem
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-paper-sunk) 40%, transparent) 0%,
+        color-mix(in srgb, var(--color-paper-sunk) 80%, transparent) 25%,
+        color-mix(in srgb, var(--color-paper-sunk) 92%, transparent) 50%,
+        var(--color-paper-sunk) 100%
+      );
+  }
+
   .photo-band::before {
     background: linear-gradient(
       90deg,

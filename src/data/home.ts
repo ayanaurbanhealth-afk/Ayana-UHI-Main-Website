@@ -1,6 +1,7 @@
 // All copy for the home page, in page order. Edit text here, not in the components.
 // Rule: every claim must be something Ayana can back up. No adjectives doing a fact's job.
 import ayanaAerial from '../assets/photos/ayana-aerial-rooftops.jpg';
+import ayanaTeamOffice from '../assets/photos/ayana-team-office.jpg';
 import dinoNsima from '../assets/team/dino-nsima.jpg';
 import farukSuleiman from '../assets/team/faruk-suleiman.jpg';
 import kenechukwuDibor from '../assets/team/kenechukwu-michael-dibor.jpg';
@@ -95,6 +96,19 @@ export const practice = {
     label: 'What we do',
     title: 'Four fields of practice, five ways we help.',
   } satisfies SectionIntro,
+  // Owner's choice (10 Dec 2026): shown behind the homepage What we do section, fading out from
+  // left to right (.photo-band-left in global.css). Ask Ayana for the place and date.
+  figure: {
+    brief: 'The photo the owner chose for the homepage What we do section: the team at work in an office.',
+    ratio: 'landscape',
+    photo: {
+      src: ayanaTeamOffice,
+      alt: 'Team members working at laptops around shared desks covered in files and registers, in an office with charts on the wall.',
+      caption: 'Supplied by Ayana Urban Health Initiative.',
+      credit: 'Ayana Urban Health Initiative',
+      hideCaption: true,
+    },
+  } satisfies PhotoSlot,
   fieldsTitle: 'Fields of practice',
   fields: [
     {
