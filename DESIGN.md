@@ -336,7 +336,7 @@ as What we do.
 `src/data/people.ts`: add a person to a section's `members`, or add a new section (id, title,
 optional intro, members) and it appears on the page with its own jump link (`/people/#id`).
 
-- **Hero:** the shared `PageHero` (see Components): the title on the left, and in the right half `PeoplePortraits`, three staggered capsule portraits (Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba, from shared profile data) whose lower edges fade into the navy. Straight bottom edge like the other heroes. The introduction and section links sit below the hero on paper.
+- **Hero:** the shared `PageHero` (see Components): the title on the left, and in the right half `PeoplePortraits`, three staggered portraits as rounded boxes (8px portrait corner; Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba, from shared profile data). Straight bottom edge like the other heroes. The introduction and section links sit below the hero on paper.
 - **Person rows (restored 11 Dec 2026, owner direction):** under the hero, each section lists its people as rows: a 4:5 portrait with softened corners (`rounded-portrait`), then name, degrees and position, then the full biography and an optional short note with a gold left rule. A hairline under each row; no boxes, no accordion. This is the layout that was live before the 10 Dec merge.
 - **Profile links:** each row has a section-specific anchor (`personAnchor`, e.g. `/people/#board-ms-chioma-nwuba`), used by the homepage Our people portraits.
 - **No photo:** use the person's initials on a navy tile.

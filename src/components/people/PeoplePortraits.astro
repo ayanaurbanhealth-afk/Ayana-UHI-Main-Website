@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { peopleSections, personAnchor } from '../../data/people';
 
 /**
- * The three staggered oval portraits that fill the right half of the Our people hero (PageHero's
+ * The three staggered portraits (rounded boxes, the site's 8px portrait corner) that fill the right half of the Our people hero (PageHero's
  * `art` slot). Decorative: the same people are named further down the page.
  */
 const team = peopleSections.find((section) => section.id === 'team')?.members ?? [];
@@ -22,7 +22,7 @@ const portraits = [consultant, founder, trustee].flatMap((person) =>
 {portraits.length > 0 && (
   <div class="people-portraits grid auto-cols-fr grid-flow-col items-start" aria-hidden="true">
     {portraits.map(({ src, focus, priority }) => (
-      <div class="people-portraits__item min-w-0 overflow-hidden rounded-full">
+      <div class="people-portraits__item min-w-0 overflow-hidden rounded-portrait">
         <Image
           src={src}
           alt=""
@@ -48,7 +48,6 @@ const portraits = [consultant, founder, trustee].flatMap((person) =>
 
   .people-portraits__item {
     aspect-ratio: 5 / 8;
-    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgb(0 0 0 / 0.72) 80%, transparent 100%);
   }
 
   .people-portraits__item:nth-child(2) {
