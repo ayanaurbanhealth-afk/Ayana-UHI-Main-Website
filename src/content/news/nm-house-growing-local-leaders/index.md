@@ -7,10 +7,11 @@ partner: 'NM House'
 place: 'Cameroon'
 bodyPhotos: none
 photos:
-  - src: ./mandela-washington-fellowship.png
-    alt: 'A Mandela Washington Fellowship graphic introducing NM House founder Romain Leroy Nzeugang Mbeukam as a 2024 fellow.'
+  # Cover chosen by the owner, 11 Dec 2026: the fellowship event photo (original file).
   - src: ./fellowship-event.png
     alt: 'A fellow stands between the United States and Cameroon flags at a Mandela Washington Fellowship event.'
+  - src: ./mandela-washington-fellowship.png
+    alt: 'A Mandela Washington Fellowship graphic introducing NM House founder Romain Leroy Nzeugang Mbeukam as a 2024 fellow.'
   - src: ./meeting-portrait.png
     alt: 'A man listens during a meeting, seated at a table with an open notebook.'
   - src: ./cultural-event.png

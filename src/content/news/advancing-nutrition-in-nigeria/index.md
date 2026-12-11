@@ -1,5 +1,6 @@
 ---
-title: 'Advancing Nutrition in Nigeria: Strengthening Partnerships for Sustainable Impact'
+# Title changed 11 Dec 2026 at the client's request (Dr Ndulue); the page address stays the same.
+title: "Working Together for Better Nutrition Outcomes in Nigeria: Lessons from USAID's Advancing Nutrition project."
 date: '2023-09'
 order: 13
 type: Engagement
