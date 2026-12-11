@@ -43,9 +43,9 @@ const sections = peopleSections.filter((section) => section.members.length > 0);
             </h2>
             {section.intro && <p class="mt-4 max-w-measure text-ink-soft">{section.intro}</p>}
           </div>
-          <ul class="people-grid mt-8 grid" data-people-grid>
+          <ul class="mt-8 border-t border-rule">
             {section.members.map((person) => (
-              <PersonRow id={personAnchor(section.id, person.name)} group={section.id} person={person} />
+              <PersonRow id={personAnchor(section.id, person.name)} person={person} />
             ))}
           </ul>
         </section>
@@ -53,31 +53,3 @@ const sections = peopleSections.filter((section) => section.members.length > 0);
     </Container>
   </div>
 </Layout>
-
-<style>
-  .people-grid {
-    --people-columns: 2;
-    --people-gap: 0.75rem;
-    grid-template-columns: repeat(var(--people-columns), minmax(0, 1fr));
-    gap: var(--people-gap);
-    overflow-anchor: none;
-  }
-
-  @media (min-width: 48rem) {
-    .people-grid {
-      --people-columns: 3;
-      --people-gap: 1rem;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .people-grid {
-      --people-columns: 5;
-    }
-  }
-</style>
-
-<script>
-  import { initPeopleAccordion } from '../scripts/people-accordion';
-  initPeopleAccordion();
-</script>
