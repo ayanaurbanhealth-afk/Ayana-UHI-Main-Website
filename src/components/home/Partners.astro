@@ -2,6 +2,7 @@
 import Container from '../ui/Container.astro';
 import { partners } from '../../data/home';
 import { assetUrl } from '../../lib/asset-url';
+const darkLogos = ['images/partners/childplus-africa.png', 'images/partners/entre-nous-connect.png'];
 ---
 
 <section aria-labelledby="partners-title" class="py-section-tight">
@@ -32,7 +33,8 @@ import { assetUrl } from '../../lib/asset-url';
                       decoding="async"
                       class:list={[
                         'size-20 object-contain',
-                        { 'mix-blend-multiply': partner.logo !== 'images/partners/childplus-africa.png' },
+                        // Logos on their own dark background keep it; the rest blend into the page colour.
+                        { 'mix-blend-multiply': !darkLogos.includes(partner.logo) },
                       ]}
                     />
                   ) : (

@@ -275,7 +275,8 @@ export const partners = {
   title: 'Organisations we have worked with',
   items: [
     { name: 'ECEWS', logo: 'images/partners/ecews.png' },
-    { name: 'Entre-Nous Connect' },
+    // Logo from the client, 13 Dec 2026: the EN Connect mark, cropped from the photo they sent.
+    { name: 'Entre-Nous Connect', logo: 'images/partners/entre-nous-connect.png' },
     { name: 'NM House', logo: 'images/partners/nm-house.png' },
     { name: 'Community Life Advancement Project (CLAP)' },
     { name: 'ChildPlus Africa', logo: 'images/partners/childplus-africa.png' },
