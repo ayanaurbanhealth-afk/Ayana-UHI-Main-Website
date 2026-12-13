@@ -268,6 +268,16 @@ export const record = {
       description:
         'Ayana UHI supported the Executive Director through leadership mentorship and tailored strategic communications services, enhancing Entre Nous Connect’s visibility, institutional positioning and partner engagement.',
     },
+    {
+      // Added 13 Dec 2026, name, write-up and location word for word as sent by the client. The
+      // partner strip and the CLAP logo say "Project"; this write-up says "Program" (asked the owner).
+      id: 'clap',
+      organisation: 'Community Life Advancement Program (CLAP)',
+      place: 'Abuja, Nigeria',
+      service: 'Proposal Development and Strategic Communications',
+      description:
+        'Ayana UHI provided technical support for a competitive multi-year USAID funded HIV project proposal and trained CLAP’s team in strategic communications, strengthening institutional capacity and partner-facing communications.',
+    },
   ] satisfies (Engagement & { id: string; story?: Link })[],
 };
 
