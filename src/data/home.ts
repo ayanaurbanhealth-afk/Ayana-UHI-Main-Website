@@ -288,7 +288,8 @@ export const partners = {
     // Logo from the client, 13 Dec 2026: the EN Connect mark, cropped from the photo they sent.
     { name: 'Entre-Nous Connect', logo: 'images/partners/entre-nous-connect.png' },
     { name: 'NM House', logo: 'images/partners/nm-house.png' },
-    { name: 'Community Life Advancement Project (CLAP)' },
+    // Logo from the client, 13 Dec 2026: the round CLAP emblem, cropped from the logo they sent.
+    { name: 'Community Life Advancement Project (CLAP)', logo: 'images/partners/clap.png' },
     { name: 'ChildPlus Africa', logo: 'images/partners/childplus-africa.png' },
   ] satisfies Partner[],
 };
