@@ -4,3 +4,16 @@
 # .ftp-deploy-sync-state.json. Visitors get "not found". /.well-known/ stays open because
 # the free SSL certificate (Let's Encrypt) uses it for renewals.
 RedirectMatch 404 "/\.(?!well-known/)"
+
+# Missing addresses show the site's own "Page not found" page (src/pages/404.astro).
+ErrorDocument 404 /404.html
+
+# One address for the site: www.ayanaurbanhealth.com redirects to https://ayanaurbanhealth.com.
+# (http to https is switched on in DirectAdmin, "Force SSL with https redirect", not here: the host
+# terminates SSL in front of Apache, so an https rule here could loop.) Skipped safely if the
+# rewrite module is missing.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://ayanaurbanhealth.com%{REQUEST_URI} [R=301,L]
+</IfModule>
