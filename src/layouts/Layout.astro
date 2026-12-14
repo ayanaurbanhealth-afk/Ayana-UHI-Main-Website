@@ -104,7 +104,8 @@ const ogImageAlt = image?.alt ?? site.name;
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: site.name,
-          alternateName: site.short,
+          // Other names the owner confirmed (14 Dec 2026).
+          alternateName: [site.short, 'Ayana Urban Health', 'Ayana Urban', 'Ayana'],
           url: Astro.site?.toString(),
         })}
       />
