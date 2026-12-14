@@ -64,6 +64,7 @@ const ogImageAlt = image?.alt ?? site.name;
         }, 3000);
       })();
     </script>
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -94,6 +95,20 @@ const ogImageAlt = image?.alt ?? site.name;
         logo: new URL(assetUrl(site.logo.iconLarge), Astro.site).toString(),
       })}
     />
+    {/* The site's name for Google's search results; Google reads it from the home page only. */}
+    {Astro.url.pathname === '/' && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: site.name,
+          alternateName: site.short,
+          url: Astro.site?.toString(),
+        })}
+      />
+    )}
   </head>
   <body class="bg-paper font-sans text-ink">
     <Header currentPath={Astro.url.pathname} overlay={overlayHeader} />
