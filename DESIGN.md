@@ -218,7 +218,7 @@ Captions carry no figure numbers.
 
 ## Open items
 
-- `contact.php` (the enquiry handler on the host) is not written yet, so the form is switched off.
+- `contact.php` (the enquiry handler, `public/contact.php`) is written but not yet tested on the host, so the form is switched off.
 - The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
 - The official logo is a compressed JPEG. Ask for the vector original (AI, EPS, SVG or PDF) for print
   and for sharper web files.

@@ -47,7 +47,7 @@ export const site = {
   } satisfies Link,
   address,
   location: `${address.city}, ${address.country}`,
-  /** Where the enquiry form posts. The PHP handler on the host is still to be written. */
+  /** Where the enquiry form posts: public/contact.php, which emails info@ on the host. */
   formEndpoint: '/contact.php',
   /**
    * Photo slots without a photo show a dashed 'photo to come' frame while this is true, so you can
