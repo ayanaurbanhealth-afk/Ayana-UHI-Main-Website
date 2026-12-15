@@ -57,7 +57,7 @@ export const site = {
   /** Show the email address on the site only once the mailbox is confirmed to receive mail. */
   emailConfirmed: true,
   /** Show the enquiry form only once contact.php is on the host and delivery has been tested. */
-  formEnabled: false,
+  formEnabled: true,
 };
 
 export const whatWeDoLink: Link = { href: '/what-we-do/', label: 'What we do' };
