@@ -260,13 +260,18 @@ export const record = {
         'Ayana UHI supported organisational capacity strengthening, leadership and governance improvement, and strategic communications services that enhanced ChildPlus Africa’s visibility, institutional profile and partner-facing communications.',
     },
     {
-      // Added 13 Dec 2026, write-up and location word for word as sent by the client.
+      // Added 13 Dec 2026, write-up and location word for word as sent by the client. Name spelled
+      // "Entre-Nous Connect" as everywhere else on the site (owner's choice, 15 Dec 2026).
       id: 'entre-nous-connect',
-      organisation: 'Entre Nous Connect',
+      organisation: 'Entre-Nous Connect',
       place: 'Yaoundé, Cameroon',
+      story: {
+        label: 'Amplifying Local Voices: Ayana UHI Partners with Entre-Nous Connect in Cameroon.',
+        href: '/news/amplifying-local-voices/',
+      },
       service: 'Executive Mentorship and Strategic Communications',
       description:
-        'Ayana UHI supported the Executive Director through leadership mentorship and tailored strategic communications services, enhancing Entre Nous Connect’s visibility, institutional positioning and partner engagement.',
+        'Ayana UHI supported the Executive Director through leadership mentorship and tailored strategic communications services, enhancing Entre-Nous Connect’s visibility, institutional positioning and partner engagement.',
     },
     {
       // Added 13 Dec 2026, write-up and location word for word as sent by the client. Name as in
