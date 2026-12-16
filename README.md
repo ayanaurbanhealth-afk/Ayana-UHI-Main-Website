@@ -4,6 +4,8 @@ A static site built with [Astro](https://astro.build) and Tailwind CSS. The font
 
 ## Where is what
 
+**Working on the code?** Read [DEVELOPING.md](DEVELOPING.md) first: the rules, the patterns and step-by-step recipes for this codebase. Design rules: [DESIGN.md](DESIGN.md).
+
 Every word and photo on the site lives in `content/` (words) and `media/` (photos and logos). Components in `src/` only lay them out. Staff edit the content in Pages CMS (`.pages.yml`) or by hand: see [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Background notes on the content (sources, decisions, to-dos) are in [CONTENT_NOTES.md](CONTENT_NOTES.md), because Pages CMS deletes comments in content files when it saves them.
 
 | Site area                                         | Content file (section)                                                                                | Rendered by                                                                         |
