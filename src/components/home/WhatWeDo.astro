@@ -3,13 +3,16 @@ import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
 import Figure from '../ui/Figure.astro';
 import Icon from '../ui/Icon.astro';
-import { practice } from '../../data/home';
-import { whatWeDoLink } from '../../data/site';
+import { getPage } from '../../lib/content';
 
 // Owner direction (10 Dec 2026): a text-and-photo split instead of the usual label-in-the-margin
 // grid. The office photo whole and large on the left half, the words and the service index on the
 // right half (owner, 10 Dec 2026). On phones the photo sits between the sentence and the list.
 const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
+// Content: label and button from content/pages/home.yml (what_we_do); the heading, sentence, photo
+// and services from the What we do page (content/pages/what-we-do.yml).
+const { what_we_do: section } = await getPage('homePage');
+const { hero, services } = await getPage('whatWeDoPage');
 ---
 
 <section
@@ -19,20 +22,26 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
 >
   <Container class="grid gap-y-10 lg:grid-cols-12 lg:items-center lg:gap-x-12">
     <div class="lg:col-span-6" data-reveal-group>
-      <p class="label border-t-2 border-ink pt-3 text-ink-soft">{practice.intro.label}</p>
+      <p class="label border-t-2 border-ink pt-3 text-ink-soft">{section.label}</p>
       <h2 id="practice-title" class="mt-6 font-display text-h2 font-normal">
-        {practice.servicesTitle}
+        {services.title}
       </h2>
-      <p class="mt-4 max-w-measure text-ink-soft">{practice.previewSummary}</p>
-      <Figure photoSlot={practice.figure} sizes="100vw" {...photoProps} class="mt-7 lg:hidden" />
+      <p class="mt-4 max-w-measure text-ink-soft">{hero.text}</p>
+      <Figure
+        photo={hero.photo}
+        brief={hero.photo_brief}
+        sizes="100vw"
+        {...photoProps}
+        class="mt-7 lg:hidden"
+      />
 
       {/* An index of the services: titles only. The descriptions are on the What we do page. */}
       <ul class="mt-6">
-        {practice.services.map((service) => (
+        {services.items.map((service) => (
           <li>
             <a
               class="group/service service-row grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3 active:bg-paper md:gap-x-6"
-              href={`${whatWeDoLink.href}#${service.id}`}
+              href={`/what-we-do/#${service.id}`}
             >
               <h3 class="font-display text-h4">
                 <span class="news-title-link">{service.title}</span>
@@ -47,13 +56,18 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
         ))}
       </ul>
 
-      <Button href={whatWeDoLink.href} arrow="none" class="mt-8">
-        {practice.servicesLinkLabel}
+      <Button href="/what-we-do/" arrow="none" class="mt-8">
+        {section.button_text}
       </Button>
     </div>
 
     <div class="hidden lg:order-first lg:col-span-6 lg:block" data-reveal>
-      <Figure photoSlot={practice.figure} sizes="(min-width: 1024px) 46vw, 100vw" {...photoProps} />
+      <Figure
+        photo={hero.photo}
+        brief={hero.photo_brief}
+        sizes="(min-width: 1024px) 46vw, 100vw"
+        {...photoProps}
+      />
     </div>
   </Container>
 </section>

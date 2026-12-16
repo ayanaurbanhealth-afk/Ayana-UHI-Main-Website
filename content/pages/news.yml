@@ -1,5 +1,5 @@
-# The News and articles page (/news/), each story page's fixed words, and the "Latest news" section
-# of the home page. The stories themselves are in content/news/, one file each.
+# The News and articles page (/news/) and the fixed words on every story page. The stories
+# themselves are in content/news/, one file each.
 # Heading and introduction: Ayana's own words (Stories of Change, Dec 2026).
 
 seo:
@@ -57,8 +57,3 @@ story:
   more_stories_heading: More stories
   all_news_button: All news
 
-# The "Latest news" section of the home page (the three newest stories).
-latest_news:
-  label: News and articles
-  title: Latest news.
-  button_text: All news

@@ -1,0 +1,91 @@
+# About page (/about/), in the order visitors see it. Every block names its source; no new copy
+# for Ayana. The opening text and photo are also the "About us" section of the home page.
+
+seo:
+  # Browser tab: "<title> | <site name>".
+  title: About
+  # Organisational profile, p.1 ("About us"), first sentence.
+  description: Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja, Nigeria.
+
+hero:
+  heading: About Ayana
+  # Ayana's own introduction, word for word (Stories of Change document, 4 Dec 2026). Also the
+  # text of the home page's About section.
+  text: At Ayana, we are building healthy communities and tackling health inequities in rural and urban settings in Africa. Through a dedicated team of global health experts, Ayana works to develop an adaptive mindset that fosters innovative solutions to global health issues and environmental challenges.
+  # Supplied by Ayana with its introduction text (4 Dec 2026). Also behind the home page's About
+  # section. Shown without a caption at the owner's request; ask Ayana for the place, date and
+  # photographer.
+  photo:
+    file: ../../media/photos/ayana-aerial-rooftops.jpg
+    alt_text: 'A densely built town seen from above: rusted tin roofs, mud-brick walls and red earth between the houses.'
+    caption: Supplied by Ayana Urban Health Initiative.
+    credit: Ayana Urban Health Initiative
+    hide_caption: true
+
+who_we_are:
+  title: Who we are
+  # Organisational profile, p.1 ("About us"), word for word.
+  paragraphs:
+    - Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja, Nigeria. Ayana UHI works to improve health outcomes and address health inequities through technical assistance, health systems strengthening, programme management, advancing research and learning, and building strategic partnerships across Africa.
+    - Ayana UHI is dedicated to building healthy communities and strengthening healthcare systems in both urban and rural settings. The organisation brings together experienced public health professionals, researchers, programme managers and development practitioners to design and implement innovative, evidence-based solutions to complex health challenges.
+
+mission_and_vision:
+  title: Mission and vision
+  # Word for word from the organisational profile. Each has an icon (owner request, 7 Dec 2026).
+  statements:
+    - title: Mission
+      text: To advance public health through collaborative partnerships, interdisciplinary research, innovation and technical assistance that strengthen health systems and improve community wellbeing.
+      icon: target
+    - title: Vision
+      text: A future where inclusive, resilient and sustainable health systems enable communities across Africa to thrive.
+      icon: eye
+
+values:
+  title: Our values
+  # Ayana's "Value Proposition" document ("Our Values"), 7 Dec 2026, word for word.
+  items:
+    - title: Equity
+      icon: scale
+      text: We put people and communities at the heart of our work, advancing fair access to better health and wellbeing.
+    - title: Partnership
+      icon: link
+      text: We work with, not for, organisations and communities, building trusted relationships that strengthen local leadership and sustainable change.
+    - title: Innovation
+      icon: bulb
+      text: We turn evidence, learning and local insight into practical solutions for complex public health challenges.
+    - title: Excellence
+      icon: star
+      text: We bring technical rigour, integrity and accountability to our work, with a commitment to results that make a lasting difference.
+
+how_we_work:
+  title: How we work
+  # Organisational profile, p.2 ("Experience and Capability"), word for word.
+  paragraphs:
+    - Ayana UHI supports governments, donors, civil society organisations and communities with programme design, implementation support, evaluations, health systems assessments, operational research, policy engagement, capacity strengthening and knowledge management. The organisation combines contextual understanding with technical depth, practical delivery experience and strong stakeholder relationships.
+  # The team-size figures under it are the home page's figures (content/pages/home.yml), without
+  # the first one (20+ years describes individual experience).
+
+why_partner_with_us:
+  title: Why partner with us
+  # Ayana's "Value Proposition" document, 7 Dec 2026, word for word. (Replaces the older profile
+  # p.4 wording, which also named the Gates Foundation.)
+  paragraphs:
+    - Ayana UHI offers a strong African-led platform for designing, strengthening and scaling practical public health solutions. Ayana combines deep contextual knowledge, technical excellence, trusted stakeholder relationships and a commitment to evidence-informed decision-making.
+    - Ayana UHI is well positioned to support high-impact initiatives funded by leading global health donors, particularly in primary health care, health equity, community systems, implementation support, learning and health systems strengthening.
+
+governance:
+  title: Governance
+  # The sentence under it is the Board of Trustees introduction (content/pages/people.yml), and
+  # the people come from there too.
+  # Heading from the organisational profile, p.4 ("Our Core Team"), owner's request 7 Dec 2026.
+  core_team_title: Our core team
+  core_team_link_text: Meet the whole team
+  trustees_title: Board of Trustees
+  trustees_link_text: Board of Trustees
+
+partners:
+  title: Partners
+  # Organisational profile, p.2 ("Partnerships and Networks"), word for word.
+  text: Ayana UHI collaborates with a diverse network of national and international partners, including ECEWS, ChildPlus Africa, NM House, Entre-Nous Connect, Community Life Advancement Project (CLAP), and other public health and development organizations.
+
+# Under the page: the home page's partner logos (home.yml) and contact section (contact.yml).

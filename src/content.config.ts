@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { icons, type IconName } from './components/ui/icons';
 
 /**
  * News stories: one folder per story in src/content/news/<url-name>/, holding index.md (the text,
@@ -119,9 +120,187 @@ const pageFile = (name: string) => glob({ pattern: `${name}.yml`, base: './conte
 /** Search-engine title and description for a page. */
 const seo = z.object({ title: z.string(), description: z.string().optional() });
 
+/** A photo with its alt text (for people using screen readers) and optional caption and credit. */
+const photo = (image: () => z.ZodType<ImageMetadata>) =>
+  z.object({
+    file: image(),
+    alt_text: z.string().min(1, 'Every photo needs alt text: describe what it shows.'),
+    caption: z.string().optional(),
+    credit: z.string().optional(),
+    credit_link: z.string().optional(),
+    licence: z.string().optional(),
+    licence_link: z.string().optional(),
+    /** Adds "Cropped from the original." to the caption. */
+    cropped: z.boolean().optional(),
+    /** Which part of the photo to keep when the frame crops it. */
+    position: z.enum(['center', 'top', 'bottom', 'right', 'left']).optional(),
+    /** Show the photo with no caption under it. */
+    hide_caption: z.boolean().optional(),
+  });
+
+/** A section's small label and its heading. */
+const labelAndTitle = { label: z.string(), title: z.string() };
+const iconName = z.enum(Object.keys(icons) as [IconName, ...IconName[]]);
+
+/** One person on the Our people page. */
+const person = (image: () => z.ZodType<ImageMetadata>) =>
+  z.object({
+    name: z.string(),
+    credentials: z.string().optional(),
+    position: z.string(),
+    /** A blank line starts a new paragraph. */
+    bio: z.string(),
+    note: z.string().optional(),
+    photo: image().optional(),
+    /** CSS object-position, e.g. "50% 15%" keeps the top of a tall photo. */
+    photo_position: z.string().optional(),
+  });
+
 const homePage = defineCollection({
   loader: pageFile('home'),
-  schema: z.object({ seo }),
+  schema: ({ image }) =>
+    z.object({
+      seo,
+      hero: z.object({
+        title_start: z.string(),
+        title_highlight: z.string(),
+        title_end: z.string().optional(),
+        text: z.string(),
+        button_text: z.string(),
+        button_link: z.string(),
+        second_button_text: z.string(),
+        second_button_link: z.string(),
+        photo: photo(image).optional(),
+      }),
+      figures: z.object({
+        caption: z.string(),
+        items: z.array(z.object({ number: z.string(), label: z.string() })),
+      }),
+      about: z.object({ ...labelAndTitle, button_text: z.string() }),
+      what_we_do: z.object({ label: z.string(), button_text: z.string() }),
+      our_work: z.object({ label: z.string(), button_text: z.string() }),
+      partners: z.object({
+        title: z.string(),
+        items: z.array(
+          z.object({ name: z.string(), logo: image().optional(), dark_background: z.boolean().optional() }),
+        ),
+      }),
+      our_people: z.object({ ...labelAndTitle, button_text: z.string(), portraits: z.array(z.string()) }),
+      latest_news: z.object({ ...labelAndTitle, button_text: z.string() }),
+    }),
+});
+
+const aboutPage = defineCollection({
+  loader: pageFile('about'),
+  schema: ({ image }) =>
+    z.object({
+      seo,
+      hero: z.object({ heading: z.string(), text: z.string(), photo: photo(image).optional() }),
+      who_we_are: z.object({ title: z.string(), paragraphs: z.array(z.string()) }),
+      mission_and_vision: z.object({
+        title: z.string(),
+        statements: z.array(z.object({ title: z.string(), text: z.string(), icon: iconName })),
+      }),
+      values: z.object({
+        title: z.string(),
+        items: z.array(z.object({ title: z.string(), icon: iconName, text: z.string() })),
+      }),
+      how_we_work: z.object({ title: z.string(), paragraphs: z.array(z.string()) }),
+      why_partner_with_us: z.object({ title: z.string(), paragraphs: z.array(z.string()) }),
+      governance: z.object({
+        title: z.string(),
+        core_team_title: z.string(),
+        core_team_link_text: z.string(),
+        trustees_title: z.string(),
+        trustees_link_text: z.string(),
+      }),
+      partners: z.object({ title: z.string(), text: z.string() }),
+    }),
+});
+
+const whatWeDoPage = defineCollection({
+  loader: pageFile('what-we-do'),
+  schema: ({ image }) =>
+    z.object({
+      seo,
+      hero: z.object({
+        heading: z.string(),
+        text: z.string(),
+        photo: photo(image).optional(),
+        photo_brief: z.string(),
+      }),
+      fields_of_practice: z.object({
+        title: z.string(),
+        items: z.array(z.object({ title: z.string(), summary: z.string() })),
+      }),
+      services: z.object({
+        title: z.string(),
+        example_lead_in: z.string().optional(),
+        items: z.array(
+          z.object({
+            id: z.string().regex(/^[a-z0-9-]+$/, 'Use small letters, numbers and hyphens only.'),
+            title: z.string(),
+            summary: z.string(),
+            example_text: z.string().optional(),
+            example_link: z.string().optional(),
+          }),
+        ),
+      }),
+      how_we_work: z.object({ title: z.string(), text: z.string() }),
+    }),
+});
+
+const ourWorkPage = defineCollection({
+  loader: pageFile('our-work'),
+  schema: ({ image }) =>
+    z.object({
+      seo,
+      hero: z.object({
+        heading: z.string(),
+        text: z.string().optional(),
+        photo: photo(image).optional(),
+        mirror_photo: z.boolean().optional(),
+        photo_brief: z.string(),
+      }),
+      jump_label: z.string(),
+      featured: z.object({
+        label: z.string(),
+        id: z.string().regex(/^[a-z0-9-]+$/, 'Use small letters, numbers and hyphens only.'),
+        organisation: z.string(),
+        service: z.string(),
+        summary: z.string(),
+        facts: z.array(z.object({ label: z.string(), value: z.string() })),
+        photo: photo(image).optional(),
+        photo_brief: z.string(),
+      }),
+      other_engagements: z.object({
+        title: z.string(),
+        story_lead_in: z.string().optional(),
+        items: z.array(
+          z.object({
+            id: z.string().regex(/^[a-z0-9-]+$/, 'Use small letters, numbers and hyphens only.'),
+            organisation: z.string(),
+            place: z.string(),
+            service: z.string(),
+            description: z.string(),
+            story_text: z.string().optional(),
+            story_link: z.string().optional(),
+          }),
+        ),
+      }),
+    }),
+});
+
+const peoplePage = defineCollection({
+  loader: pageFile('people'),
+  schema: ({ image }) =>
+    z.object({
+      seo,
+      hero: z.object({ heading: z.string(), text: z.string(), portraits: z.array(z.string()) }),
+      jump_label: z.string(),
+      team: z.object({ title: z.string(), members: z.array(person(image)) }),
+      board: z.object({ title: z.string(), intro: z.string(), members: z.array(person(image)) }),
+    }),
 });
 
 const notFoundPage = defineCollection({
@@ -167,7 +346,6 @@ const newsPage = defineCollection({
       more_stories_heading: z.string(),
       all_news_button: z.string(),
     }),
-    latest_news: z.object({ label: z.string(), title: z.string(), button_text: z.string() }),
   }),
 });
 
@@ -211,4 +389,15 @@ const contactPage = defineCollection({
     }),
 });
 
-export const collections = { news, settings, homePage, newsPage, notFoundPage, contactPage };
+export const collections = {
+  news,
+  settings,
+  homePage,
+  aboutPage,
+  whatWeDoPage,
+  ourWorkPage,
+  peoplePage,
+  newsPage,
+  contactPage,
+  notFoundPage,
+};

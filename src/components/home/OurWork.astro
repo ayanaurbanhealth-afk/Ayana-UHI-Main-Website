@@ -4,10 +4,13 @@ import Container from '../ui/Container.astro';
 import Figure from '../ui/Figure.astro';
 import Icon from '../ui/Icon.astro';
 import Partners from './Partners.astro';
-import { record } from '../../data/home';
-import { ourWorkLink } from '../../data/site';
+import { getPage } from '../../lib/content';
 
-const entries = [record.featured, ...record.items];
+// Content: label and button from content/pages/home.yml (our_work); the heading, photo and
+// engagements from the Our work page (content/pages/our-work.yml).
+const { our_work: section } = await getPage('homePage');
+const { hero, featured, other_engagements } = await getPage('ourWorkPage');
+const entries = [featured, ...other_engagements.items];
 // Owner direction (10 Dec 2026): a split like What we do, mirrored. The words and the engagements on
 // the left half, the photo whole and large on the right half; rows separated by space, not lines.
 // On phones the photo sits between the heading and the list.
@@ -17,17 +20,24 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
 <section id="work" aria-labelledby="work-title" class="surface-ink scroll-mt-24 py-section">
   <Container class="grid gap-y-10 lg:grid-cols-12 lg:items-center lg:gap-x-12">
     <div class="lg:col-span-6" data-reveal-group>
-      <p class="label border-t-2 border-on-ink pt-3 text-on-ink-soft">{record.intro.label}</p>
+      <p class="label border-t-2 border-on-ink pt-3 text-on-ink-soft">{section.label}</p>
       <h2 id="work-title" class="mt-6 font-display text-h2 font-normal">
-        {record.intro.title}
+        {hero.heading}
       </h2>
-      <Figure photoSlot={record.bandFigure} tone="ink" sizes="100vw" {...photoProps} class="mt-7 lg:hidden" />
+      <Figure
+        photo={hero.photo}
+        brief={hero.photo_brief}
+        tone="ink"
+        sizes="100vw"
+        {...photoProps}
+        class="mt-7 lg:hidden"
+      />
 
       <ul class="mt-6">
         {entries.map((entry) => (
           <li>
             <a
-              href={`${ourWorkLink.href}#${entry.id}`}
+              href={`/our-work/#${entry.id}`}
               class="group/work grid min-h-12 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-3 active:bg-white/10 md:gap-x-6"
             >
               <h3 class="font-display text-h4">{entry.organisation}</h3>
@@ -42,14 +52,15 @@ const photoProps = { widths: [640, 960, 1280, 1536], quality: 90 };
         ))}
       </ul>
 
-      <Button href={ourWorkLink.href} arrow="none" class="mt-8">
-        {record.workLinkLabel}
+      <Button href="/our-work/" arrow="none" class="mt-8">
+        {section.button_text}
       </Button>
     </div>
 
     <div class="hidden lg:col-span-6 lg:block" data-reveal>
       <Figure
-        photoSlot={record.bandFigure}
+        photo={hero.photo}
+        brief={hero.photo_brief}
         tone="ink"
         sizes="(min-width: 1024px) 46vw, 100vw"
         {...photoProps}

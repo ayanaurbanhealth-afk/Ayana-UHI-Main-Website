@@ -1,5 +1,4 @@
 ---
-import type { SectionIntro } from '../../data/types';
 import Container from './Container.astro';
 
 /**
@@ -8,7 +7,8 @@ import Container from './Container.astro';
  * 9-column sub-grid (`lg:grid-cols-9`). A `margin` slot puts a figure under the label.
  */
 interface Props {
-  intro: SectionIntro;
+  /** The small label in the margin and the section heading. */
+  intro: { label: string; title: string };
   id?: string;
   tone?: 'paper' | 'sunk' | 'ink';
   class?: string;

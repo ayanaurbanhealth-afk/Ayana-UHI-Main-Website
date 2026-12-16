@@ -1,8 +1,10 @@
 ---
 import Container from '../ui/Container.astro';
-import { partners } from '../../data/home';
-import { assetUrl } from '../../lib/asset-url';
-const darkLogos = ['images/partners/childplus-africa.png', 'images/partners/entre-nous-connect.png'];
+import { getPage } from '../../lib/content';
+
+// Content: content/pages/home.yml (partners). Shown on the home page and the About page. Logos are
+// shown as they are (not resized), so they stay sharp.
+const { partners } = await getPage('homePage');
 ---
 
 <section aria-labelledby="partners-title" class="py-section-tight">
@@ -25,7 +27,7 @@ const darkLogos = ['images/partners/childplus-africa.png', 'images/partners/entr
                 <li class="grid min-h-28 place-items-center px-4 py-3 text-center">
                   {partner.logo ? (
                     <img
-                      src={assetUrl(partner.logo)}
+                      src={partner.logo.src}
                       alt={copy ? '' : partner.name}
                       width="96"
                       height="96"
@@ -34,7 +36,7 @@ const darkLogos = ['images/partners/childplus-africa.png', 'images/partners/entr
                       class:list={[
                         'size-20 object-contain',
                         // Logos on their own dark background keep it; the rest blend into the page colour.
-                        { 'mix-blend-multiply': !darkLogos.includes(partner.logo) },
+                        { 'mix-blend-multiply': !partner.dark_background },
                       ]}
                     />
                   ) : (

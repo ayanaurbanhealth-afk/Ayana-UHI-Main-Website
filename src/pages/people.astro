@@ -5,22 +5,29 @@ import Container from '../components/ui/Container.astro';
 import PageHero from '../components/layout/PageHero.astro';
 import PeoplePortraits from '../components/people/PeoplePortraits.astro';
 import PersonRow from '../components/people/PersonRow.astro';
-import { peoplePage as page, peopleSections, personAnchor } from '../data/people';
+import { getPage, getSettings } from '../lib/content';
+import { pageTitle } from '../lib/page-title';
+import { personAnchor } from '../lib/people';
 
-// Built from the sections list in src/data/people.ts: a new section there appears here, with its
-// own jump link, without changing this file.
-const sections = peopleSections.filter((section) => section.members.length > 0);
+// Content: content/pages/people.yml. The two sections' ids (team, board) are their web addresses
+// (/people/#board), so they are fixed here.
+const page = await getPage('peoplePage');
+const { site_name } = await getSettings();
+const sections = [
+  { id: 'team', ...page.team, intro: undefined },
+  { id: 'board', ...page.board },
+].filter((section) => section.members.length > 0);
 ---
 
-<Layout title={page.title} description={page.description} overlayHeader>
-  <PageHero titleId="people-title" heading={page.heading} intro={page.intro}>
+<Layout title={pageTitle(page.seo.title, site_name)} description={page.seo.description} overlayHeader>
+  <PageHero titleId="people-title" heading={page.hero.heading} intro={page.hero.text}>
     <PeoplePortraits slot="art" />
   </PageHero>
   <div class="pt-8 pb-section sm:pt-12">
     <Container>
       <div>
         {sections.length > 1 && (
-          <nav aria-label={page.jumpLabel}>
+          <nav aria-label={page.jump_label}>
             <ul class="flex flex-wrap gap-x-6 text-small font-semibold">
               {sections.map((section) => (
                 <li>

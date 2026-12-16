@@ -1,21 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import { peopleSections, personAnchor } from '../../data/people';
+import { getPage } from '../../lib/content';
+import { findPeople } from '../../lib/people';
 
 /**
  * The three staggered portraits (rounded boxes, the site's 8px portrait corner) that fill the right half of the Our people hero (PageHero's
- * `art` slot). Decorative: the same people are named further down the page.
+ * `art` slot). Decorative: the same people are named further down the page. Which three, left to
+ * right: content/pages/people.yml (hero.portraits). The middle one loads first.
  */
-const team = peopleSections.find((section) => section.id === 'team')?.members ?? [];
-const founder = team.find((person) => person.position === 'Founding Partner');
-const consultant = team.find(
-  (person) => personAnchor('team', person.name) === 'team-dr-kenechukwu-michael-dibor',
-);
-const trustee = peopleSections
-  .find((section) => section.id === 'board')
-  ?.members.find((person) => personAnchor('board', person.name) === 'board-ms-chioma-nwuba');
-const portraits = [consultant, founder, trustee].flatMap((person) =>
-  person?.photo ? [{ ...person.photo, priority: person === founder }] : [],
+const people = await getPage('peoplePage');
+const portraits = findPeople(people, people.hero.portraits).flatMap((person, index) =>
+  person.photo ? [{ src: person.photo, focus: person.photo_position, priority: index === 1 }] : [],
 );
 ---
 

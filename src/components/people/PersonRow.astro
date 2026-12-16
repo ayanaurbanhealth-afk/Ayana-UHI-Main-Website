@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { initials, type Person } from '../../data/people';
+import { bioParagraphs, initials } from '../../lib/people';
+import type { Person } from '../../lib/types';
 
 /**
  * One person on the Our people page: portrait (or initials) as a softened 4:5 rectangle, name, degrees and position, then
@@ -21,12 +22,12 @@ const { id, person } = Astro.props;
   <div class="lg:col-span-2">
     {person.photo ? (
       <Image
-        src={person.photo.src}
+        src={person.photo}
         alt=""
         widths={[176, 256, 352, 480]}
         sizes="(min-width: 1024px) 11rem, (min-width: 640px) 8rem, 5.5rem"
         class="aspect-4/5 w-full rounded-portrait bg-paper-sunk object-cover"
-        style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+        style={person.photo_position ? `object-position: ${person.photo_position}` : undefined}
       />
     ) : (
       <div
@@ -43,7 +44,7 @@ const { id, person } = Astro.props;
     <p class="mt-2 text-small text-ink-soft">{person.position}</p>
   </div>
   <div class="col-span-2 max-w-measure space-y-4 lg:col-span-7">
-    {person.bio.map((paragraph) => (
+    {bioParagraphs(person.bio).map((paragraph) => (
       <p>{paragraph}</p>
     ))}
     {person.note && <p class="border-l-2 border-gold pl-4 text-small text-ink-soft">{person.note}</p>}

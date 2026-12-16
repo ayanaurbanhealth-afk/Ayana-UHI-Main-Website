@@ -2,9 +2,11 @@
 import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
-import { figures, hero } from '../../data/home';
+import { getPage } from '../../lib/content';
 
-const photo = hero.figure.photo;
+// Content: content/pages/home.yml (hero, figures).
+const { hero, figures } = await getPage('homePage');
+const photo = hero.photo;
 ---
 
 {/* Answers "What does Ayana do?" and offers both routes on the first screen. */}
@@ -12,7 +14,7 @@ const photo = hero.figure.photo;
   <div class="hero-background surface-ink relative isolate overflow-hidden pt-[calc(var(--spacing-header)+1px)]">
     {photo && (
       <Image
-        src={photo.src}
+        src={photo.file}
         alt=""
         widths={[480, 800, 1200, 1600, 2000]}
         sizes="100vw"
@@ -27,21 +29,21 @@ const photo = hero.figure.photo;
           id="hero-title"
           class="hero-rise font-display text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.04] font-normal"
         >
-          {hero.headline.before} <span class="text-gold">{hero.headline.emphasis}</span>
-          {hero.headline.after && ` ${hero.headline.after}`}
+          {hero.title_start} <span class="text-gold">{hero.title_highlight}</span>
+          {hero.title_end && ` ${hero.title_end}`}
         </h1>
         <p class="hero-rise mt-6 max-w-lede text-lede text-on-ink" style="--rise-order: 1">
-          {hero.intro}
+          {hero.text}
         </p>
         <div
           class="hero-rise mt-8 flex flex-col items-start gap-y-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8"
           style="--rise-order: 2"
         >
-          <Button href={hero.primaryAction.href} arrow="none">
-            {hero.primaryAction.label}
+          <Button href={hero.button_link} arrow="none">
+            {hero.button_text}
           </Button>
-          <Button href={hero.secondaryAction.href} variant="quiet" arrow="down">
-            {hero.secondaryAction.label}
+          <Button href={hero.second_button_link} variant="quiet" arrow="down">
+            {hero.second_button_text}
           </Button>
         </div>
       </div>
@@ -61,7 +63,7 @@ const photo = hero.figure.photo;
             ]}
           >
             <dt class="order-2 text-small text-ink-soft">{figure.label}</dt>
-            <dd class="order-1 font-display text-figure tabular-nums">{figure.value}</dd>
+            <dd class="order-1 font-display text-figure tabular-nums">{figure.number}</dd>
           </div>
         ))}
       </dl>

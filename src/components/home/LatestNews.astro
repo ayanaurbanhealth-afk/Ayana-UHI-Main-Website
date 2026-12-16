@@ -7,9 +7,9 @@ import { getNews } from '../../lib/news';
 
 // A simple grid of the three newest stories and a link to the news page. The navy featured panel
 // is kept for the news page, so the homepage section stays compact.
-// Hidden until there are at least three stories, so it looks active. Words: content/pages/news.yml
+// Hidden until there are at least three stories, so it looks active. Words: content/pages/home.yml
 // (latest_news).
-const { latest_news: words } = await getPage('newsPage');
+const { latest_news: words } = await getPage('homePage');
 const stories = await getNews();
 const show = stories.length >= 3;
 const latest = stories.slice(0, 3);

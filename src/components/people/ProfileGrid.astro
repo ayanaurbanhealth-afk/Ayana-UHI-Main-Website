@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { initials, type Person } from '../../data/people';
+import { initials } from '../../lib/people';
+import type { Person } from '../../lib/types';
 
 /**
  * One group of people (core team or Board of Trustees) as a grid of portrait tiles, used in the
@@ -21,12 +22,12 @@ const { people, label } = Astro.props;
     <li>
       {person.photo ? (
         <Image
-          src={person.photo.src}
+          src={person.photo}
           alt=""
           widths={[240, 360, 480]}
           sizes="(min-width: 1024px) 14rem, (min-width: 640px) 30vw, 45vw"
           class="aspect-4/5 w-full rounded-portrait bg-paper-sunk object-cover"
-          style={person.photo.focus ? `object-position: ${person.photo.focus}` : undefined}
+          style={person.photo_position ? `object-position: ${person.photo_position}` : undefined}
         />
       ) : (
         <div

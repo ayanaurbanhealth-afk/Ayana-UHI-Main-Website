@@ -1,19 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import Button from '../ui/Button.astro';
-import { team } from '../../data/home';
-import { peopleLink, peopleSections, personAnchor } from '../../data/people';
+import { getPage } from '../../lib/content';
+import { findPeople, personAnchor } from '../../lib/people';
 
-const coreTeam = peopleSections.find((section) => section.id === 'team')?.members ?? [];
-const portraits = coreTeam
-  .flatMap(({ name, photo }) => (photo ? [{ name, ...photo, section: 'team' }] : []))
-  .slice(0, 4);
-const previewTrustee = peopleSections
-  .find((section) => section.id === 'board')
-  ?.members.find(({ name }) => personAnchor('board', name) === 'board-ms-chioma-nwuba');
-if (previewTrustee?.photo) {
-  portraits.push({ name: previewTrustee.name, ...previewTrustee.photo, section: 'board' });
-}
+// Content: content/pages/home.yml (our_people), which lists the portraits by name; the people and
+// their photos are in content/pages/people.yml.
+const { our_people: section } = await getPage('homePage');
+const portraits = findPeople(await getPage('peoplePage'), section.portraits).flatMap(
+  ({ name, photo, photo_position, section: group }) =>
+    photo ? [{ name, src: photo, focus: photo_position, section: group }] : [],
+);
 ---
 
 <section
@@ -24,13 +21,13 @@ if (previewTrustee?.photo) {
   <div class="team-preview__copy px-5 py-8 text-center sm:px-8 sm:py-10 lg:self-center lg:py-12 lg:text-left">
     <p class="label flex items-center justify-center gap-3 text-on-ink-soft lg:justify-start">
       <span class="h-px w-6 bg-gold" aria-hidden="true"></span>
-      {team.intro.label}
+      {section.label}
     </p>
     <h2 id="people-title" class="mx-auto mt-4 max-w-[16ch] font-display text-h2 font-normal lg:mx-0">
-      {team.intro.title}
+      {section.title}
     </h2>
-    <Button href={peopleLink.href} arrow="none" class="mt-8">
-      {peopleLink.label}
+    <Button href="/people/" arrow="none" class="mt-8">
+      {section.button_text}
     </Button>
   </div>
   {portraits.length > 0 && (
@@ -42,7 +39,7 @@ if (previewTrustee?.photo) {
         <li class="min-w-0 even:mt-5 sm:even:mt-8 lg:even:mt-10">
           <a
             class="team-preview__person block rounded-full"
-            href={`${peopleLink.href}#${personAnchor(section, name)}`}
+            href={`/people/#${personAnchor(section, name)}`}
             aria-label={name}
           >
             <Image

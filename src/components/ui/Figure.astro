@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import type { PhotoSlot } from '../../data/types';
+import type { Photo } from '../../lib/types';
 import { config } from '../../config';
 import { getSettings } from '../../lib/content';
 
@@ -8,12 +8,15 @@ import { getSettings } from '../../lib/content';
  * A captioned photograph. No figure numbers on the homepage (owner direction, 4 Dec 2026).
  * - With a photo: the image (compressed by Astro, fixed ratio so the page doesn't jump) and a
  *   caption with the place, date and photographer, unless the photo sets `hideCaption`.
- * - Without a photo: a dashed "photo to come" frame showing the brief, but only while
+ * - Without a photo: a dashed "photo to come" frame showing `brief`, but only while
  *   `config.showPhotoPlaceholders` is true. Otherwise it renders nothing.
  * Rules: square corners, no overlays, no text on the image, no stock photography.
  */
 interface Props {
-  photoSlot: PhotoSlot;
+  photo?: Photo;
+  /** What the photo should show: shown in the empty frame when there's no photo. */
+  brief?: string;
+  ratio?: 'landscape' | 'portrait';
   /** Rendered width hint for responsive images, e.g. "(min-width: 1024px) 50vw, 100vw". */
   sizes?: string;
   tone?: 'paper' | 'ink';
@@ -30,7 +33,9 @@ interface Props {
   class?: string;
 }
 const {
-  photoSlot: slot,
+  photo,
+  brief,
+  ratio: shape = 'landscape',
   sizes = '100vw',
   tone = 'paper',
   eager = false,
@@ -42,7 +47,7 @@ const {
 } = Astro.props;
 // "Photograph by", "Photo to come" and the other small words: content/settings.yml (photo_labels).
 const { photo_labels: words } = await getSettings();
-const ratio = slot.ratio === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
+const ratio = shape === 'portrait' ? 'aspect-4/5' : 'aspect-3/2';
 const onInk = tone === 'ink';
 const focusClass = {
   center: 'object-center',
@@ -53,11 +58,11 @@ const focusClass = {
 };
 ---
 
-{slot.photo ? (
+{photo ? (
   <figure class:list={[fill && 'lg:relative lg:h-full lg:min-h-96', className]}>
     <Image
-      src={slot.photo.src}
-      alt={slot.photo.alt}
+      src={photo.file}
+      alt={photo.alt_text}
       sizes={sizes}
       widths={widths}
       quality={quality}
@@ -66,26 +71,26 @@ const focusClass = {
         'w-full object-cover',
         ratio,
         fill && 'lg:absolute lg:inset-0 lg:aspect-auto lg:h-full',
-        focusClass[slot.photo.focus ?? 'center'],
+        focusClass[photo.position ?? 'center'],
       ]}
     />
-    {!slot.photo.hideCaption && (
+    {!photo.hide_caption && (
       <figcaption class:list={['mt-3 text-small', onInk ? 'text-on-ink-soft' : 'text-ink-soft']}>
-        {slot.photo.caption} {words.photo_by}{' '}
-        {slot.photo.sourceUrl ? (
-          <a href={slot.photo.sourceUrl} class="prose-link">
-            {slot.photo.credit}
+        {photo.caption} {words.photo_by}{' '}
+        {photo.credit_link ? (
+          <a href={photo.credit_link} class="prose-link">
+            {photo.credit}
           </a>
         ) : (
-          slot.photo.credit
+          photo.credit
         )}
-        .{slot.photo.cropped && ` ${words.cropped}`}
-        {slot.photo.licence && (
+        .{photo.cropped && ` ${words.cropped}`}
+        {photo.licence && (
           <>
             {' '}
             {words.licence}{' '}
-            <a href={slot.photo.licence.url} class="prose-link">
-              {slot.photo.licence.name}
+            <a href={photo.licence_link} class="prose-link">
+              {photo.licence}
             </a>
             .
           </>
@@ -104,7 +109,7 @@ const focusClass = {
         ]}
       >
         <p class:list={['label', onInk ? 'text-on-ink' : 'text-ink']}>{words.photo_to_come}</p>
-        {!compact && <p class="mt-1 text-small">{slot.brief}</p>}
+        {!compact && brief && <p class="mt-1 text-small">{brief}</p>}
       </div>
     </figure>
   )

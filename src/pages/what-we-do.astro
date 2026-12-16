@@ -4,30 +4,40 @@ import Button from '../components/ui/Button.astro';
 import Container from '../components/ui/Container.astro';
 import Icon from '../components/ui/Icon.astro';
 import TextLink from '../components/ui/TextLink.astro';
-import { practice } from '../data/home';
-import { primaryCta, site } from '../data/site';
 import Layout from '../layouts/Layout.astro';
+import { getPage, getSettings } from '../lib/content';
+import { pageTitle } from '../lib/page-title';
+
+// Content: content/pages/what-we-do.yml. The button at the end is the menu button
+// (content/settings.yml).
+const page = await getPage('whatWeDoPage');
+const { site_name, menu_button } = await getSettings();
+const { fields_of_practice: fields, services } = page;
 
 // Every block hangs from column 4, with its name (an h2 set as a label) in the margin.
 const blockClass = 'grid gap-y-6 lg:grid-cols-12 lg:gap-x-8';
 const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
 ---
 
-<Layout title={`${practice.intro.label} | ${site.name}`} description={practice.previewSummary} overlayHeader>
+<Layout
+  title={pageTitle(page.seo.title, site_name)}
+  description={page.seo.description ?? page.hero.text}
+  overlayHeader
+>
   <PageHero
     titleId="what-we-do-title"
-    heading={practice.intro.title}
-    intro={practice.previewSummary}
-    photo={practice.figure.photo}
+    heading={page.hero.heading}
+    intro={page.hero.text}
+    photo={page.hero.photo}
   />
   <div>
     <Container class="pb-section">
       <section aria-labelledby="practice-fields" class:list={[blockClass, 'mt-12 sm:mt-16']}>
         <h2 id="practice-fields" class:list={[nameClass, 'lg:col-span-3 lg:self-start']}>
-          {practice.fieldsTitle}
+          {fields.title}
         </h2>
         <ul class="grid min-w-0 border-t border-ink md:grid-cols-2 md:gap-x-8 lg:col-span-9">
-          {practice.fields.map((field) => (
+          {fields.items.map((field) => (
             <li class="border-b border-rule py-5">
               <h3 class="font-display text-h4">{field.title}</h3>
               <p class="mt-2 max-w-measure text-small text-ink-soft">{field.summary}</p>
@@ -39,10 +49,10 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
       <div class:list={[blockClass, 'mt-16 sm:mt-24']}>
         <nav aria-labelledby="service-navigation" class="lg:sticky lg:top-28 lg:col-span-3 lg:self-start">
           <h2 id="service-navigation" class={nameClass}>
-            {practice.servicesTitle}
+            {services.title}
           </h2>
           <ul class="mt-3 hidden divide-y divide-rule lg:block">
-            {practice.services.map((service) => (
+            {services.items.map((service) => (
               <li>
                 <a
                   href={`#${service.id}`}
@@ -57,7 +67,7 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
         </nav>
 
         <div class="min-w-0 border-t border-ink lg:col-span-9">
-          {practice.services.map((service) => (
+          {services.items.map((service) => (
             <section
               id={service.id}
               tabindex="-1"
@@ -68,19 +78,19 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
                 <span class="service-title-text">{service.title}</span>
               </h3>
               <p class="mt-3 max-w-measure text-ink-soft">{service.summary}</p>
-              {service.example && practice.exampleLeadIn && (
-                <span class="mt-4 block label text-ink-soft">{practice.exampleLeadIn}</span>
+              {service.example_link && services.example_lead_in && (
+                <span class="mt-4 block label text-ink-soft">{services.example_lead_in}</span>
               )}
-              {service.example && (
+              {service.example_link && (
                 <TextLink
-                  href={service.example.href}
+                  href={service.example_link}
                   inSentence
                   class:list={[
-                    practice.exampleLeadIn ? 'mt-1' : 'mt-4',
+                    services.example_lead_in ? 'mt-1' : 'mt-4',
                     'block w-fit py-3 text-small font-semibold',
                   ]}
                 >
-                  {service.example.label}
+                  {service.example_text}
                   <Icon name="arrowRight" size={16} class="ml-2 inline align-middle" />
                 </TextLink>
               )}
@@ -91,12 +101,12 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
 
       <section aria-labelledby="practice-team" class:list={[blockClass, 'mt-16 sm:mt-24']}>
         <h2 id="practice-team" class:list={[nameClass, 'lg:col-span-3 lg:self-start']}>
-          {practice.howWeWorkTitle}
+          {page.how_we_work.title}
         </h2>
         <div class="min-w-0 border-t border-ink pt-6 lg:col-span-9">
-          <p class="max-w-measure text-lede">{practice.servicesSummary}</p>
-          <Button href={primaryCta.href} class="mt-8">
-            {primaryCta.label}
+          <p class="max-w-measure text-lede">{page.how_we_work.text}</p>
+          <Button href={menu_button.link} class="mt-8">
+            {menu_button.text}
           </Button>
         </div>
       </section>

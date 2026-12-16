@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import type { Photo } from '../../data/types';
+import type { Photo } from '../../lib/types';
 import Container from '../ui/Container.astro';
 
 /**
@@ -46,7 +46,7 @@ const focus = {
 >
   {photo && (
     <Image
-      src={photo.src}
+      src={photo.file}
       alt=""
       widths={[640, 960, 1280, 1536]}
       sizes="100vw"
@@ -55,7 +55,7 @@ const focus = {
       fetchpriority="high"
       class:list={[
         'hero-photo absolute inset-0 z-[-2] h-full w-full object-cover',
-        focus[photo.focus ?? 'center'],
+        focus[photo.position ?? 'center'],
         mirrorPhoto && '-scale-x-100',
       ]}
     />

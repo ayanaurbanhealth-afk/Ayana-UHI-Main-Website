@@ -5,9 +5,9 @@ import About from '../components/home/About.astro';
 import Contact from '../components/home/Contact.astro';
 import Hero from '../components/home/Hero.astro';
 import LatestNews from '../components/home/LatestNews.astro';
-import Practice from '../components/home/Practice.astro';
-import Record from '../components/home/Record.astro';
-import Team from '../components/home/Team.astro';
+import OurPeople from '../components/home/OurPeople.astro';
+import OurWork from '../components/home/OurWork.astro';
+import WhatWeDo from '../components/home/WhatWeDo.astro';
 
 // Content: content/pages/home.yml. Each section component reads its own part of it.
 const { seo } = await getPage('homePage');
@@ -16,9 +16,9 @@ const { seo } = await getPage('homePage');
 <Layout title={seo.title} description={seo.description} overlayHeader>
   <Hero />
   <About />
-  <Practice />
-  <Record />
-  <Team />
+  <WhatWeDo />
+  <OurWork />
+  <OurPeople />
   <LatestNews />
   <Contact />
 </Layout>

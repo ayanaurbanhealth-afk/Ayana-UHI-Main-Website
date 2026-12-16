@@ -1,0 +1,91 @@
+# Our work page (/our-work/), in the order visitors see it. The heading, photo and engagements are
+# also the "Selected engagements" section of the home page.
+
+seo:
+  # Browser tab: "<title> | <site name>". The search-engine description is the featured summary.
+  title: Our work
+
+hero:
+  heading: Selected engagements.
+  # Optional introduction under the heading. Use Ayana's exact words.
+  text: Selected assignments delivered for partner organisations, from proposal development to organisational strengthening.
+  # Owner's choice (10 Dec 2026, replacing the ambulance photo): also shown whole (3:2) and large
+  # on the home page. Ask Ayana for the place, date and consent.
+  photo:
+    file: ../../media/photos/community-hiv-testing.jpg
+    alt_text: A health worker in gloves takes a finger-prick blood sample from a woman at a clinic, beside an HIV testing poster.
+    caption: Supplied by Ayana Urban Health Initiative.
+    credit: Ayana Urban Health Initiative
+    hide_caption: true
+  # Show the photo mirrored at the top of this page, so the health worker is in the clear part.
+  mirror_photo: true
+  # What the photo should show. Shown in an empty frame on the home page if the photo is removed.
+  photo_brief: 'The photo the owner chose for the homepage Selected engagements band: a health worker carrying out a finger-prick HIV test in a clinic.'
+
+# Read by screen readers for the list of engagements beside the featured one.
+jump_label: Jump to an engagement
+
+featured:
+  label: Featured
+  # The engagement's web address name (/our-work/#id). Never change it once live.
+  id: ecews-locate-hiv
+  organisation: ECEWS LOCATE HIV Project
+  # Shown under the name in the home page's list.
+  service: Proposal development
+  summary: Ayana provided technical leadership on the LOCATE HIV proposal development.
+  facts:
+    - label: Service
+      value: Proposal development
+    - label: Country
+      value: Nigeria
+    - label: Funder
+      value: CDC/PEPFAR
+    - label: Award
+      value: Five years
+  # Only a photo from the LOCATE HIV work itself. Never show patients' faces. Without a photo,
+  # nothing shows here.
+  photo_brief: 'A photo from the LOCATE HIV work itself: the team, a workshop or a site. No patients’ faces.'
+
+other_engagements:
+  title: Other engagements
+  # Optional words shown above each story link. Use Ayana's exact words; leave empty until supplied.
+  story_lead_in: ''
+  items:
+    # id: the engagement's web address name (/our-work/#id). Never change it once live.
+    # story_text / story_link: optional link to the news story about it.
+    - id: ecews
+      organisation: ECEWS
+      place: Uyo, Nigeria
+      service: Strategic communications support
+      description: Ayana UHI delivered strategic communications technical services that strengthened ECEWS’ brand visibility, institutional profile and external positioning among partners and stakeholders.
+      story_text: Strengthening Strategic Communications at ECEWS
+      story_link: /news/ecews-strategic-communications/
+    - id: nm-house
+      organisation: NM House
+      place: Yaoundé, Cameroon
+      service: Organisational capacity strengthening
+      description: Ayana UHI provided organisational capacity strengthening support focused on leadership and governance systems. The engagement contributed to improved organisational effectiveness and strengthened internal capacity.
+      story_text: A New Partnership for Children and Communities in Cameroon
+      story_link: /news/nm-house-partnership-cameroon/
+    - id: childplus-africa
+      organisation: ChildPlus Africa
+      place: Port Harcourt City, Nigeria
+      service: Organisational development and strategic communications
+      description: Ayana UHI supported organisational capacity strengthening, leadership and governance improvement, and strategic communications services that enhanced ChildPlus Africa’s visibility, institutional profile and partner-facing communications.
+    # Added 13 Dec 2026, write-up and location word for word as sent by the client. Name spelled
+    # "Entre-Nous Connect" as everywhere else on the site (owner's choice, 15 Dec 2026).
+    - id: entre-nous-connect
+      organisation: Entre-Nous Connect
+      place: Yaoundé, Cameroon
+      service: Executive Mentorship and Strategic Communications
+      description: Ayana UHI supported the Executive Director through leadership mentorship and tailored strategic communications services, enhancing Entre-Nous Connect’s visibility, institutional positioning and partner engagement.
+      story_text: 'Amplifying Local Voices: Ayana UHI Partners with Entre-Nous Connect in Cameroon.'
+      story_link: /news/amplifying-local-voices/
+    # Added 13 Dec 2026, write-up and location word for word as sent by the client. Name as in the
+    # CLAP logo and the partner strip ("Project"; the write-up said "Program"), owner's choice.
+    - id: clap
+      organisation: Community Life Advancement Project (CLAP)
+      place: Abuja, Nigeria
+      service: Proposal Development and Strategic Communications
+      description: Ayana UHI provided technical support for a competitive multi-year USAID funded HIV project proposal and trained CLAP’s team in strategic communications, strengthening institutional capacity and partner-facing communications.
+# The button at the end of the page is the menu button from content/settings.yml.

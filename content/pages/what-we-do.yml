@@ -1,0 +1,68 @@
+# What we do page (/what-we-do/), in the order visitors see it. The heading, sentence, photo and
+# services are also the "What we do" section of the home page.
+
+seo:
+  # Browser tab: "<title> | <site name>". The search-engine description is the hero text below.
+  title: What we do
+
+hero:
+  heading: Four fields of practice, five ways we help.
+  text: We help organisations plan, deliver and improve health programmes.
+  # Owner's choice (10 Dec 2026): also shown whole (3:2) and large on the home page.
+  # Ask Ayana for the place and date.
+  photo:
+    file: ../../media/photos/ayana-team-office.jpg
+    alt_text: Team members working at laptops around shared desks covered in files and registers, in an office with charts on the wall.
+    caption: Supplied by Ayana Urban Health Initiative.
+    credit: Ayana Urban Health Initiative
+    hide_caption: true
+  # What the photo should show. Shown in an empty frame on the home page if the photo is removed.
+  photo_brief: 'The photo the owner chose for the homepage What we do section: the team at work in an office.'
+
+fields_of_practice:
+  title: Fields of practice
+  items:
+    - title: Health systems strengthening
+      summary: Assessments, governance and system design that help health institutions deliver at scale.
+    - title: Reproductive, maternal, newborn, child and adolescent health
+      summary: RMNCAH programmes that reach families where they are.
+    - title: Community health systems
+      summary: Community structures, health workers and referral pathways that link people to care.
+    - title: Primary health care
+      summary: The frontline of care, and the foundation of a fair, resilient health system.
+
+services:
+  # Also the heading of the home page's What we do section.
+  title: How we help
+  # Optional words shown above each service's example link. Use Ayana's exact words; leave empty
+  # until supplied.
+  example_lead_in: Works
+  items:
+    # id: the service's web address name (/what-we-do/#id). Never change it once live.
+    # example_text / example_link: optional link to an example of the work.
+    - id: strategy-and-programme-management
+      title: Proposals, strategy and programme management
+      summary: Funding proposals, strategic plans, workplans and hands-on management of complex programmes.
+      example_text: ECEWS LOCATE HIV Project
+      example_link: /our-work/#ecews-locate-hiv
+    - id: monitoring-evaluation-and-research
+      title: Monitoring, evaluation and research
+      summary: Evaluations, operational research and the learning systems that turn findings into decisions.
+    - id: organisational-development
+      title: Capacity strengthening and organisational development
+      summary: Leadership, governance and internal systems that make organisations effective and accountable.
+      example_text: Strengthening Strategic Communications at ECEWS
+      example_link: /news/ecews-strategic-communications/
+    - id: stakeholder-engagement-and-partnerships
+      title: Stakeholder engagement and partnerships
+      summary: Working relationships across government, donors, civil society and the private sector.
+      example_text: A New Partnership for Children and Communities in Cameroon
+      example_link: /news/nm-house-partnership-cameroon/
+    - id: digital-solutions
+      title: Digital solutions
+      summary: Practical digital tools that improve data use, coordination and service delivery.
+
+how_we_work:
+  title: How we work
+  text: Each engagement is staffed from 5 core staff, 10+ senior consultants and a network of 25+ specialists.
+  # The button under it is the menu button from content/settings.yml ("Partner with us").
