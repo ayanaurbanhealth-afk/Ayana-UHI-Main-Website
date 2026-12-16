@@ -13,8 +13,7 @@ import ShareLinks from '../../components/news/ShareLinks.astro';
 import StoryBody from '../../components/news/StoryBody.astro';
 import StoryCover from '../../components/news/StoryCover.astro';
 import StoryGlance from '../../components/news/StoryGlance.astro';
-import { newsPage as page } from '../../data/news';
-import { getSettings } from '../../lib/content';
+import { getPage, getSettings } from '../../lib/content';
 import { pageTitle } from '../../lib/page-title';
 import { getNews, newsHref, newsSummary, type NewsStory } from '../../lib/news';
 
@@ -29,6 +28,8 @@ interface Props {
 }
 const { story, stories } = Astro.props;
 const { site_name } = await getSettings();
+// Fixed words on every story page: content/pages/news.yml (label, story).
+const page = await getPage('newsPage');
 const { photos } = story.data;
 // Articles may have no photo: then there is no cover, no photo viewer and the default link preview.
 const cover = photos[0];
@@ -59,7 +60,7 @@ const previewImage =
     <Container class="grid gap-y-8 lg:grid-cols-12 lg:gap-x-8" revealGroup>
       <p class="label flex flex-wrap items-baseline justify-between gap-4 border-t-4 border-ink pt-3 text-ink-soft lg:col-span-12">
         <span>{page.label}</span>
-        <TextLink href="/news/">{page.backToNews}</TextLink>
+        <TextLink href="/news/">{page.story.back_link_text}</TextLink>
       </p>
       <header class="lg:col-span-9 lg:col-start-4">
         <NewsDetails story={story} class="mb-4" />

@@ -1,5 +1,7 @@
 // Filters on the news page: All / Milestones / Partnerships / Perspectives.
-// Without JavaScript the buttons stay hidden and every story shows.
+// Without JavaScript the buttons stay hidden and every story shows. The screen-reader messages come
+// from content/pages/news.yml, through data-status-all and data-status-some on the button group.
+import { fillIn } from '../lib/fill-in';
 
 export function initNewsFilters(): void {
   const group = document.querySelector<HTMLElement>('[data-news-filters]');
@@ -23,7 +25,9 @@ export function initNewsFilters(): void {
     if (status) {
       const label = buttons.find((b) => b.dataset.filter === filter)?.firstChild?.textContent?.trim() ?? '';
       status.textContent =
-        filter === 'all' ? 'Showing all stories.' : `Showing ${shown} ${label.toLowerCase()}.`;
+        filter === 'all'
+          ? (group.dataset.statusAll ?? '')
+          : fillIn(group.dataset.statusSome ?? '', { count: shown, filter: label.toLowerCase() });
     }
   };
 

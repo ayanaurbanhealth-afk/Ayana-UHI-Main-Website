@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import { config } from '../../config';
 import { assetUrl } from '../../lib/asset-url';
-import { getSettings } from '../../lib/content';
+import { getPage, getSettings } from '../../lib/content';
+import { fillIn } from '../../lib/fill-in';
 import { isPortrait, type NewsPhoto } from '../../lib/news';
 
 /**
@@ -16,6 +17,7 @@ interface Props {
 }
 const { cover, photoCount } = Astro.props;
 const { site_name } = await getSettings();
+const { story: words } = await getPage('newsPage');
 const portrait = cover ? isPortrait(cover) : false;
 ---
 
@@ -25,7 +27,7 @@ const portrait = cover ? isPortrait(cover) : false;
       type="button"
       class="photo-open group block w-full cursor-zoom-in"
       data-viewer-open="0"
-      aria-label={`View photo 1 of ${photoCount} full screen: ${cover.alt}`}
+      aria-label={fillIn(words.view_photo_label, { number: 1, total: photoCount, description: cover.alt })}
     >
       <Image
         src={cover.src}

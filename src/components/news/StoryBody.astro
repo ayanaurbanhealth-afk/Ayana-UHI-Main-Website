@@ -9,6 +9,8 @@ import {
   storyBlocks,
   type NewsStory,
 } from '../../lib/news';
+import { getPage } from '../../lib/content';
+import { fillIn } from '../../lib/fill-in';
 
 /**
  * The story text, with the extra photos placed between its paragraphs so they flow with the story
@@ -19,6 +21,7 @@ interface Props {
 }
 const { story } = Astro.props;
 const { Content } = await render(story);
+const { story: words } = await getPage('newsPage');
 const { photos } = story.data;
 const [, ...gallery] = photos;
 const quote = newsQuote(story);
@@ -53,7 +56,11 @@ const placement = photoPlacement(
                 type="button"
                 class:list={['photo-open block cursor-zoom-in', tall ? 'w-fit' : 'w-full']}
                 data-viewer-open={String(viewerIndex)}
-                aria-label={`View photo ${viewerIndex + 1} of ${photos.length} full screen: ${photo.alt}`}
+                aria-label={fillIn(words.view_photo_label, {
+                  number: viewerIndex + 1,
+                  total: photos.length,
+                  description: photo.alt,
+                })}
               >
                 <Image
                   src={photo.src}

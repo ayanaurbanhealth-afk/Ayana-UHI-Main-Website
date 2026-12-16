@@ -22,13 +22,7 @@ interface Props {
   /** The small label above the spotlight title. */
   label?: string;
 }
-const {
-  story,
-  variant = 'card',
-  headingLevel: Heading = 'h3',
-  eager = false,
-  label = 'Featured story',
-} = Astro.props;
+const { story, variant = 'card', headingLevel: Heading = 'h3', eager = false, label } = Astro.props;
 const photo = story.data.photos[0];
 const quote = newsQuote(story);
 const coverText = quote ? `“${quote}”` : newsSummary(story, 140);

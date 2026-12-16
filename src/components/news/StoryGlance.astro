@@ -1,5 +1,6 @@
 ---
 import ShareLinks from './ShareLinks.astro';
+import { getPage } from '../../lib/content';
 import { newsDate, newsQuote, type NewsStory } from '../../lib/news';
 
 /**
@@ -13,17 +14,19 @@ interface Props {
 const { story, pageUrl } = Astro.props;
 const { type, partner, place } = story.data;
 const quote = newsQuote(story);
+// Fixed words: content/pages/news.yml (story).
+const { story: words } = await getPage('newsPage');
 const glance = [
-  { term: 'Type', detail: type },
-  { term: 'Partner', detail: partner },
-  { term: 'Place', detail: place },
-  { term: 'Date', detail: newsDate(story) },
+  { term: words.glance_type, detail: type },
+  { term: words.glance_partner, detail: partner },
+  { term: words.glance_place, detail: place },
+  { term: words.glance_date, detail: newsDate(story) },
 ].filter((row): row is { term: string; detail: string } => Boolean(row.detail));
 ---
 
-<aside aria-label="At a glance" class="lg:col-span-3 lg:col-start-1 lg:row-span-5 lg:row-start-2">
+<aside aria-label={words.at_a_glance} class="lg:col-span-3 lg:col-start-1 lg:row-span-5 lg:row-start-2">
   <div class="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
-    <p class="label border-t border-ink pt-3 text-ink-soft">At a glance</p>
+    <p class="label border-t border-ink pt-3 text-ink-soft">{words.at_a_glance}</p>
     <dl class="mt-2 grid grid-cols-2 gap-x-6 text-small lg:grid-cols-1">
       {glance.map((row) => (
         <div class="border-b border-rule py-2.5">

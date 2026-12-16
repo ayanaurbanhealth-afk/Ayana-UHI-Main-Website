@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import Icon from '../ui/Icon.astro';
 import type { NewsPhoto } from '../../lib/news';
+import { getPage } from '../../lib/content';
 
 /**
  * The full-screen photo viewer (a <dialog>), opened by any [data-viewer-open] button on the page.
@@ -11,6 +12,7 @@ interface Props {
   photos: NewsPhoto[];
 }
 const { photos } = Astro.props;
+const { story: words } = await getPage('newsPage');
 
 const viewerPhotos = await Promise.all(
   photos.map(async (photo) => {
@@ -20,19 +22,39 @@ const viewerPhotos = await Promise.all(
 );
 ---
 
-<dialog class="photo-viewer" aria-label="Photo viewer" data-viewer data-photos={JSON.stringify(viewerPhotos)}>
+<dialog
+  class="photo-viewer"
+  aria-label={words.photo_viewer_label}
+  data-viewer
+  data-photos={JSON.stringify(viewerPhotos)}
+>
   <div class="photo-viewer__frame">
     <img alt="" data-viewer-image />
     <div class="photo-viewer__bar">
       <p class="text-small" aria-live="polite" data-viewer-count></p>
       <div class="flex gap-2">
-        <button type="button" class="photo-viewer__button" data-viewer-prev aria-label="Previous photo">
+        <button
+          type="button"
+          class="photo-viewer__button"
+          data-viewer-prev
+          aria-label={words.previous_photo_label}
+        >
           <Icon name="arrowLeft" size={20} />
         </button>
-        <button type="button" class="photo-viewer__button" data-viewer-next aria-label="Next photo">
+        <button
+          type="button"
+          class="photo-viewer__button"
+          data-viewer-next
+          aria-label={words.next_photo_label}
+        >
           <Icon name="arrowRight" size={20} />
         </button>
-        <button type="button" class="photo-viewer__button" data-viewer-close aria-label="Close photo viewer">
+        <button
+          type="button"
+          class="photo-viewer__button"
+          data-viewer-close
+          aria-label={words.close_viewer_label}
+        >
           <Icon name="close" size={20} />
         </button>
       </div>

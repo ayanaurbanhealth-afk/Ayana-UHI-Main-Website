@@ -2,19 +2,21 @@
 import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
 import NewsCard from '../news/NewsCard.astro';
-import { latestNews, newsPage } from '../../data/news';
+import { getPage } from '../../lib/content';
 import { getNews } from '../../lib/news';
 
 // A simple grid of the three newest stories and a link to the news page. The navy featured panel
 // is kept for the news page, so the homepage section stays compact.
-// Hidden until there are enough stories to look active.
+// Hidden until there are at least three stories, so it looks active. Words: content/pages/news.yml
+// (latest_news).
+const { latest_news: words } = await getPage('newsPage');
 const stories = await getNews();
-const show = stories.length >= latestNews.minimumStories;
-const latest = stories.slice(0, latestNews.count);
+const show = stories.length >= 3;
+const latest = stories.slice(0, 3);
 ---
 
 {show && (
-  <Section id="news" intro={{ label: latestNews.label, title: latestNews.title }}>
+  <Section id="news" intro={{ label: words.label, title: words.title }}>
     <ul class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {latest.map((story, index) => (
         <li class:list={[index === 2 && 'sm:max-lg:hidden']}>
@@ -23,7 +25,7 @@ const latest = stories.slice(0, latestNews.count);
       ))}
     </ul>
     <div class="mt-10">
-      <Button href="/news/">{newsPage.allNews}</Button>
+      <Button href="/news/">{words.button_text}</Button>
     </div>
   </Section>
 )}

@@ -7,6 +7,9 @@ import { z } from 'astro/zod';
  * with the details below at the top) and its photos. The folder name becomes the page address,
  * e.g. /news/ecews-25-years/. Photo 1 is the story's main photo.
  */
+/** The kinds of story, in the order of the news page's filter buttons. */
+const storyTypes = ['Milestone', 'Partnership', 'Engagement', 'Perspective', 'Article'] as const;
+
 const news = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/news' }),
   schema: ({ image }) =>
@@ -23,7 +26,7 @@ const news = defineCollection({
         /** Show this story in the featured panel at the top of the news page. Without one, the newest story is featured. */
         featured: z.boolean().optional(),
         /** What kind of story: shown in the details line and used by the news page filters. */
-        type: z.enum(['Milestone', 'Partnership', 'Engagement', 'Perspective', 'Article']),
+        type: z.enum(storyTypes),
         /** Main partner organisation named in the story, if there is one. */
         partner: z.string().optional(),
         /** Where it happened, only as the story states it. */
@@ -126,6 +129,48 @@ const notFoundPage = defineCollection({
   schema: z.object({ seo, heading: z.string(), home_link_text: z.string() }),
 });
 
+const newsPage = defineCollection({
+  loader: pageFile('news'),
+  schema: z.object({
+    seo,
+    label: z.string(),
+    heading: z.string(),
+    intro: z.string(),
+    featured_label: z.string(),
+    list_heading: z.string(),
+    filters_label: z.string(),
+    filter_all: z.string(),
+    filter_names: z.record(z.enum(storyTypes), z.string()),
+    filter_status_all: z.string(),
+    filter_status_some: z.string(),
+    story: z.object({
+      back_link_text: z.string(),
+      at_a_glance: z.string(),
+      glance_type: z.string(),
+      glance_partner: z.string(),
+      glance_place: z.string(),
+      glance_date: z.string(),
+      photos_heading: z.string(),
+      view_photo_label: z.string(),
+      previous_photos_label: z.string(),
+      next_photos_label: z.string(),
+      photo_viewer_label: z.string(),
+      previous_photo_label: z.string(),
+      next_photo_label: z.string(),
+      close_viewer_label: z.string(),
+      share_heading: z.string(),
+      share_linkedin: z.string(),
+      share_whatsapp: z.string(),
+      copy_link: z.string(),
+      link_copied: z.string(),
+      new_tab_note: z.string(),
+      more_stories_heading: z.string(),
+      all_news_button: z.string(),
+    }),
+    latest_news: z.object({ label: z.string(), title: z.string(), button_text: z.string() }),
+  }),
+});
+
 const contactPage = defineCollection({
   loader: pageFile('contact'),
   schema: ({ image }) =>
@@ -166,4 +211,4 @@ const contactPage = defineCollection({
     }),
 });
 
-export const collections = { news, settings, homePage, notFoundPage, contactPage };
+export const collections = { news, settings, homePage, newsPage, notFoundPage, contactPage };

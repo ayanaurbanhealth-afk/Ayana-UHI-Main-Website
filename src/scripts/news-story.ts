@@ -28,20 +28,22 @@ function initReadingProgress(): void {
 }
 
 // There are two "Copy link" buttons (side panel on desktop, after the story on smaller screens);
-// each reports in its own status text.
+// each reports in its own status text. "Link copied" comes from the button's data-copied-label
+// (content/pages/news.yml).
 function initCopyLink(): void {
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-link]')) {
     const status = button.closest('[data-copy]')?.querySelector<HTMLElement>('[data-copy-status]');
+    const copied = button.dataset.copiedLabel ?? '';
     button.addEventListener('click', async () => {
       const url = button.dataset.copyLink ?? window.location.href;
       try {
         await navigator.clipboard.writeText(url);
-        if (status) status.textContent = 'Link copied';
+        if (status) status.textContent = copied;
       } catch {
         if (status) status.textContent = url;
       }
       window.setTimeout(() => {
-        if (status && status.textContent === 'Link copied') status.textContent = '';
+        if (status && status.textContent === copied) status.textContent = '';
       }, 3000);
     });
   }

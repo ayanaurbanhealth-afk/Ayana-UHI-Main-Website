@@ -51,14 +51,8 @@ export function newsDate(story: NewsStory): string | undefined {
   });
 }
 
-/** Story types in filter order, with their plural labels for the news page tabs. */
-export const newsTypes = [
-  { type: 'Milestone', label: 'Milestones' },
-  { type: 'Partnership', label: 'Partnerships' },
-  { type: 'Engagement', label: 'Engagements' },
-  { type: 'Perspective', label: 'Perspectives' },
-  { type: 'Article', label: 'Articles' },
-] as const;
+/** Story types in filter order. Their button names are in content/pages/news.yml (filter_names). */
+export const newsTypes = ['Milestone', 'Partnership', 'Engagement', 'Perspective', 'Article'] as const;
 
 /** The details line: type, partner, place and date (when known). */
 export function newsDetails(story: NewsStory): string[] {
