@@ -1,5 +1,6 @@
 ---
 title: 'Is Nigeria Finally Catching Up with the Global Renewable Energy Shift?'
+web_address: renewable-energy-and-health
 # 1 = most recent. Sent by Ayana on 5 Dec 2026 with the ECEWS communications story; no date given.
 order: 2
 # Story type, shown in the details line and used by the news page filters.

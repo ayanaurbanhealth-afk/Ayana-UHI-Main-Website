@@ -17,6 +17,9 @@ const news = defineCollection({
     z
       .object({
         title: z.string(),
+        /** The short words Pages CMS made the file name (the page address) from when the story was
+         *  created. Not used by the site: the file name is the address, and it never changes. */
+        web_address: z.string().optional(),
         /** Use YYYY-MM when only the month is known, or YYYY-MM-DD for an exact date. */
         date: z.preprocess(
           (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),

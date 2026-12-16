@@ -752,10 +752,11 @@ content:
     path: content/news
     format: yaml-frontmatter
     filename:
-      # The file name is the story's web address (/news/<name>/). It is suggested from the title
-      # when the story is created; shorten it then. Never change it once the story is live.
-      template: '{primary}.md'
-      field: create
+      # The file name is the story's web address (/news/<name>/). Pages CMS makes it from the
+      # "Web address" field when the story is created (lower case, hyphens, .md added), so staff
+      # never type a file name. It is never changed after that, so published links keep working.
+      template: '{fields.web_address}.md'
+      field: false
     view:
       fields: [title, date, type]
       primary: title
@@ -765,6 +766,16 @@ content:
         order: desc
     fields:
       - { name: title, label: Title, type: string, required: true }
+      - name: web_address
+        label: Web address
+        description: '2 to 5 words, e.g. **ecews 25 years**, which gives the address /news/ecews-25-years/. Letters, numbers and spaces only. **Set it once:** changing it after the story is created does not move the story.'
+        type: string
+        required: true
+        pattern:
+          {
+            regex: '^[A-Za-z0-9][A-Za-z0-9 -]{1,59}$',
+            message: 'Use a few words: letters, numbers and spaces only, up to 60 characters.',
+          }
       - name: date
         label: Date
         description: Year and month (2026-06), or year, month and day (2026-06-15).

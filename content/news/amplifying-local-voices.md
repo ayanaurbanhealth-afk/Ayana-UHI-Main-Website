@@ -5,6 +5,7 @@
 # "EntreNous Connect"). The document's opening line "Yaoundé, Cameroon | November 2019" is the place
 # and date below. Photo 1 is the cover, as the document asks. Photos by Fahrenheit Pictures (marked).
 title: 'Amplifying Local Voices: Ayana UHI Partners with Entre-Nous Connect in Cameroon.'
+web_address: amplifying-local-voices
 date: '2019-11'
 order: 18
 # Story type, shown in the details line and used by the news page filters.

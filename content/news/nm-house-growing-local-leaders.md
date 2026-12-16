@@ -1,5 +1,6 @@
 ---
 title: 'Growing Local Leaders, Strengthening African Nonprofits: Ayana UHI’s Partnership with NM House in Cameroon'
+web_address: nm-house-growing-local-leaders
 date: '2024-05'
 order: 12
 type: Partnership

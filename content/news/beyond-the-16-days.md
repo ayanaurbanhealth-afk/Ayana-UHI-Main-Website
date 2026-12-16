@@ -3,6 +3,7 @@
 # summary is the document's "Suggested website excerpt". No exact publishing day was given, so the
 # date is the month of the 2026 16 Days of Activism.
 title: 'Breaking the Silence: Why Ending Gender-Based Violence in Nigeria Requires More Than Awareness'
+web_address: beyond-the-16-days
 date: '2026-12'
 order: 17
 type: Perspective

@@ -1,5 +1,6 @@
 ---
 title: Test story
+web_address: test-story
 date: 2026-12
 order: 19
 type: Article

@@ -1,5 +1,6 @@
 ---
 title: 'Strengthening Strategic Communications at ECEWS'
+web_address: ecews-strategic-communications
 # 1 = most recent. Sent by Ayana on 5 Dec 2026; text replaced with Ayana's revised document on 6 Dec 2026
 # (Our Approach to Strategic Communications Training); the title stays as before (owner's choice).
 # Text replaced again on 7 Dec 2026 with Ayana's fuller version (opening paragraph and key results added

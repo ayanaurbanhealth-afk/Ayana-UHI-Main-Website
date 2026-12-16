@@ -1,5 +1,6 @@
 ---
 title: 'Responding Locally to Global Health Threats'
+web_address: responding-locally-to-global-health-threats
 # 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured).
 order: 9
 # Story type, shown in the details line and used by the news page filters.

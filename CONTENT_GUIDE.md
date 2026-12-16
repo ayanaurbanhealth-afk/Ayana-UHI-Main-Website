@@ -82,6 +82,7 @@ Use a clear photo at least 1600 pixels wide (portraits: at least 600 pixels wide
 2. Press the button to add a new entry.
 3. Fill in the form:
    - **Title**.
+   - **Web address**: 2 to 5 words, like `world aids day 2026`. It becomes the story's address, `/news/world-aids-day-2026/`: Pages CMS turns the words into lower case with hyphens. Set it once: changing it after the story is created does not move the story.
    - **Date**: year and month like `2026-06`, or with the day like `2026-06-15`.
    - **Order number**: one higher than the highest number used so far (look at the other stories).
    - **Kind of story**: Milestone, Partnership, Engagement, Perspective or Article.
@@ -89,8 +90,7 @@ Use a clear photo at least 1600 pixels wide (portraits: at least 600 pixels wide
    - **Photos**: add each photo with its description. The first photo is the main one. Every story except an article needs at least one photo.
    - **Story text**: paste the text. Use the toolbar for headings, bold text and lists.
    - **Short summary** and **Pulled quote** are optional.
-4. When you first save, Pages CMS suggests a **file name** made from the title. That name becomes the story's address: `/news/<file-name>/`. Shorten it to a few words with hyphens, like `world-aids-day-2026`. **Don't change it after the story is live.**
-5. Press **Save**. The story appears on the News page, the home page and in search engines' list of pages within 3 to 5 minutes.
+4. Press **Save**. The story appears on the News page, the home page and in search engines' list of pages within 3 to 5 minutes.
 
 ### Adding or changing a person
 

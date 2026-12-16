@@ -1,5 +1,6 @@
 ---
 title: 'Celebrating 25 Years of ECEWS: A Partnership Built on Shared Purpose'
+web_address: ecews-25-years
 # 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
 order: 4
 # Story type, shown in the details line and used by the news page filters.

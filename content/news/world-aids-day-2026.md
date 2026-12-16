@@ -1,5 +1,6 @@
 ---
 title: 'From Donor Dependence to National Ownership: Rethinking Nigeria’s HIV Response'
+web_address: world-aids-day-2026
 date: '2026-12-01'
 order: 16
 type: Perspective

@@ -1,5 +1,6 @@
 ---
 title: 'Taking African Health Innovation to the Global Stage'
+web_address: taking-african-health-innovation-global-stage
 # 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured).
 order: 8
 # Story type, shown in the details line and used by the news page filters.
