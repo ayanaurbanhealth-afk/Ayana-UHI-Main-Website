@@ -62,7 +62,7 @@ const details = [story.data.type, story.data.place, date].filter(Boolean);
           loading={eager ? 'eager' : 'lazy'}
           class:list={[
             'news-photo aspect-3/2 w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full',
-            story.data.uncroppedCover ? 'object-contain' : 'object-cover',
+            story.data.uncropped_cover ? 'object-contain' : 'object-cover',
           ]}
         />
       ) : (
@@ -92,7 +92,7 @@ const details = [story.data.type, story.data.place, date].filter(Boolean);
           loading={eager ? 'eager' : 'lazy'}
           class:list={[
             'news-photo aspect-3/2 w-full',
-            story.data.uncroppedCover ? 'object-contain' : 'object-cover',
+            story.data.uncropped_cover ? 'object-contain' : 'object-cover',
           ]}
         />
       </div>

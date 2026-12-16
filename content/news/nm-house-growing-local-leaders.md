@@ -5,7 +5,7 @@ order: 12
 type: Partnership
 partner: 'NM House'
 place: 'Cameroon'
-bodyPhotos: none
+body_photos: none
 photos:
   # Cover chosen by the owner, 11 Dec 2026: the fellowship event photo (original file).
   - file: ../../media/news/nm-house-growing-local-leaders/fellowship-event.png

@@ -5,7 +5,7 @@ order: 15
 type: Milestone
 place: 'Abuja, Nigeria'
 summary: 'Recognising the power of partnerships, community-led solutions and sustained investment in better health.'
-bodyPhotos: none
+body_photos: none
 photos:
   - file: ../../media/news/helen-keller-25-years/anniversary-group-photo.jpg
     alt_text: 'Guests pose together on stage at the Helen Keller International anniversary.'

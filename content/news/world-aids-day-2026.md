@@ -4,7 +4,7 @@ date: '2026-12-01'
 order: 16
 type: Perspective
 place: 'Nigeria'
-uncroppedCover: true
+uncropped_cover: true
 photos:
   - file: ../../media/news/world-aids-day-2026/world-aids-day-2026-poster.png
     alt_text: 'World AIDS Day 2026 poster with a red ribbon and joined hands. The poster reads “Ending AIDS Starts with Access: Equity, Ownership, and Sustainability.”'

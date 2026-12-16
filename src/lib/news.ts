@@ -89,11 +89,11 @@ export function storyBlocks(story: NewsStory): string[] {
 
 /**
  * The extra photos (after the cover) allowed in the story text, as indexes into that list: all of
- * them, only the tall or only the wide ones, or none, when the story sets `bodyPhotos`.
+ * them, only the tall or only the wide ones, or none, when the story sets `body_photos`.
  */
 export function bodyPhotoIndexes(story: NewsStory): number[] {
   const [, ...extra] = story.data.photos;
-  const choice = story.data.bodyPhotos;
+  const choice = story.data.body_photos;
   if (choice === 'none') return [];
   return extra
     .map((photo, index) => ({ photo, index }))

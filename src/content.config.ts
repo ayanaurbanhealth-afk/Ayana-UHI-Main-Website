@@ -39,14 +39,14 @@ const news = defineCollection({
         /** Optional short summary for lists and link previews. Without it, the first paragraph is used. */
         summary: z.string().optional(),
         /** Optional: keep the opening text (everything before the first heading) free of photos. */
-        openingWithoutPhotos: z.boolean().optional(),
+        opening_without_photos: z.boolean().optional(),
         /** Optional: place the first inline photo after this 1-based rendered story block. */
-        firstBodyPhotoAfterBlock: z.number().int().positive().optional(),
+        first_body_photo_after_block: z.number().int().positive().optional(),
         /** Optional: 'portrait' or 'landscape' puts only the tall or only the wide photos between
          *  paragraphs. Use none to keep the story body photo-free. */
-        bodyPhotos: z.enum(['all', 'portrait', 'landscape', 'none']).optional(),
+        body_photos: z.enum(['all', 'portrait', 'landscape', 'none']).optional(),
         /** Fit the entire cover inside news cards when its full composition matters. */
-        uncroppedCover: z.boolean().optional(),
+        uncropped_cover: z.boolean().optional(),
         /** Photo 1 is the main photo. Required, except for articles: without one, an article shows a
          *  navy text cover with its pulled quote (owner request, 7 Dec 2026). */
         photos: z

@@ -13,8 +13,8 @@ partner: 'ECEWS'
 # Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'The result is strategic communications training that is tailored, practical and grounded in organisational reality'
 # Count top-level content blocks through the first paragraph under “Our Approach”.
-firstBodyPhotoAfterBlock: 5
-bodyPhotos: landscape
+first_body_photo_after_block: 5
+body_photos: landscape
 date: '2025-12'
 photos:
   - file: ../../media/news/ecews-strategic-communications/ecews-communications-vision.jpg

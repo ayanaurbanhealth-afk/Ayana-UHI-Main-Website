@@ -5,7 +5,7 @@ order: 14
 type: Milestone
 place: 'Abuja, Nigeria'
 summary: 'Strengthening partnerships, advancing innovation and rethinking pathways to Universal Health Coverage'
-bodyPhotos: none
+body_photos: none
 photos:
   - file: ../../media/news/options-consultancy-at-30/options-anniversary-guests.jpg
     alt_text: 'Three guests stand in front of the Options 30 Years of Impact backdrop.'

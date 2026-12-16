@@ -8,7 +8,7 @@ order: 17
 type: Perspective
 place: 'Abuja, Nigeria'
 summary: 'Gender-based violence remains a serious challenge across Nigeria, shaped by unequal power relations, harmful social norms and gaps in access to justice. As the 2026 16 Days of Activism draws attention to these realities, Ayana UHI reflects on why stronger grassroots partnerships, community leadership and accountable institutions are essential to ending violence against women and girls.'
-uncroppedCover: true
+uncropped_cover: true
 photos:
   - file: ../../media/news/beyond-the-16-days/16-days-of-activism-poster.jpg
     alt_text: 'Ayana UHI poster with a white handprint reading “Stop violence against women and girls”, for the 16 Days of Activism Against Gender-Based Violence, November 25 to December 10, with the line “End GBV. Build Safe, Equal and Healthy Communities.”'

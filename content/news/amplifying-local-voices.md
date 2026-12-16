@@ -11,7 +11,7 @@ order: 18
 type: Engagement
 partner: 'Entre-Nous Connect'
 place: 'Yaoundé, Cameroon'
-bodyPhotos: landscape
+body_photos: landscape
 photos:
   - file: ../../media/news/amplifying-local-voices/01-team-photo-outside.png
     alt_text: 'Workshop participants pose outdoors beside an Entre-Nous Connect banner, many wearing the organisation’s black and grey T-shirts.'
