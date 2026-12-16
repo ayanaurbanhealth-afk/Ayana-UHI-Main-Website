@@ -1,16 +1,11 @@
 ---
 title: 'Celebrating Five Years of Locally Led Impact: Ayana UHI at TA Connect’s Anniversary'
 web_address: ta-connect-five-years
-# 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
 order: 3
-# Featured at the top of the news page (owner's choice, 5 Dec 2026).
 featured: true
-# Story type, shown in the details line and used by the news page filters.
 type: Milestone
 partner: 'TA Connect'
-# Only what the story itself says.
 place: 'Nigeria'
-# Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'Here’s to stronger local leadership, deeper partnerships and lasting impact across Nigeria and Africa.'
 date: '2026-07'
 photos:

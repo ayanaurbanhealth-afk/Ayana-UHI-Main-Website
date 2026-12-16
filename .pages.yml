@@ -71,11 +71,11 @@ components:
     fields:
       - name: name
         label: Name (with title, e.g. Dr.)
-        description: The person's link on the Our people page is made from their name, so renaming them changes it.
+        description: With title, e.g. Dr. Ada Obi.
         type: string
         required: true
       - name: credentials
-        label: Degrees
+        label: Degrees (optional)
         type: string
       - name: position
         label: Role or position
@@ -87,7 +87,7 @@ components:
         type: text
         required: true
       - name: note
-        label: Key fact (shown under the bio)
+        label: Key fact (optional)
         type: text
       - name: photo
         label: Portrait
@@ -99,6 +99,7 @@ components:
         label: Part of the portrait to keep (advanced)
         description: 'Across and down, e.g. "50% 15%" keeps the head of a tall photo.'
         type: string
+        hidden: true
 
 content:
   - name: settings
@@ -113,15 +114,16 @@ content:
       - name: short_name
         label: Short name
         type: string
-        required: true
+        hidden: true
       - name: other_names
         label: Other names people search for
         type: string
         list: true
+        hidden: true
       - name: site_description
         label: Description of Ayana for search engines
         type: text
-        required: true
+        hidden: true
       - name: contact
         label: Contact details
         description: The enquiry form's mailer (public/contact.php) repeats the phone number and email address. If you change them, ask a developer to change it too, or the change will not go live.
@@ -135,7 +137,7 @@ content:
               name: country_code,
               label: Two-letter country code (search engines),
               type: string,
-              required: true,
+              hidden: true,
             }
           - { name: linkedin_text, label: LinkedIn link text, type: string, required: true }
           - { name: linkedin_link, label: LinkedIn page address, type: string, required: true }
@@ -162,6 +164,7 @@ content:
           - { name: menu_label, label: Name of the menu, type: string, required: true }
           - { name: open_menu_label, label: Menu button (closed), type: string, required: true }
           - { name: close_menu_label, label: Menu button (open), type: string, required: true }
+        hidden: true
       - name: footer
         label: Footer
         type: object
@@ -172,7 +175,7 @@ content:
               name: links_label,
               label: Name of the footer links (screen readers),
               type: string,
-              required: true,
+              hidden: true,
             }
           - {
               name: statement,
@@ -188,6 +191,7 @@ content:
           - { name: cropped, label: Cropped note, type: string, required: true }
           - { name: licence, label: Before the licence name, type: string, required: true }
           - { name: photo_to_come, label: Empty photo frame, type: string, required: true }
+        hidden: true
 
   - name: pages
     label: Pages
@@ -457,7 +461,7 @@ content:
         fields:
           - name: seo
             component: seo
-            description: Leave the search description empty to use the sentence at the top of the page.
+            hidden: true
           - name: hero
             label: Top of the page (also the home page's What we do section)
             type: object
@@ -467,6 +471,10 @@ content:
               - name: photo
                 component: photo
                 label: Photo
+              - name: photo_brief
+                label: What the photo should show (shown in an empty frame)
+                type: text
+                hidden: true
           - name: fields_of_practice
             label: Fields of practice
             type: object
@@ -491,6 +499,7 @@ content:
                 label: Words above each example link
                 description: Shown above every example link.
                 type: string
+                hidden: true
               - name: items
                 label: Services
                 type: object
@@ -500,22 +509,31 @@ content:
                     summary: '{title}'
                 fields:
                   - name: id
-                    label: Web address name ⚙️ Technical
-                    description: '**Technical:** set it once when adding a service: small letters and hyphens, e.g. *digital-solutions*, which makes the link /what-we-do/#digital-solutions. Changing it later breaks links to this service.'
+                    label: Web address name (made from the title)
                     type: string
-                    required: true
                     pattern:
                       { regex: '^[a-z0-9-]+$', message: 'Use small letters, numbers and hyphens only.' }
+                    hidden: true
                   - { name: title, label: Service, type: string, required: true }
                   - { name: summary, label: Summary, type: text, required: true }
+                  - name: example_story
+                    label: Related story (optional)
+                    description: Pick a news story to link to.
+                    type: reference
+                    options:
+                      collection: news
+                      search: title
+                      label: '{fields.title}'
                   - name: example_text
                     label: Example link text
                     description: Leave this and the address empty if there's no example.
                     type: string
+                    hidden: true
                   - name: example_link
                     label: Example link address ⚙️ Technical
                     description: "**Technical:** a page on this site, e.g. */news/ecews-25-years/* or */our-work/#ecews-locate-hiv*. The site doesn't check it, so open the live page after saving and check the link works."
                     type: string
+                    hidden: true
           - name: how_we_work
             label: How we work
             type: object
@@ -523,7 +541,7 @@ content:
               - { name: title, label: Heading, type: string, required: true }
               - name: text
                 label: Text
-                description: The numbers here repeat the home page's team figures (Home page → The team in figures). Change both together.
+                description: 'Its numbers repeat the home page figures: change both together.'
                 type: text
                 required: true
 
@@ -534,6 +552,7 @@ content:
         fields:
           - name: seo
             component: seo
+            hidden: true
           - name: hero
             label: Top of the page (also the home page's Selected engagements section)
             type: object
@@ -543,30 +562,35 @@ content:
               - name: photo
                 component: photo
                 label: Photo
-              - { name: mirror_photo, label: Show the photo mirrored at the top of this page, type: boolean }
+              - {
+                  name: mirror_photo,
+                  label: Show the photo mirrored at the top of this page,
+                  type: boolean,
+                  hidden: true,
+                }
               - {
                   name: photo_brief,
                   label: What the photo should show (shown in an empty frame),
                   type: text,
-                  required: true,
+                  hidden: true,
                 }
           - {
               name: jump_label,
               label: Name of the list of engagements (screen readers),
               type: string,
-              required: true,
+              hidden: true,
             }
           - name: featured
             label: Featured engagement
             type: object
             fields:
-              - { name: label, label: Small label, type: string, required: true }
+              - { name: label, label: Small label, type: string, hidden: true }
               - name: id
                 label: Web address name
                 description: Never change it once live.
                 type: string
-                required: true
                 pattern: { regex: '^[a-z0-9-]+$', message: 'Use small letters, numbers and hyphens only.' }
+                hidden: true
               - { name: organisation, label: Name, type: string, required: true }
               - { name: service, label: Service (shown in the home page list), type: string, required: true }
               - { name: summary, label: Summary, type: text, required: true }
@@ -580,13 +604,13 @@ content:
               - name: photo
                 component: photo
                 label: Photo (from this work only; no patients' faces)
-              - { name: photo_brief, label: What the photo should show, type: text, required: true }
+              - { name: photo_brief, label: What the photo should show, type: text, hidden: true }
           - name: other_engagements
             label: Other engagements
             type: object
             fields:
               - { name: title, label: Heading, type: string, required: true }
-              - { name: story_lead_in, label: Words above each story link, type: string }
+              - { name: story_lead_in, label: Words above each story link, type: string, hidden: true }
               - name: items
                 label: Engagements
                 type: object
@@ -599,15 +623,23 @@ content:
                     label: Web address name
                     description: Small letters and hyphens. Never change it once live.
                     type: string
-                    required: true
                     pattern:
                       { regex: '^[a-z0-9-]+$', message: 'Use small letters, numbers and hyphens only.' }
+                    hidden: true
                   - { name: organisation, label: Organisation, type: string, required: true }
                   - { name: place, label: Place, type: string, required: true }
                   - { name: service, label: Service, type: string, required: true }
                   - { name: description, label: Description, type: text, required: true }
-                  - { name: story_text, label: Story link text, type: string }
-                  - { name: story_link, label: Story link address, type: string }
+                  - name: story
+                    label: Related story (optional)
+                    description: Pick a news story to link to.
+                    type: reference
+                    options:
+                      collection: news
+                      search: title
+                      label: '{fields.title}'
+                  - { name: story_text, label: Story link text, type: string, hidden: true }
+                  - { name: story_link, label: Story link address, type: string, hidden: true }
 
       - name: people
         label: Our people page
@@ -616,6 +648,7 @@ content:
         fields:
           - name: seo
             component: seo
+            hidden: true
           - name: hero
             label: Top of the page
             type: object
@@ -626,11 +659,12 @@ content:
                 label: The three portraits beside the heading, by name
                 type: string
                 list: { min: 1, max: 3 }
+                hidden: true
           - {
               name: jump_label,
               label: Name of the section links (screen readers),
               type: string,
-              required: true,
+              hidden: true,
             }
           - name: team
             label: Our team
@@ -660,18 +694,19 @@ content:
         fields:
           - name: seo
             component: seo
-          - { name: label, label: Small label, type: string, required: true }
+            hidden: true
+          - { name: label, label: Small label, type: string, hidden: true }
           - { name: heading, label: Heading, type: string, required: true }
           - { name: intro, label: Introduction, type: text, required: true }
-          - { name: featured_label, label: Label of the large featured story, type: string, required: true }
-          - { name: list_heading, label: Heading of the list of stories, type: string, required: true }
+          - { name: featured_label, label: Label of the large featured story, type: string, hidden: true }
+          - { name: list_heading, label: Heading of the list of stories, type: string, hidden: true }
           - {
               name: filters_label,
               label: Name of the filter buttons (screen readers),
               type: string,
-              required: true,
+              hidden: true,
             }
-          - { name: filter_all, label: Filter button for all stories, type: string, required: true }
+          - { name: filter_all, label: Filter button for all stories, type: string, hidden: true }
           - name: filter_names
             label: Filter button names
             type: object
@@ -681,12 +716,13 @@ content:
               - { name: Engagement, label: Engagements, type: string, required: true }
               - { name: Perspective, label: Perspectives, type: string, required: true }
               - { name: Article, label: Articles, type: string, required: true }
-          - { name: filter_status_all, label: Read out when all stories show, type: string, required: true }
+            hidden: true
+          - { name: filter_status_all, label: Read out when all stories show, type: string, hidden: true }
           - name: filter_status_some
             label: Read out after choosing a filter
             description: '{count} becomes the number of stories, {filter} the filter name.'
             type: string
-            required: true
+            hidden: true
           - name: story
             label: Words on every story page
             type: object
@@ -722,6 +758,7 @@ content:
                 }
               - { name: more_stories_heading, label: More stories heading, type: string, required: true }
               - { name: all_news_button, label: All news button, type: string, required: true }
+            hidden: true
 
       - name: contact
         label: Contact page (and the contact sections)
@@ -730,6 +767,7 @@ content:
         fields:
           - name: seo
             component: seo
+            hidden: true
           - name: hero
             label: Top of the page (also the contact section on the home and About pages)
             type: object
@@ -739,23 +777,18 @@ content:
               - name: side_image
                 label: Logo symbol on the right
                 type: image
-                required: true
                 options:
                   path: media/brand
+                hidden: true
           - {
               name: section_label,
               label: Small label of the home and About contact sections,
               type: string,
-              required: true,
+              hidden: true,
             }
-          - {
-              name: form_button_text,
-              label: Button to the form (home and About),
-              type: string,
-              required: true,
-            }
-          - { name: phone_label, label: Phone label, type: string, required: true }
-          - { name: email_label, label: Email label, type: string, required: true }
+          - { name: form_button_text, label: Button to the form (home and About), type: string, hidden: true }
+          - { name: phone_label, label: Phone label, type: string, hidden: true }
+          - { name: email_label, label: Email label, type: string, hidden: true }
           - name: form
             label: Enquiry form
             description: The enquiry form's mailer (public/contact.php) repeats the topics and the messages. Changes to those need a developer, or they will not go live.
@@ -795,6 +828,7 @@ content:
                   - { name: email_wrong, label: Email not valid, type: string }
                   - { name: message_missing, label: Message missing, type: string }
                   - { name: message_too_short, label: Message too short, type: string }
+            hidden: true
           - { name: prefer_to_call, label: Note beside the form, type: string, required: true }
 
       - name: not_found
@@ -804,6 +838,7 @@ content:
         fields:
           - name: seo
             component: seo
+            hidden: true
           - { name: heading, label: Heading, type: string, required: true }
           - { name: home_link_text, label: Link to the home page, type: string, required: true }
 
@@ -829,7 +864,7 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - name: web_address
         label: Web address
-        description: '2 to 5 words, e.g. **ecews 25 years**, which gives the address /news/ecews-25-years/. Letters, numbers and spaces only. **Set it once:** changing it after the story is created does not move the story.'
+        description: "2 to 5 words, e.g. **world aids day 2026**. Set it once: it becomes the story's address."
         type: string
         required: true
         pattern:
@@ -843,36 +878,15 @@ content:
         type: string
         pattern:
           { regex: '^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$', message: 'Write the date like 2026-06 or 2026-06-15.' }
-      - name: order
-        label: Order number
-        description: Breaks ties between stories with the same date. Use the next free number (one higher than the highest so far).
-        type: number
-        required: true
-        options:
-          min: 1
       - name: type
         label: Kind of story
         type: select
         required: true
         options:
           values: [Milestone, Partnership, Engagement, Perspective, Article]
-      - { name: partner, label: Partner organisation, type: string }
-      - { name: place, label: Place (only as the story states it), type: string }
-      - name: summary
-        label: Short summary
-        description: For story lists and link previews. Leave empty to use the first paragraph.
-        type: text
-      - name: quote
-        label: Pulled quote
-        description: Copy it word for word from the story text, or the site will not go live.
-        type: text
-      - name: featured
-        label: Show as the featured story on the News page
-        description: Without one, the newest story is featured.
-        type: boolean
       - name: photos
         label: Photos (the first is the main photo)
-        description: Every story except an article needs at least one photo.
+        description: The first photo is the main one. Articles can have none.
         type: object
         list: true
         fields:
@@ -891,6 +905,27 @@ content:
       - name: body
         label: Story text
         type: rich-text
+      - name: summary
+        label: Short summary (optional)
+        description: Leave empty to use the first paragraph.
+        type: text
+      - name: quote
+        label: Highlighted quote (optional)
+        description: Copy and paste one sentence from the story text. It appears large beside the story.
+        type: text
+      - { name: partner, label: Partner organisation (optional), type: string }
+      - { name: place, label: Place (optional), type: string }
+      - name: featured
+        label: Show at the top of the News page
+        description: Tick only one story.
+        type: boolean
+      - name: order
+        label: Order number
+        description: Breaks ties between stories with the same date. Use the next free number (one higher than the highest so far).
+        type: number
+        options:
+          min: 1
+        hidden: true
       - name: figures
         label: Headline figures (optional)
         description: e.g. "2 days" / "interactive learning".
@@ -899,20 +934,25 @@ content:
         fields:
           - { name: value, label: Figure, type: string, required: true }
           - { name: label, label: What it counts, type: string, required: true }
+        hidden: true
       - name: body_photos
         label: Photos in the story text (advanced)
         description: Which extra photos go between paragraphs. Leave empty for all.
         type: select
         options:
           values: [all, portrait, landscape, none]
+        hidden: true
       - name: opening_without_photos
         label: Keep the opening paragraphs free of photos (advanced)
         type: boolean
+        hidden: true
       - name: first_body_photo_after_block
         label: Put the first photo after this paragraph number (advanced)
         type: number
         options:
           min: 1
+        hidden: true
       - name: uncropped_cover
         label: Show the whole main photo in story lists, uncropped (posters)
         type: boolean
+        hidden: true

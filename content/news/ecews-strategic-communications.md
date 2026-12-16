@@ -1,19 +1,10 @@
 ---
 title: 'Strengthening Strategic Communications at ECEWS'
 web_address: ecews-strategic-communications
-# 1 = most recent. Sent by Ayana on 5 Dec 2026; text replaced with Ayana's revised document on 6 Dec 2026
-# (Our Approach to Strategic Communications Training); the title stays as before (owner's choice).
-# Text replaced again on 7 Dec 2026 with Ayana's fuller version (opening paragraph and key results added
-# before the approach section), word for word; title, photos and quote unchanged.
-# The photos are from Ayana's strategic communications training with ECEWS.
 order: 1
-# Story type, shown in the details line and used by the news page filters.
 type: Engagement
 partner: 'ECEWS'
-# No place: the story doesn't state one.
-# Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'The result is strategic communications training that is tailored, practical and grounded in organisational reality'
-# Count top-level content blocks through the first paragraph under “Our Approach”.
 first_body_photo_after_block: 5
 body_photos: landscape
 date: '2025-12'
@@ -34,7 +25,6 @@ photos:
     alt_text: 'Workshop participants review printed materials and a laptop in a small group.'
   - file: ../../media/news/ecews-strategic-communications/small-group-exercise.jpg
     alt_text: 'Workshop participants sit in a circle and discuss a group exercise.'
-  # Added 10 Dec 2026 at the owner's request (tall, so it shows in the photo strip at the end).
   - file: ../../media/news/ecews-strategic-communications/participants-reading-reviews.jpg
     alt_text: 'Two workshop participants wearing ECEWS lanyards read from printed sheets beside a slide on reviewing ECEWS stories.'
 ---

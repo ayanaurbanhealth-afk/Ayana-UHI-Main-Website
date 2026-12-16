@@ -48,3 +48,185 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - **Example links:** `example_lead_in` is shown above each service's example link; use Ayana's exact words, leave empty until supplied. `example_text` / `example_link` are an optional link to an example of the work.
 - **Service ids:** `id` is the service's web address name (`/what-we-do/#id`). Never change it once live.
 - **How we work:** the sentence repeats the home page's team figures. The button under it is the menu button from `content/settings.yml` ("Partner with us").
+
+## Our work page (`content/pages/our-work.yml`)
+
+- Our work page (/our-work/), in the order visitors see it. The heading, photo and engagements are also the "Selected engagements" section of the home page.
+- `seo.title`: Browser tab: "<title> | <site name>". The search-engine description is the featured summary.
+- `hero.text`: Optional introduction under the heading. Use Ayana's exact words.
+- `hero.photo`: Owner's choice (10 Dec 2026, replacing the ambulance photo): also shown whole (3:2) and large on the home page. Ask Ayana for the place, date and consent.
+- `hero.mirror_photo`: Show the photo mirrored at the top of this page, so the health worker is in the clear part.
+- `hero.photo_brief`: What the photo should show. Shown in an empty frame on the home page if the photo is removed.
+- `jump_label`: Read by screen readers for the list of engagements beside the featured one.
+- `featured.id`: The engagement's web address name (/our-work/#id). Never change it once live.
+- `featured.service`: Shown under the name in the home page's list.
+- `featured.photo_brief`: Only a photo from the LOCATE HIV work itself. Never show patients' faces. Without a photo, nothing shows here.
+- `other_engagements.story_lead_in`: Optional words shown above each story link. Use Ayana's exact words; leave empty until supplied.
+- `other_engagements.items.id` (item "ecews"): id: the engagement's web address name (/our-work/#id). Never change it once live. story_text / story_link: optional link to the news story about it.
+- `other_engagements.items.id` (item "entre-nous-connect"): Added 13 Dec 2026, write-up and location word for word as sent by the client. Name spelled "Entre-Nous Connect" as everywhere else on the site (owner's choice, 15 Dec 2026).
+- `other_engagements.items.id` (item "clap"): Added 13 Dec 2026, write-up and location word for word as sent by the client. Name as in the CLAP logo and the partner strip ("Project"; the write-up said "Program"), owner's choice.
+- The button at the end of the page is the menu button from content/settings.yml.
+
+## Our people page (`content/pages/people.yml`)
+
+- Our people page (/people/), in the order visitors see it. The team and the Board of Trustees are also shown on the home page (portraits) and the About page (Governance). Each person: name, credentials (optional), position, bio (a blank line starts a new paragraph), note (optional, one key fact), photo (optional; without one, the person's initials show) and photo_position (which part of a tall photo to keep, as "across% down%": 50% 15% keeps the head). A person's link (/people/#team-dr-… or #board-…) is made from their name: renaming a person changes it. Board source: Ayana's "Board of Trustees List" document, December 2026. Owner request, 7 Dec 2026: each trustee follows the team's format, a one-line bio and a short note, condensed from their full bio (only facts it states). The full bios are kept outside the site (AyanaUrban/content/source/board-bios-full-v1-7dec.txt). Trustees are in the document's order. Which photo belongs to which trustee still needs Ayana's confirmation for Ifesi, Eyo and Ndulue.
+- `seo.title`: Browser tab: "<title> | <site name>".
+- `hero.portraits`: The three portraits beside the heading, left to right, by name (from the lists below).
+- `jump_label`: Read by screen readers for the links to the sections below.
+- `team.members.photo`: Also a trustee (confirmed by the owner, 5 Dec 2026): same photo.
+- `team.members.name` (item "Mr. Dino Nsima"): Added 5 Dec 2026. Part of the management team. Bio and note summarised from his own profile.
+- `team.members.photo`: Photo supplied by the owner, 7 Dec 2026.
+- `team.members.name` (item "Ms. Favour Onyeche Adams"): Added 7 Dec 2026. Bio and note word for word as supplied by the owner (second version, same day).
+- `team.members.photo`: Photo supplied by the owner, 10 Dec 2026.
+- `board.intro`: Also the Governance text on the home page and the About page.
+- `board.members.photo`: Cropped to a head-and-shoulders portrait (owner, 10 Dec 2026).
+
+## Contact page (`content/pages/contact.yml`)
+
+- Contact page (/contact/), in the order visitors see it. The heading, text, label and button below are also the contact section at the end of the home page and the About page.
+- `seo.title`: Browser tab: "<title> | <site name>".
+- `hero.heading`: Owner request, 7 Dec 2026: every contact section uses the exact same heading and text.
+- `hero.side_image`: Ayana's logo symbol, on the right of the heading on wide screens (the official mark sent on 4 Dec 2026).
+- `section_label`: The small label above the heading in the home and About contact sections.
+- `form_button_text`: The button in the home and About contact sections (it opens this page).
+- `phone_label`: Labels beside the phone number and email address.
+- `form.topics`: The choices in the "What do you need help with?" list. The code is what the email to Ayana shows; public/contact.php repeats these, so a developer must change it too.
+- `form.optional_text`: Added after the label of a field people may leave empty.
+- `form.spam_trap_label`: A hidden field that only spam robots fill in.
+- `form.messages`: Messages the form shows. public/contact.php repeats the sent, failed and field messages (word for word): change them only together with a developer.
+- `form.messages.several_problems`: {count} becomes the number of answers.
+- `prefer_to_call`: The note beside the form, above the email address, phone number and city.
+
+## News page words (`content/pages/news.yml`)
+
+- The News and articles page (/news/) and the fixed words on every story page. The stories themselves are in content/news/, one file each. Heading and introduction: Ayana's own words (Stories of Change, Dec 2026).
+- `seo.title`: Browser tab: "<title> | <site name>".
+- `label`: Top of the News and articles page.
+- `featured_label`: The large story at the top of the page.
+- `list_heading`: The list of all stories and its filter buttons (the buttons need JavaScript).
+- `filter_names`: The name of each kind of story on its filter button. The kinds themselves are fixed.
+- `filter_status_all`: Read out by screen readers after a filter is chosen. {count} becomes the number of stories, {filter} the filter's name in small letters.
+- `story`: Words on every story page.
+- `story.view_photo_label`: {number}, {total} and {description} are filled in for each photo.
+
+## Page not found (`content/pages/not-found.yml`)
+
+- The "Page not found" page, shown when an address doesn't exist (kept out of search results). Wording proposed 13 Dec 2026, minimal and awaiting Ayana's OK. The links under the heading are "Home" and then the menu from content/settings.yml.
+- `seo.title`: Browser tab: "<title> | <site name>".
+
+## Site settings (`content/settings.yml`)
+
+- Site-wide settings, used on every page: the organisation's name and contact details, the menu, the header and the footer.
+- `site_name`: The organisation's full name: header logo, footer, browser tabs ("About | …") and search engines.
+- `short_name`: The short name search engines also know Ayana by.
+- `other_names`: Other names people search for. Search engines read them from the home page. (Confirmed by the owner, 14 Dec 2026.)
+- `site_description`: One-sentence description of Ayana: the home page's search-engine description, and the organisation description search engines read on every page.
+- `contact.phone`: Changing the phone number or email address? public/contact.php (the enquiry form's mailer) repeats them: a developer must change it too, or the site's checks stop the change going live.
+- `contact.city`: Office address (footer, Contact page, search engines). Ayana is described as working from "Nigeria", not only the city: international readers may not know Abuja.
+- `contact.country_code`: Two-letter country code for search engines.
+- `menu`: The menu at the top of every page and in the footer. Change the text only: a page's address (link) must never change once it is live.
+- `menu_button`: The button at the end of the menu.
+- `header`: Words in the header that only screen readers and keyboard users meet.
+- `footer.links_label`: Read by screen readers for the footer's list of links.
+- `footer.statement`: Follows "© <year> <site name>." on the last line.
+- `photo_labels`: Words added under photos that show a caption, and in empty photo frames.
+
+## News stories (`content/news/`)
+
+Notes that sat in each story's details (front matter).
+
+### advancing-nutrition-in-nigeria
+
+- `title`: Title changed 11 Dec 2026 at the client's request (Dr Ndulue); the page address stays the same.
+
+### amplifying-local-voices
+
+- `title`: Sent by the owner on 15 Dec 2026 as "Communicating stories of impact- Entre Nous Connect Nov 2019.docx"; text word for word, with two owner corrections: "November 2029" → November 2019 (the file name's date), and the name spelled "Entre-Nous Connect" as everywhere else on the site (the document had "EntreNous Connect"). The document's opening line "Yaoundé, Cameroon | November 2019" is the place and date below. Photo 1 is the cover, as the document asks. Photos by Fahrenheit Pictures (marked).
+- `type`: Story type, shown in the details line and used by the news page filters.
+
+### beyond-capacity-building
+
+- `order`: 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured). From Ayana's document "Leading for Growth- NGO Executive story" (Blog 2), word for word.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+
+### beyond-the-16-days
+
+- `title`: Sent by the owner on 13 Dec 2026 as "Beyond the 16 Days - GBV NN.docx"; text word for word. The summary is the document's "Suggested website excerpt". No exact publishing day was given, so the date is the month of the 2026 16 Days of Activism.
+
+### building-healthy-cities
+
+- `order`: 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `place`: Only what the story itself says.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+
+### ecews-25-years
+
+- `order`: 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `place`: Only what the story itself says.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+
+### ecews-strategic-communications
+
+- `order`: 1 = most recent. Sent by Ayana on 5 Dec 2026; text replaced with Ayana's revised document on 6 Dec 2026 (Our Approach to Strategic Communications Training); the title stays as before (owner's choice). Text replaced again on 7 Dec 2026 with Ayana's fuller version (opening paragraph and key results added before the approach section), word for word; title, photos and quote unchanged. The photos are from Ayana's strategic communications training with ECEWS.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `quote`: No place: the story doesn't state one. Pulled quote: a sentence (or part of one) copied word for word from the story below.
+- `first_body_photo_after_block`: Count top-level content blocks through the first paragraph under “Our Approach”.
+- `photos.file` (item "../../media/news/ecews-strategic-communications/participants-reading-reviews.jpg"): Added 10 Dec 2026 at the owner's request (tall, so it shows in the photo strip at the end).
+
+### leading-for-growth
+
+- `order`: 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured). From Ayana's document "Leading for Growth- NGO Executive story" (Blog 1), word for word.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+
+### nm-house-growing-local-leaders
+
+- `photos.file` (item "../../media/news/nm-house-growing-local-leaders/fellowship-event.png"): Cover chosen by the owner, 11 Dec 2026: the fellowship event photo (original file).
+
+### nm-house-partnership-cameroon
+
+- `order`: 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `place`: Only what the story itself says.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+
+### renewable-energy-and-health
+
+- `order`: 1 = most recent. Sent by Ayana on 5 Dec 2026 with the ECEWS communications story; no date given.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `place`: Only what the story itself says.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+- `photos`: Text word for word from Ayana's document, except one typo fixed for Ayana to confirm: "accelerate hee renewable energy transition" is written as "accelerate her renewable energy transition".
+
+### responding-locally-to-global-health-threats
+
+- `order`: 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured).
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `place`: Only what the story itself says.
+- `summary`: The story's subtitle, word for word: used as its summary (featured panel and link previews).
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+
+### ta-connect-five-years
+
+- `order`: 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
+- `featured`: Featured at the top of the news page (owner's choice, 5 Dec 2026).
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `place`: Only what the story itself says.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
+
+### taking-african-health-innovation-global-stage
+
+- `order`: 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured).
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `summary`: The story's subtitle, word for word: used as its summary (featured panel and link previews).
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below. Ayana's suggested pull quote ("Strong organisations are built not only by the opportunities they win…") is not in the story text, so this is the closest sentence from the story itself.
+
+### waste-is-a-public-health-challenge
+
+- `order`: 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
+- `type`: Story type, shown in the details line and used by the news page filters.
+- `place`: Only what the story itself says.
+- `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.

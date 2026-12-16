@@ -1,36 +1,21 @@
-# Site-wide settings, used on every page: the organisation's name and contact details, the menu,
-# the header and the footer.
 
-# The organisation's full name: header logo, footer, browser tabs ("About | …") and search engines.
 site_name: Ayana Urban Health Initiative
-# The short name search engines also know Ayana by.
 short_name: Ayana UHI
-# Other names people search for. Search engines read them from the home page.
-# (Confirmed by the owner, 14 Dec 2026.)
 other_names:
   - Ayana Urban Health
   - Ayana Urban
   - Ayana
-# One-sentence description of Ayana: the home page's search-engine description, and the
-# organisation description search engines read on every page.
 site_description: Ayana Urban Health Initiative is a non-profit public health consultancy based in Nigeria. We help governments, donors and local organisations design, fund, run and evaluate health programmes across Africa.
 
 contact:
-  # Changing the phone number or email address? public/contact.php (the enquiry form's mailer)
-  # repeats them: a developer must change it too, or the site's checks stop the change going live.
   phone: '+234 807 709 9652'
   email: info@ayanaurbanhealth.com
-  # Office address (footer, Contact page, search engines). Ayana is described as working from
-  # "Nigeria", not only the city: international readers may not know Abuja.
   city: Abuja
   country: Nigeria
-  # Two-letter country code for search engines.
   country_code: NG
   linkedin_text: LinkedIn
   linkedin_link: https://ng.linkedin.com/in/ayana-urban-health-initiative-47a0931a1
 
-# The menu at the top of every page and in the footer. Change the text only: a page's address
-# (link) must never change once it is live.
 menu:
   - text: About us
     link: /about/
@@ -43,12 +28,10 @@ menu:
   - text: News and articles
     link: /news/
 
-# The button at the end of the menu.
 menu_button:
   text: Partner with us
   link: /contact/
 
-# Words in the header that only screen readers and keyboard users meet.
 header:
   skip_link_text: Skip to content
   logo_link_label: Ayana Urban Health Initiative, home
@@ -59,12 +42,9 @@ header:
 footer:
   contact_heading: Contact
   links_heading: On this site
-  # Read by screen readers for the footer's list of links.
   links_label: Footer
-  # Follows "© <year> <site name>." on the last line.
   statement: Non-profit public health consultancy, Abuja, Nigeria.
 
-# Words added under photos that show a caption, and in empty photo frames.
 photo_labels:
   photo_by: Photograph by
   cropped: Cropped from the original.

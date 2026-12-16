@@ -218,9 +218,9 @@ Build new UI from these before writing anything new. Read the comment at the top
 ## 10. News stories
 
 - One Markdown file per story in `content/news/`; rules in the `news` collection in `src/content.config.ts`; staff guidance in CONTENT_GUIDE.md.
-- Front matter: `title`, `web_address`, `date` (`'YYYY-MM'` or `'YYYY-MM-DD'`, quoted), `order` (unique number that breaks ties: use the next free one), `type` (`Milestone`, `Partnership`, `Engagement`, `Perspective`, `Article`), optional `partner`, `place`, `summary`, `quote`, `featured`, `figures`, `photos` (photo 1 is the cover; each with `file`, `alt_text`, optional `caption`), and the photo-placement options `body_photos`, `opening_without_photos`, `first_body_photo_after_block`, `uncropped_cover`.
+- Front matter: `title`, `web_address`, `date` (`'YYYY-MM'` or `'YYYY-MM-DD'`, quoted), optional `order` (breaks ties between stories with the same date; hidden in Pages CMS, so new stories have none: then the title decides), `type` (`Milestone`, `Partnership`, `Engagement`, `Perspective`, `Article`), optional `partner`, `place`, `summary`, `quote`, `featured`, `figures`, `photos` (photo 1 is the cover; each with `file`, `alt_text`, optional `caption`), and the photo-placement options `body_photos`, `opening_without_photos`, `first_body_photo_after_block`, `uncropped_cover`.
 - **The file name comes from `web_address`.** In Pages CMS staff type a few words in "Web address"; Pages CMS makes the file name from them when the story is created (`filename: '{fields.web_address}.md'`, lower case, hyphens, `.md` added). The site doesn't read `web_address` and the file is never renamed afterwards, so changing the field later moves nothing. A story added by hand needs `web_address` set to its file name (without `.md`), or Pages CMS won't let staff save it.
-- **The pulled `quote` must appear word for word in the story text.** `newsQuote()` in `src/lib/news.ts` stops the build otherwise.
+- **The pulled `quote` must appear word for word in the story text.** `newsQuote()` in `src/lib/news.ts` leaves it out with a build warning otherwise (it used to stop the build, which blocked everyone's edits).
 - Every type except `Article` needs at least one photo (schema rule).
 - Sorting, dates, summaries and photo placement are in `src/lib/news.ts`. Story pages are built by `src/pages/news/[slug].astro`; the address is the file name.
 - When a story belongs to an engagement on Our work, link it from that engagement in `our-work.yml` (`story_text` = the story's exact title, `story_link` = `/news/<address>/`).
@@ -261,7 +261,7 @@ Build new UI from these before writing anything new. Read the comment at the top
 
 **Add a story:** a new file in `content/news/` (copy an existing one and set `web_address` to the new file name), photos in `media/news/<address>/`. See section 10.
 
-**Add a person, partner or engagement:** a new list item in `people.yml`, `home.yml` (`partners`) or `our-work.yml` (`other_engagements`). Engagements and services need a unique, permanent `id`.
+**Add a person, partner or engagement:** a new list item in `people.yml`, `home.yml` (`partners`) or `our-work.yml` (`other_engagements`). Engagements and services have an optional `id` (their web address name, `#id`): without one it is made from the organisation or title (`slugify()` in `src/lib/slug.ts`, applied in the schema). Never change an existing `id`. Their link to a news story is `story` / `example_story` (a story picked in Pages CMS, resolved by `relatedLink()` in `src/lib/news.ts`), or the older typed `story_text` + `story_link` / `example_text` + `example_link`.
 
 **Add an icon:** add it to `src/components/ui/icons.ts`; if staff may choose it on the About page, add it to the icon `values` in `.pages.yml`. Only icons DESIGN.md allows.
 
@@ -298,7 +298,9 @@ Staff edit the site at **app.pagescms.org** (the hosted Pages CMS), signing in w
 - **Plain labels and help text.** Every field a non-technical editor might hesitate over gets a `description` (inline Markdown works: `**bold**`).
 - **The "⚙️ Technical" tag** marks fields that affect search results, layout or matching (search title and description, the gold headline part, photo crop position and hide caption, logo background, icons, portrait names). Add ` ⚙️ Technical` to the `label` and start the `description` with `'**Technical:** <what it changes>. Check with a developer before changing it.'`. Everyday text stays untagged.
 - **Lock what staff must not change** with `readonly: true`: page addresses, button links, ids, form topics. Say in the `description` who can change it.
-- **Hide what staff don't need** by leaving it out of the form. `settings.content.merge: true` keeps the value in the file when staff save.
+- **Editors see only the words and photos visitors read.** Screen-reader words, search boxes, ids, photo briefs and layout settings get `hidden: true`: the field stays in the form's settings (so developers can see it) and its value stays in the file. Remove `required` from a hidden field, or new list items can't be saved. `settings.content.merge: true` also keeps values of fields not in the form at all.
+- **Let editors pick, not type**, wherever a value must match something else: a `reference` field to the `news` collection for related stories (it stores the story's path, e.g. `content/news/ecews-25-years.md`).
+- **Help text is one short line** in plain words. If a field needs more explaining, it probably belongs to a developer: hide it.
 - **Shared parts** are `components` at the top (`seo`, `photo`, `person`): change them once for every page. The home page has its own search and photo fields (its title is the full title; its photo is a stand-in).
 - **Collections:** news stories are the only collection; the file name comes from `web_address` (section 10). Everything else is one form per file.
 

@@ -1,37 +1,26 @@
-# The News and articles page (/news/) and the fixed words on every story page. The stories
-# themselves are in content/news/, one file each.
-# Heading and introduction: Ayana's own words (Stories of Change, Dec 2026).
 
 seo:
-  # Browser tab: "<title> | <site name>".
   title: News and articles
   description: 'News from Ayana Urban Health Initiative: partnerships, events and ideas for healthier cities and communities across Africa.'
 
-# Top of the News and articles page.
 label: News and articles
 heading: News stories that inspire change
 intro: Explore stories of people, partnerships and locally driven solutions transforming health across Nigeria and Africa. From locally led solutions to stronger health systems, our stories share how collaboration, evidence and practical innovations are helping communities thrive-building a healthier, more resilient future.
 
-# The large story at the top of the page.
 featured_label: Featured story
 
-# The list of all stories and its filter buttons (the buttons need JavaScript).
 list_heading: All stories
 filters_label: Show stories of one type
 filter_all: All
-# The name of each kind of story on its filter button. The kinds themselves are fixed.
 filter_names:
   Milestone: Milestones
   Partnership: Partnerships
   Engagement: Engagements
   Perspective: Perspectives
   Article: Articles
-# Read out by screen readers after a filter is chosen. {count} becomes the number of stories,
-# {filter} the filter's name in small letters.
 filter_status_all: Showing all stories.
 filter_status_some: 'Showing {count} {filter}.'
 
-# Words on every story page.
 story:
   back_link_text: All news
   at_a_glance: At a glance
@@ -40,7 +29,6 @@ story:
   glance_place: Place
   glance_date: Date
   photos_heading: Photos
-  # {number}, {total} and {description} are filled in for each photo.
   view_photo_label: 'View photo {number} of {total} full screen: {description}'
   previous_photos_label: Previous photos
   next_photos_label: Next photos

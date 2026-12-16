@@ -1,33 +1,16 @@
-# Our people page (/people/), in the order visitors see it. The team and the Board of Trustees are
-# also shown on the home page (portraits) and the About page (Governance).
-#
-# Each person: name, credentials (optional), position, bio (a blank line starts a new paragraph),
-# note (optional, one key fact), photo (optional; without one, the person's initials show) and
-# photo_position (which part of a tall photo to keep, as "across% down%": 50% 15% keeps the head).
-# A person's link (/people/#team-dr-… or #board-…) is made from their name: renaming a person
-# changes it.
-#
-# Board source: Ayana's "Board of Trustees List" document, December 2026. Owner request, 7 Dec
-# 2026: each trustee follows the team's format, a one-line bio and a short note, condensed from
-# their full bio (only facts it states). The full bios are kept outside the site
-# (AyanaUrban/content/source/board-bios-full-v1-7dec.txt). Trustees are in the document's order.
-# Which photo belongs to which trustee still needs Ayana's confirmation for Ifesi, Eyo and Ndulue.
 
 seo:
-  # Browser tab: "<title> | <site name>".
   title: Our people
   description: 'The team and Board of Trustees of Ayana Urban Health Initiative: public health, research and development specialists working across Africa.'
 
 hero:
   heading: The people behind Ayana
   text: Our core team is lean and agile. For each engagement, we bring together senior consultants and a trusted network of researchers, programme managers and development practitioners.
-  # The three portraits beside the heading, left to right, by name (from the lists below).
   portraits:
     - Dr. Kenechukwu Michael Dibor
     - Dr. Nwokedi Austin Ndulue
     - Ms. Chioma Nwuba
 
-# Read by screen readers for the links to the sections below.
 jump_label: On this page
 
 team:
@@ -38,10 +21,8 @@ team:
       position: Founding Partner
       bio: International development and public health leader with more than 20 years managing complex donor-funded programmes across Africa.
       note: Has led multi-million-dollar initiatives funded by USAID, CDC and PEPFAR.
-      # Also a trustee (confirmed by the owner, 5 Dec 2026): same photo.
       photo: ../../media/people/nwokedi-austin-ndulue.png
       photo_position: 50% 25%
-    # Added 5 Dec 2026. Part of the management team. Bio and note summarised from his own profile.
     - name: Mr. Dino Nsima
       position: Strategic Information and Business Insight Consultant
       bio: Monitoring, evaluation, research and learning professional with over a decade of experience across public health, humanitarian response, education and governance.
@@ -53,7 +34,6 @@ team:
       position: Programme Consultant
       bio: Medical doctor and health economist with more than 20 years managing programmes and partnerships with government, donors, civil society and the private sector.
       note: Trained as both a medical doctor and a health economist.
-      # Photo supplied by the owner, 7 Dec 2026.
       photo: ../../media/people/kenechukwu-michael-dibor.jpg
       photo_position: 50% 15%
     - name: Mr. Faruk Suleiman
@@ -63,19 +43,16 @@ team:
       note: Spent over a decade as an Acquisition and Assistance Specialist with the USAID Nigeria Mission.
       photo: ../../media/people/faruk-suleiman.jpg
       photo_position: 50% 15%
-    # Added 7 Dec 2026. Bio and note word for word as supplied by the owner (second version, same day).
     - name: Ms. Favour Onyeche Adams
       credentials: MBA, DPro
       position: Gender Equality and Social Inclusion (GESI) Consultant
       bio: Gender equality, GBV prevention and response, safeguarding, SRHR and health systems strengthening Specialist.
       note: Brings over 15 years experience working with governments, donors and civil society to strengthen inclusive, evidence-informed health programmes.
-      # Photo supplied by the owner, 10 Dec 2026.
       photo: ../../media/people/favour-onyeche-adams.jpg
       photo_position: 50% 15%
 
 board:
   title: Board of Trustees
-  # Also the Governance text on the home page and the About page.
   intro: Ayana UHI is governed by a Board of Trustees of senior leaders from global health, research, development and healthcare institutions. The board provides strategic oversight, accountability and technical guidance.
   members:
     - name: Dr. Olawale Salami
@@ -111,7 +88,6 @@ board:
       position: Chief Executive Officer, ECEWS
       bio: Over 20 years of experience leading and managing high-impact projects in health, education and economic empowerment.
       note: Holds an MBA in leadership from the University of Liverpool and is an experienced grants management specialist.
-      # Cropped to a head-and-shoulders portrait (owner, 10 Dec 2026).
       photo: ../../media/people/andy-eyo.png
       photo_position: 50% 25%
     - name: Dr. Nwokedi Austin Ndulue

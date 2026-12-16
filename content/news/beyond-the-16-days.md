@@ -1,7 +1,4 @@
 ---
-# Sent by the owner on 13 Dec 2026 as "Beyond the 16 Days - GBV NN.docx"; text word for word. The
-# summary is the document's "Suggested website excerpt". No exact publishing day was given, so the
-# date is the month of the 2026 16 Days of Activism.
 title: 'Breaking the Silence: Why Ending Gender-Based Violence in Nigeria Requires More Than Awareness'
 web_address: beyond-the-16-days
 date: '2026-12'

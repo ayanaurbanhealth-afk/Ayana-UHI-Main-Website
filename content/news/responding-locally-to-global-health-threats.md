@@ -1,16 +1,11 @@
 ---
 title: 'Responding Locally to Global Health Threats'
 web_address: responding-locally-to-global-health-threats
-# 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured).
 order: 9
-# Story type, shown in the details line and used by the news page filters.
 type: Perspective
 partner: 'ShareYourself'
-# Only what the story itself says.
 place: 'Nigeria'
-# The story's subtitle, word for word: used as its summary (featured panel and link previews).
 summary: 'Lessons from Ayana UHI’s COVID-19 Community Response'
-# Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'global health threats may cross borders, but effective preparedness and response must reach the communities where people live and where health systems meet everyday realities.'
 date: '2020-04'
 photos:

@@ -14,7 +14,7 @@ Both change the same files, so use whichever you prefer.
 1. **Every photo needs a description.** Describe what the photo shows in one sentence, for people who can't see it. The website won't publish a photo without one.
 2. **Use Ayana's own words.** Type or paste the text exactly as Ayana approved it.
 3. **Never change a page's address.** Addresses are things like `/about/` or `/news/ecews-25-years/`. Other websites and search engines link to them. The forms lock the menu addresses for you.
-4. **A pulled quote must be copied word for word** from the story's text. If it isn't, the website won't publish the story.
+4. **A highlighted quote must be copied word for word** from the story's text. If it isn't, the quote simply doesn't show.
 
 ## What happens after you save
 
@@ -84,19 +84,25 @@ Use a clear photo at least 1600 pixels wide (portraits: at least 600 pixels wide
    - **Title**.
    - **Web address**: 2 to 5 words, like `world aids day 2026`. It becomes the story's address, `/news/world-aids-day-2026/`: Pages CMS turns the words into lower case with hyphens. Set it once: changing it after the story is created does not move the story.
    - **Date**: year and month like `2026-06`, or with the day like `2026-06-15`.
-   - **Order number**: one higher than the highest number used so far (look at the other stories).
    - **Kind of story**: Milestone, Partnership, Engagement, Perspective or Article.
    - **Partner organisation** and **Place** (only if the story mentions them).
    - **Photos**: add each photo with its description. The first photo is the main one. Every story except an article needs at least one photo.
    - **Story text**: paste the text. Use the toolbar for headings, bold text and lists.
-   - **Short summary** and **Pulled quote** are optional.
+   - **Short summary** and **Highlighted quote** are optional. Stories are listed newest first by date.
 4. Press **Save**. The story appears on the News page, the home page and in search engines' list of pages within 3 to 5 minutes.
 
 ### Adding or changing a person
 
 Open **Pages → Our people page**. Under **Our team** or **Board of Trustees**, open a person to change them, or press **Add** at the end of the list to add someone. Leave a blank line in the **Bio** to start a new paragraph. Without a portrait, the person's initials show.
 
-The people shown on the home page and at the top of the Our people page are listed by name (**Portraits shown, by name**). Write names exactly as they appear in the lists.
+The people shown on the home page are listed by name (**Home page → Our people section → Portraits shown, by name**). Write names exactly as they appear in the lists; a name that doesn't match is left out.
+
+### Adding a project or a service
+
+- **A project:** open **Pages → Our work page**, go to **Other engagements → Engagements** and press **Add**. Fill in the organisation, place, service and description. To link it to a news story, pick the story under **Related story**.
+- **A service:** open **Pages → What we do page**, go to **Services** and press **Add**. Fill in the service and its summary, and pick a **Related story** if there is one.
+
+The website makes each new project's and service's web address from its name.
 
 ## Editing the files directly (on GitHub)
 
@@ -108,8 +114,6 @@ The people shown on the home page and at the top of the Our people page are list
    hero:
      heading: About Ayana
    ```
-
-   Lines starting with `#` are notes for editors. They don't show on the website.
 
 4. If your text contains a colon followed by a space (`: `), put the whole text in single quotes: `title: 'Amplifying Local Voices: Ayana UHI Partners…'`. To write an apostrophe inside single quotes, type it twice (`''`).
 5. Click **Commit changes**. The change goes live in 3 to 5 minutes, after the automatic checks.

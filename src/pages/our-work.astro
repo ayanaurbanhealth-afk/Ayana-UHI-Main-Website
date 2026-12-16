@@ -7,6 +7,7 @@ import Icon from '../components/ui/Icon.astro';
 import TextLink from '../components/ui/TextLink.astro';
 import Layout from '../layouts/Layout.astro';
 import { getPage, getSettings } from '../lib/content';
+import { relatedLink } from '../lib/news';
 import { pageTitle } from '../lib/page-title';
 
 // Content: content/pages/our-work.yml. The button at the end is the menu button
@@ -15,6 +16,9 @@ const page = await getPage('ourWorkPage');
 const { site_name, menu_button } = await getSettings();
 const { featured, other_engagements: others } = page;
 const items = others.items;
+const storyLinks = await Promise.all(
+  items.map((entry) => relatedLink(entry.story, entry.story_text, entry.story_link)),
+);
 const entries = [featured, ...items];
 
 // Every block hangs from column 4, with its name (an h2 set as a label) in the margin.
@@ -94,7 +98,7 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
           {others.title}
         </h2>
         <div class="min-w-0 border-t border-ink lg:col-span-9">
-          {items.map((entry) => (
+          {items.map((entry, index) => (
             <article
               id={entry.id}
               tabindex="-1"
@@ -107,19 +111,19 @@ const nameClass = 'label border-t-2 border-ink pt-3 text-ink-soft';
               </h3>
               <p class="mt-4 font-semibold">{entry.service}</p>
               <p class="mt-2 max-w-measure text-ink-soft">{entry.description}</p>
-              {entry.story_link && others.story_lead_in && (
+              {storyLinks[index] && others.story_lead_in && (
                 <span class="mt-4 block label text-ink-soft">{others.story_lead_in}</span>
               )}
-              {entry.story_link && (
+              {storyLinks[index] && (
                 <TextLink
-                  href={entry.story_link}
+                  href={storyLinks[index].href}
                   inSentence
                   class:list={[
                     others.story_lead_in ? 'mt-1' : 'mt-4',
                     'block w-fit py-3 text-small font-semibold',
                   ]}
                 >
-                  {entry.story_text}
+                  {storyLinks[index].text}
                   <Icon name="arrowRight" size={16} class="ml-2 inline align-middle" />
                 </TextLink>
               )}

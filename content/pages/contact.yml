@@ -1,24 +1,15 @@
-# Contact page (/contact/), in the order visitors see it. The heading, text, label and button
-# below are also the contact section at the end of the home page and the About page.
 
 seo:
-  # Browser tab: "<title> | <site name>".
   title: Contact
   description: Contact Ayana UHI in Nigeria about a health programme, proposal or evaluation.
 
 hero:
-  # Owner request, 7 Dec 2026: every contact section uses the exact same heading and text.
   heading: Tell us what you’re working on.
   text: Have a health or development challenge you’re working to solve? Whether it’s strategy, proposal writing, evaluation, capacity strengthening, partnerships or digital health, tell us what you’re working on and we’ll bring the right expertise to help move it forward.
-  # Ayana's logo symbol, on the right of the heading on wide screens (the official mark sent on
-  # 4 Dec 2026).
   side_image: ../../media/brand/ayana-mark.png
 
-# The small label above the heading in the home and About contact sections.
 section_label: Contact
-# The button in the home and About contact sections (it opens this page).
 form_button_text: Use the enquiry form
-# Labels beside the phone number and email address.
 phone_label: Phone
 email_label: Email
 
@@ -29,8 +20,6 @@ form:
   email_hint: We reply to this address.
   phone_label: Phone
   topic_label: What do you need help with?
-  # The choices in the "What do you need help with?" list. The code is what the email to Ayana
-  # shows; public/contact.php repeats these, so a developer must change it too.
   topics:
     - code: ''
       text: Choose one
@@ -46,17 +35,12 @@ form:
       text: Something else
   message_label: Your message
   message_hint: The funder, the location, the timeline and what you need.
-  # Added after the label of a field people may leave empty.
   optional_text: (optional)
-  # A hidden field that only spam robots fill in.
   spam_trap_label: Leave this empty
   send_button: Send enquiry
   sending_button: Sending…
-  # Messages the form shows. public/contact.php repeats the sent, failed and field messages
-  # (word for word): change them only together with a developer.
   messages:
     one_problem: One answer needs attention before we can send this.
-    # {count} becomes the number of answers.
     several_problems: '{count} answers need attention before we can send this.'
     sent: Thank you. Your enquiry has been sent, and we will reply by email.
     failed: Your enquiry could not be sent. Please try again, or call +234 807 709 9652.
@@ -66,5 +50,4 @@ form:
     message_missing: Tell us briefly what you need.
     message_too_short: Add a little more detail (at least 20 characters).
 
-# The note beside the form, above the email address, phone number and city.
 prefer_to_call: Prefer to call?

@@ -6,12 +6,37 @@ export type NewsPhoto = NewsStory['data']['photos'][number];
 /** A photo taller than it is wide, such as a phone photo held upright. */
 export const isPortrait = (photo: NewsPhoto) => photo.file.height > photo.file.width;
 
-/** Dated stories first, newest to oldest. Editorial order breaks ties and orders undated stories. */
+/**
+ * Dated stories first, newest to oldest. The optional `order` breaks ties (stories without one
+ * come first), then the title.
+ */
 export async function getNews(): Promise<NewsStory[]> {
   const stories = await getCollection('news');
   return stories.sort(
-    (a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '') || a.data.order - b.data.order,
+    (a, b) =>
+      (b.data.date ?? '').localeCompare(a.data.date ?? '') ||
+      (a.data.order ?? 0) - (b.data.order ?? 0) ||
+      a.data.title.localeCompare(b.data.title),
   );
+}
+
+/**
+ * A "related story" link: a news story picked in Pages CMS (stored as its file path, e.g.
+ * content/news/ecews-25-years.md), shown with its title; otherwise a typed text and address. A
+ * picked story that no longer exists is left out with a build warning, so it can't stop the site.
+ */
+export async function relatedLink(
+  story: string | undefined,
+  text: string | undefined,
+  href: string | undefined,
+): Promise<{ text: string; href: string } | undefined> {
+  if (story) {
+    const id = story.split('/').pop()!.replace(/\.md$/, '');
+    const found = (await getCollection('news')).find((entry) => entry.id === id);
+    if (found) return { text: found.data.title, href: newsHref(found) };
+    console.warn(`Related story left out: "${story}" is not in content/news/.`);
+  }
+  return text && href ? { text, href } : undefined;
 }
 
 /** The story in the news page's featured panel: the one marked `featured: true`, else the newest. */
@@ -62,16 +87,18 @@ export function newsDetails(story: NewsStory): string[] {
 
 /**
  * The pulled quote as displayed: a quote that starts mid-sentence gets a leading ellipsis. It must be
- * copied word for word from the story, so the site never puts words in Ayana's mouth: otherwise the
- * build stops with this message.
+ * copied word for word from the story, so the site never puts words in Ayana's mouth. A quote that
+ * isn't in the story text is left out with a build warning, so a typo can't stop the site going live.
  */
 export function newsQuote(story: NewsStory): string | undefined {
   const quote = story.data.quote;
   if (!quote) return undefined;
-  if (!(story.body ?? '').includes(quote))
-    throw new Error(
-      `The pulled quote in content/news/${story.id}.md is not in the story text. Copy it word for word from the story.`,
+  if (!(story.body ?? '').includes(quote)) {
+    console.warn(
+      `Pulled quote left out: the quote in content/news/${story.id}.md is not in the story text word for word.`,
     );
+    return undefined;
+  }
   return /^[a-z]/.test(quote) ? `…${quote}` : quote;
 }
 

@@ -1,15 +1,9 @@
 ---
 title: 'Taking African Health Innovation to the Global Stage'
 web_address: taking-african-health-innovation-global-stage
-# 1 = most recent. Added 7 Dec 2026 behind all the earlier stories (owner request: not first, not featured).
 order: 8
-# Story type, shown in the details line and used by the news page filters.
 type: Engagement
-# The story's subtitle, word for word: used as its summary (featured panel and link previews).
 summary: 'Building the ideas, partnerships and technical capability to compete for global health opportunities'
-# Pulled quote: a sentence (or part of one) copied word for word from the story below. Ayana's
-# suggested pull quote ("Strong organisations are built not only by the opportunities they win…")
-# is not in the story text, so this is the closest sentence from the story itself.
 quote: 'building a strong African-led organisation requires the confidence to develop ideas, compete, learn, adapt and keep moving forward.'
 date: '2020-05'
 photos:

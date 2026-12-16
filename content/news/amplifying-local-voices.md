@@ -1,14 +1,8 @@
 ---
-# Sent by the owner on 15 Dec 2026 as "Communicating stories of impact- Entre Nous Connect Nov 2019.docx";
-# text word for word, with two owner corrections: "November 2029" → November 2019 (the file name's
-# date), and the name spelled "Entre-Nous Connect" as everywhere else on the site (the document had
-# "EntreNous Connect"). The document's opening line "Yaoundé, Cameroon | November 2019" is the place
-# and date below. Photo 1 is the cover, as the document asks. Photos by Fahrenheit Pictures (marked).
 title: 'Amplifying Local Voices: Ayana UHI Partners with Entre-Nous Connect in Cameroon.'
 web_address: amplifying-local-voices
 date: '2019-11'
 order: 18
-# Story type, shown in the details line and used by the news page filters.
 type: Engagement
 partner: 'Entre-Nous Connect'
 place: 'Yaoundé, Cameroon'

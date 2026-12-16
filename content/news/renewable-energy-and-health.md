@@ -1,17 +1,11 @@
 ---
 title: 'Is Nigeria Finally Catching Up with the Global Renewable Energy Shift?'
 web_address: renewable-energy-and-health
-# 1 = most recent. Sent by Ayana on 5 Dec 2026 with the ECEWS communications story; no date given.
 order: 2
-# Story type, shown in the details line and used by the news page filters.
 type: Perspective
-# Only what the story itself says.
 place: 'Nigeria'
-# Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'Clean energy is not only about powering the future.'
 date: '2026-03'
-# Text word for word from Ayana's document, except one typo fixed for Ayana to confirm:
-# "accelerate hee renewable energy transition" is written as "accelerate her renewable energy transition".
 photos:
   - file: ../../media/news/renewable-energy-and-health/solar-rooftops-neighbourhood.jpg
     alt_text: 'A row of houses with solar panels on several rooftops.'

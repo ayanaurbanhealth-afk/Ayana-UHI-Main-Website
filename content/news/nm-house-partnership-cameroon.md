@@ -1,14 +1,10 @@
 ---
 title: 'A New Partnership for Children and Communities in Cameroon'
 web_address: nm-house-partnership-cameroon
-# 1 = most recent. Ayana sent the stories in this order (Stories of Change, Dec 2026) but no dates.
 order: 7
-# Story type, shown in the details line and used by the news page filters.
 type: Partnership
 partner: 'NM House'
-# Only what the story itself says.
 place: 'Yaoundé, Cameroon'
-# Pulled quote: a sentence (or part of one) copied word for word from the story below.
 quote: 'At Ayana, we believe sustainable change starts with strong local organisations.'
 date: '2020-12'
 photos:

@@ -8,7 +8,6 @@ partner: 'NM House'
 place: 'Cameroon'
 body_photos: none
 photos:
-  # Cover chosen by the owner, 11 Dec 2026: the fellowship event photo (original file).
   - file: ../../media/news/nm-house-growing-local-leaders/fellowship-event.png
     alt_text: 'A fellow stands between the United States and Cameroon flags at a Mandela Washington Fellowship event.'
   - file: ../../media/news/nm-house-growing-local-leaders/mandela-washington-fellowship.png

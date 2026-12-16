@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { icons, type IconName } from './components/ui/icons';
+import { slugify } from './lib/slug';
 
 /** The kinds of story, in the order of the news page's filter buttons. */
 const storyTypes = ['Milestone', 'Partnership', 'Engagement', 'Perspective', 'Article'] as const;
@@ -25,8 +26,8 @@ const news = defineCollection({
           (value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
           z.union([z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/), z.iso.date()]).optional(),
         ),
-        /** Fallback order while there are no dates: 1 = most recent. */
-        order: z.number().int().positive(),
+        /** Optional: breaks ties between stories with the same date (1 = first). Hidden in Pages CMS. */
+        order: z.number().int().positive().optional(),
         /** Show this story in the featured panel at the top of the news page. Without one, the newest story is featured. */
         featured: z.boolean().optional(),
         /** What kind of story: shown in the details line and used by the news page filters. */
@@ -240,13 +241,21 @@ const whatWeDoPage = defineCollection({
         title: z.string(),
         example_lead_in: z.string().optional(),
         items: z.array(
-          z.object({
-            id: z.string().regex(/^[a-z0-9-]+$/, 'Use small letters, numbers and hyphens only.'),
-            title: z.string(),
-            summary: z.string(),
-            example_text: z.string().optional(),
-            example_link: z.string().optional(),
-          }),
+          z
+            .object({
+              /** Web address name (/what-we-do/#id). Without one, it is made from the title. */
+              id: z
+                .string()
+                .regex(/^[a-z0-9-]+$/, 'Use small letters, numbers and hyphens only.')
+                .optional(),
+              title: z.string(),
+              summary: z.string(),
+              /** A news story picked in Pages CMS (its file path). Wins over example_text/example_link. */
+              example_story: z.string().optional(),
+              example_text: z.string().optional(),
+              example_link: z.string().optional(),
+            })
+            .transform((service) => ({ ...service, id: service.id ?? slugify(service.title) })),
         ),
       }),
       how_we_work: z.object({ title: z.string(), text: z.string() }),
@@ -280,15 +289,23 @@ const ourWorkPage = defineCollection({
         title: z.string(),
         story_lead_in: z.string().optional(),
         items: z.array(
-          z.object({
-            id: z.string().regex(/^[a-z0-9-]+$/, 'Use small letters, numbers and hyphens only.'),
-            organisation: z.string(),
-            place: z.string(),
-            service: z.string(),
-            description: z.string(),
-            story_text: z.string().optional(),
-            story_link: z.string().optional(),
-          }),
+          z
+            .object({
+              /** Web address name (/our-work/#id). Without one, it is made from the organisation. */
+              id: z
+                .string()
+                .regex(/^[a-z0-9-]+$/, 'Use small letters, numbers and hyphens only.')
+                .optional(),
+              organisation: z.string(),
+              place: z.string(),
+              service: z.string(),
+              description: z.string(),
+              /** A news story picked in Pages CMS (its file path). Wins over story_text/story_link. */
+              story: z.string().optional(),
+              story_text: z.string().optional(),
+              story_link: z.string().optional(),
+            })
+            .transform((entry) => ({ ...entry, id: entry.id ?? slugify(entry.organisation) })),
         ),
       }),
     }),
