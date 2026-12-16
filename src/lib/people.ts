@@ -26,17 +26,21 @@ export function initials(name: string): string {
 
 /**
  * Finds people by name in content/pages/people.yml, the team first, then the board, for the
- * portrait lists on the home page and the Our people page.
+ * portrait lists on the home page and the Our people page. A name that matches no one is left out
+ * with a warning in the build log, so a typo made in Pages CMS can't stop the site going live.
  */
 export function findPeople(people: PeopleFile, names: string[]): (Person & { section: 'team' | 'board' })[] {
-  return names.map((name) => {
+  return names.flatMap((name) => {
     const inTeam = people.team.members.find((person) => person.name === name);
     const inBoard = people.board.members.find((person) => person.name === name);
     const found = inTeam
       ? { ...inTeam, section: 'team' as const }
       : inBoard && { ...inBoard, section: 'board' as const };
-    if (!found) throw new Error(`"${name}" is listed for a portrait but is not in content/pages/people.yml.`);
-    return found;
+    if (!found) {
+      console.warn(`Portrait left out: "${name}" is not in content/pages/people.yml. Check the spelling.`);
+      return [];
+    }
+    return [found];
   });
 }
 

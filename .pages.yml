@@ -12,7 +12,8 @@ media:
 
 settings:
   content:
-    # Keep any value the form doesn't show (for example developer notes) when a file is saved.
+    # Keep any value the form doesn't show (such as a hidden photo credit) when a file is saved.
+    # Pages CMS still deletes # comments on save: background notes go in CONTENT_NOTES.md.
     merge: true
 
 components:
@@ -211,28 +212,70 @@ content:
         path: content/pages/home.yml
         fields:
           - name: seo
-            component: seo
+            label: Search engines and browser tab
+            type: object
+            fields:
+              - name: title
+                label: Page title ⚙️ Technical
+                description: '**Technical:** changes how Ayana appears in Google and in the browser tab. Check with a developer before changing it. This is the full title, as written. The description shown under it in Google is in **Site settings**.'
+                type: string
+                required: true
           - name: hero
             label: Top of the page
             type: object
             fields:
               - { name: title_start, label: Headline, first part, type: string, required: true }
-              - {
-                  name: title_highlight,
-                  label: Headline,
-                  middle part (in gold),
-                  type: string,
-                  required: true,
-                }
+              - name: title_highlight
+                label: Headline, middle part (in gold) ⚙️ Technical
+                description: '**Technical:** shown in gold. Long text here can unbalance the headline on phones. Check with a developer before making it much longer.'
+                type: string
+                required: true
               - { name: title_end, label: Headline, last part, type: string }
               - { name: text, label: Sentence under the headline, type: text, required: true }
               - { name: button_text, label: Main button text, type: string, required: true }
-              - { name: button_link, label: Main button link, type: string, required: true }
+              - name: button_link
+                label: Main button link
+                description: Locked, so the button can't be broken. Ask a developer to change where it goes.
+                type: string
+                required: true
+                readonly: true
               - { name: second_button_text, label: Second link text, type: string, required: true }
-              - { name: second_button_link, label: Second link, type: string, required: true }
+              - name: second_button_link
+                label: Second link
+                description: Locked, so the link can't be broken. It jumps to the Selected engagements section of this page.
+                type: string
+                required: true
+                readonly: true
               - name: photo
-                component: photo
-                label: Background photo
+                label: Main photo
+                description: "**The current photo is a temporary stand-in** (from Pexels), not Ayana's own. Replace it with one of Ayana's own photos when one is chosen. It shows with no caption."
+                type: object
+                fields:
+                  - name: file
+                    label: Photo file
+                    type: image
+                    required: true
+                    options:
+                      path: media/photos
+                  - name: alt_text
+                    label: Photo description (alt text)
+                    description: What the photo shows, for people who can't see it. Required.
+                    type: text
+                    required: true
+                  - name: caption
+                    label: Caption
+                    description: Where and when, e.g. "Community meeting in Abuja, Nigeria, April 2026."
+                    type: text
+                  - name: position
+                    label: Part of the photo to keep when it is cropped ⚙️ Technical
+                    description: '**Technical:** changes how the photo is framed on different screens. Check with a developer before changing it.'
+                    type: select
+                    options:
+                      values: [center, top, bottom, left, right]
+                  - name: hide_caption
+                    label: Hide the caption ⚙️ Technical
+                    description: '**Technical:** changes the layout under the photo. Check with a developer before changing it.'
+                    type: boolean
           - name: figures
             label: The team in figures
             type: object
@@ -289,7 +332,8 @@ content:
                     options:
                       path: media/partners
                   - name: dark_background
-                    label: Logo has its own dark background (keep it)
+                    label: Logo has its own dark background ⚙️ Technical
+                    description: '**Technical:** tick only if the logo comes on its own dark background, e.g. a white logo on black. It changes how the logo shows on the page. Check with a developer if unsure.'
                     type: boolean
           - name: our_people
             label: Our people section
@@ -299,12 +343,13 @@ content:
               - { name: title, label: Heading, type: text, required: true }
               - { name: button_text, label: Button text, type: string, required: true }
               - name: portraits
-                label: Portraits shown, by name
-                description: Names exactly as on the Our people page (team first, then the board).
+                label: Portraits shown, by name ⚙️ Technical
+                description: '**Technical:** copy each name exactly from the Our people page, e.g. "Dr. Nwokedi Austin Ndulue". A name that doesn''t match is left out. Shown left to right.'
                 type: string
                 list: true
           - name: latest_news
             label: Latest news section
+            description: Shows the three newest stories, once there are at least three.
             type: object
             fields:
               - { name: label, label: Small label, type: string, required: true }
