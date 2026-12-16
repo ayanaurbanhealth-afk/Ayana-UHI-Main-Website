@@ -45,12 +45,12 @@ const { story: words } = await getPage('newsPage');
           aria-label={fillIn(words.view_photo_label, {
             number: index + 1,
             total: photos.length,
-            description: photo.alt,
+            description: photo.alt_text,
           })}
         >
           <Image
-            src={photo.src}
-            alt={photo.alt}
+            src={photo.file}
+            alt={photo.alt_text}
             widths={[320, 640, 960]}
             sizes="(min-width: 1024px) 22rem, 75vw"
             class="h-full w-full object-cover"

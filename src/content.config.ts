@@ -3,16 +3,16 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { icons, type IconName } from './components/ui/icons';
 
-/**
- * News stories: one folder per story in src/content/news/<url-name>/, holding index.md (the text,
- * with the details below at the top) and its photos. The folder name becomes the page address,
- * e.g. /news/ecews-25-years/. Photo 1 is the story's main photo.
- */
 /** The kinds of story, in the order of the news page's filter buttons. */
 const storyTypes = ['Milestone', 'Partnership', 'Engagement', 'Perspective', 'Article'] as const;
 
+/**
+ * News stories: one file per story, content/news/<url-name>.md: the details below at the top, then
+ * the story text. Its photos are in media/news/<url-name>/. The file name becomes the page address,
+ * e.g. /news/ecews-25-years/, and must never change once live. Photo 1 is the story's main photo.
+ */
 const news = defineCollection({
-  loader: glob({ pattern: '*/index.md', base: './src/content/news' }),
+  loader: glob({ pattern: '*.md', base: './content/news' }),
   schema: ({ image }) =>
     z
       .object({
@@ -52,9 +52,9 @@ const news = defineCollection({
         photos: z
           .array(
             z.object({
-              src: image(),
+              file: image(),
               /** What the photo shows, for people using screen readers. */
-              alt: z.string(),
+              alt_text: z.string().min(1, 'Every photo needs alt text: describe what it shows.'),
               caption: z.string().optional(),
             }),
           )

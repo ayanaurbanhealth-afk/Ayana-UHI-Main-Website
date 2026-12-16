@@ -59,12 +59,12 @@ const placement = photoPlacement(
                 aria-label={fillIn(words.view_photo_label, {
                   number: viewerIndex + 1,
                   total: photos.length,
-                  description: photo.alt,
+                  description: photo.alt_text,
                 })}
               >
                 <Image
-                  src={photo.src}
-                  alt={photo.alt}
+                  src={photo.file}
+                  alt={photo.alt_text}
                   widths={[480, 800, 1200]}
                   sizes="(min-width: 1024px) 40rem, 100vw"
                   class:list={[tall ? 'max-h-[75vh] w-auto' : 'w-full']}

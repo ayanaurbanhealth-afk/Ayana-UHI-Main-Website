@@ -4,7 +4,7 @@ export type NewsStory = CollectionEntry<'news'>;
 export type NewsPhoto = NewsStory['data']['photos'][number];
 
 /** A photo taller than it is wide, such as a phone photo held upright. */
-export const isPortrait = (photo: NewsPhoto) => photo.src.height > photo.src.width;
+export const isPortrait = (photo: NewsPhoto) => photo.file.height > photo.file.width;
 
 /** Dated stories first, newest to oldest. Editorial order breaks ties and orders undated stories. */
 export async function getNews(): Promise<NewsStory[]> {
@@ -60,10 +60,18 @@ export function newsDetails(story: NewsStory): string[] {
   return [type, partner, place, newsDate(story)].filter((part): part is string => Boolean(part));
 }
 
-/** The pulled quote as displayed: a quote that starts mid-sentence gets a leading ellipsis. */
+/**
+ * The pulled quote as displayed: a quote that starts mid-sentence gets a leading ellipsis. It must be
+ * copied word for word from the story, so the site never puts words in Ayana's mouth: otherwise the
+ * build stops with this message.
+ */
 export function newsQuote(story: NewsStory): string | undefined {
   const quote = story.data.quote;
   if (!quote) return undefined;
+  if (!(story.body ?? '').includes(quote))
+    throw new Error(
+      `The pulled quote in content/news/${story.id}.md is not in the story text. Copy it word for word from the story.`,
+    );
   return /^[a-z]/.test(quote) ? `…${quote}` : quote;
 }
 

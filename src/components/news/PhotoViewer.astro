@@ -16,8 +16,8 @@ const { story: words } = await getPage('newsPage');
 
 const viewerPhotos = await Promise.all(
   photos.map(async (photo) => {
-    const large = await getImage({ src: photo.src, width: Math.min(1800, photo.src.width), format: 'webp' });
-    return { src: large.src, alt: photo.alt, caption: photo.caption ?? '' };
+    const large = await getImage({ src: photo.file, width: Math.min(1800, photo.file.width), format: 'webp' });
+    return { src: large.src, alt: photo.alt_text, caption: photo.caption ?? '' };
   }),
 );
 ---

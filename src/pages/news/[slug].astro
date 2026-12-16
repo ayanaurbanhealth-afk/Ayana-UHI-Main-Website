@@ -37,14 +37,14 @@ const more = stories.filter((other) => other.id !== story.id).slice(0, 3);
 const pageUrl = new URL(newsHref(story), Astro.site).toString();
 
 // Link preview for WhatsApp, LinkedIn and X: the story's main photo as a JPEG.
-const preview = cover ? await getImage({ src: cover.src, width: 1200, format: 'jpg' }) : undefined;
+const preview = cover ? await getImage({ src: cover.file, width: 1200, format: 'jpg' }) : undefined;
 const previewImage =
   cover && preview
     ? {
         src: preview.src,
         width: 1200,
-        height: Math.round((1200 / cover.src.width) * cover.src.height),
-        alt: cover.alt,
+        height: Math.round((1200 / cover.file.width) * cover.file.height),
+        alt: cover.alt_text,
       }
     : undefined;
 ---

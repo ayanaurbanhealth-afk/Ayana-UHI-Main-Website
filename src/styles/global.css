@@ -312,7 +312,7 @@
   }
 }
 
-/* ── News story text (Markdown from src/content/news) ─────────────────────────────── */
+/* ── News story text (Markdown from content/news) ─────────────────────────────── */
 @layer components {
   .news-body > * + * {
     margin-top: 1.25em;
