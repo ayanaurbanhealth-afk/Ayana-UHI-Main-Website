@@ -920,9 +920,9 @@ content:
         description: Leave empty to use the first paragraph.
         type: text
       - name: quote
-        label: Highlighted quote (optional)
-        description: Copy and paste one sentence from the story text. It appears large beside the story.
+        label: Highlighted quote
         type: text
+        hidden: true
       - { name: partner, label: Partner organisation (optional), type: string }
       - { name: place, label: Place (optional), type: string }
       - name: featured

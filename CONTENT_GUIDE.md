@@ -9,12 +9,11 @@ There are two ways to make a change:
 
 Both change the same files, so use whichever you prefer.
 
-## Before you start: four rules
+## Before you start: three rules
 
 1. **Every photo needs a description.** Describe what the photo shows in one sentence, for people who can't see it. The website won't publish a photo without one.
 2. **Use Ayana's own words.** Type or paste the text exactly as Ayana approved it.
 3. **Never change a page's address.** Addresses are things like `/about/` or `/news/ecews-25-years/`. Other websites and search engines link to them. The forms lock the menu addresses for you.
-4. **A highlighted quote must be copied word for word** from the story's text. If it isn't, the quote simply doesn't show.
 
 ## What happens after you save
 
@@ -88,7 +87,7 @@ Use a clear photo at least 1600 pixels wide (portraits: at least 600 pixels wide
    - **Partner organisation** and **Place** (only if the story mentions them).
    - **Photos**: add each photo with its description. The first photo is the main one. Every story except an article needs at least one photo.
    - **Story text**: paste the text. Use the toolbar for headings, bold text and lists.
-   - **Short summary** and **Highlighted quote** are optional. Stories are listed newest first by date.
+   - **Short summary** is optional. Stories are listed newest first by date.
 4. Press **Save**. The story appears on the News page, the home page and in search engines' list of pages within 3 to 5 minutes.
 
 ### Adding or changing a person
