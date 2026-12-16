@@ -121,7 +121,7 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - `short_name`: The short name search engines also know Ayana by.
 - `other_names`: Other names people search for. Search engines read them from the home page. (Confirmed by the owner, 14 Dec 2026.)
 - `site_description`: One-sentence description of Ayana: the home page's search-engine description, and the organisation description search engines read on every page.
-- `contact.phone`: Changing the phone number or email address? public/contact.php (the enquiry form's mailer) repeats them: a developer must change it too, or the site's checks stop the change going live.
+- `contact.phone`: (Until 16 Dec 2026, public/contact.php repeated the phone number and email address. The build now writes them to contact-settings.php for the mailer, so editors can change them here.)
 - `contact.city`: Office address (footer, Contact page, search engines). Ayana is described as working from "Nigeria", not only the city: international readers may not know Abuja.
 - `contact.country_code`: Two-letter country code for search engines.
 - `menu`: The menu at the top of every page and in the footer. Change the text only: a page's address (link) must never change once it is live.

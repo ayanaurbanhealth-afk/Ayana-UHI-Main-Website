@@ -124,8 +124,10 @@ The website makes each new project's and service's web address from its name.
 
 ## Things that need a developer
 
-- **The phone number or email address.** The enquiry form's mailer repeats them, so a developer must change both together. Otherwise the website stops the change going live.
-- **The enquiry form's topic choices and messages**, for the same reason. The form shows them as read-only.
+- **The enquiry form's topic choices and messages.** The enquiry form's mailer repeats them, so a developer must change both together. The form doesn't show them.
+
+The **phone number and email address** are changed in **Site settings → Contact details**: the website and the enquiry form both follow. Enquiries are sent to the email address you enter there.
+
 - **A new page, a page's address, the design, colours or layout.**
 
 If you're unsure, ask before saving. Every change can be undone, but it's quicker not to need to.

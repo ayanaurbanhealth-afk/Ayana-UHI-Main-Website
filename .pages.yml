@@ -126,11 +126,21 @@ content:
         hidden: true
       - name: contact
         label: Contact details
-        description: The enquiry form's mailer (public/contact.php) repeats the phone number and email address. If you change them, ask a developer to change it too, or the change will not go live.
         type: object
         fields:
-          - { name: phone, label: Phone number, type: string, required: true }
-          - { name: email, label: Email address, type: string, required: true }
+          - name: phone
+            label: Phone number
+            description: Shown on the website, and in the message people see if the enquiry form fails.
+            type: string
+            required: true
+          - name: email
+            label: Email address
+            description: Shown on the website. Enquiries from the website's form are sent to this address.
+            type: string
+            required: true
+            pattern:
+              regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+              message: 'Write an email address like name@ayanaurbanhealth.com.'
           - { name: city, label: City, type: string, required: true }
           - { name: country, label: Country, type: string, required: true }
           - {

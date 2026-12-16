@@ -11,12 +11,15 @@
 
 declare(strict_types=1);
 
-const TO_ADDRESS = 'info@ayanaurbanhealth.com';
+// The phone number and the address enquiries are sent to come from Site settings
+// (content/settings.yml): the website build writes them to contact-settings.php, next to this file.
+$contactSettings = require __DIR__ . '/contact-settings.php';
+define('TO_ADDRESS', $contactSettings['email']);
 // Sent from a mailbox on Ayana's own domain so the host's mail server accepts it.
 // The visitor's address goes in Reply-To, so "Reply" answers the visitor.
 const FROM_ADDRESS = 'info@ayanaurbanhealth.com';
 const FROM_NAME = 'Ayana UHI website';
-const PHONE = '+234 807 709 9652';
+define('PHONE', $contactSettings['phone']);
 
 const MESSAGE_MIN_LENGTH = 20;
 const MAX_LENGTHS = ['name' => 200, 'organisation' => 200, 'email' => 254, 'phone' => 50, 'message' => 5000];
@@ -31,10 +34,10 @@ const TOPICS = [
     'other' => 'Something else',
 ];
 
-const MESSAGES = [
+define('MESSAGES', [
     'sent' => 'Thank you. Your enquiry has been sent, and we will reply by email.',
     'failed' => 'Your enquiry could not be sent. Please try again, or call ' . PHONE . '.',
-];
+]);
 
 function wants_json(): bool
 {

@@ -8,6 +8,7 @@ import PageHero from '../../components/layout/PageHero.astro';
 import Sidenote from '../../components/ui/Sidenote.astro';
 import { config } from '../../config';
 import { contactChannels } from '../../lib/contact-channels';
+import { fillIn } from '../../lib/fill-in';
 import { getPage, getSettings } from '../../lib/content';
 import { pageTitle } from '../../lib/page-title';
 import { toTelHref } from '../../lib/phone';
@@ -17,6 +18,8 @@ const page = await getPage('contactPage');
 const settings = await getSettings();
 const { contact } = settings;
 const { form } = page;
+// The failed message names the phone number from Site settings ({phone}).
+const messages = { ...form.messages, failed: fillIn(form.messages.failed, { phone: contact.phone }) };
 const channels = contactChannels(settings, { phone: page.phone_label, email: page.email_label });
 ---
 
@@ -64,7 +67,7 @@ const channels = contactChannels(settings, { phone: page.phone_label, email: pag
             <form
               data-enquiry-form
               action={config.formEndpoint}
-              data-messages={JSON.stringify(form.messages)}
+              data-messages={JSON.stringify(messages)}
               method="post"
               novalidate
               class="mt-10 grid gap-8 border-t border-ink pt-8 sm:grid-cols-2 sm:gap-x-6"

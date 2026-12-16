@@ -231,7 +231,8 @@ Build new UI from these before writing anything new. Read the comment at the top
 ## 11. The enquiry form and contact.php
 
 - The form is `src/pages/contact/index.astro`; its words are in `content/pages/contact.yml` (`form`); validation is `src/lib/enquiry.ts` (messages passed in); the browser behaviour is `src/scripts/enquiry-form.ts`; it posts to `public/contact.php` (`config.formEndpoint`).
-- **`contact.php` repeats the topics, the messages, the phone number, the email address and the minimum message length**, because PHP can't read the content files. `tests/unit/contact-php.test.mjs` compares it with the built Contact page and fails the deploy if they differ. Change both together.
+- **`contact.php` repeats the topics, the messages and the minimum message length**, because PHP can't read the content files. `tests/unit/contact-php.test.mjs` compares it with the built Contact page and fails the deploy if they differ. Change both together.
+- **The phone number and email address are not repeated.** `src/pages/contact-settings.php.ts` writes them from `content/settings.yml` to `dist/contact-settings.php`, which `contact.php` reads (`TO_ADDRESS`, `PHONE`), so editors can change them in Site settings. The form's failed message takes the number through `{phone}`. Mail is always sent _from_ `FROM_ADDRESS` (fixed, on Ayana's domain, so it isn't treated as spam).
 - `config.formEnabled` and `config.emailConfirmed` switch the form and the email address on and off (`src/config.ts`).
 
 ---

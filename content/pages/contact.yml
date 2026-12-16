@@ -43,7 +43,7 @@ form:
     one_problem: One answer needs attention before we can send this.
     several_problems: '{count} answers need attention before we can send this.'
     sent: Thank you. Your enquiry has been sent, and we will reply by email.
-    failed: Your enquiry could not be sent. Please try again, or call +234 807 709 9652.
+    failed: 'Your enquiry could not be sent. Please try again, or call {phone}.'
     name_missing: Enter your name.
     email_missing: Enter your email address.
     email_wrong: Enter an email address like name@organisation.org.
