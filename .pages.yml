@@ -22,13 +22,13 @@ components:
     type: object
     fields:
       - name: title
-        label: Page title
-        description: Shown in the browser tab and in search results, followed by " | Ayana Urban Health Initiative".
+        label: Page title ⚙️ Technical
+        description: '**Technical:** changes how this page appears in Google and in the browser tab, where it is followed by " | Ayana Urban Health Initiative". Check with a developer before changing it.'
         type: string
         required: true
       - name: description
-        label: Search description
-        description: One or two sentences shown under the title in search results.
+        label: Search description ⚙️ Technical
+        description: '**Technical:** one or two sentences shown under the title in Google. Check with a developer before changing it.'
         type: text
 
   photo:
@@ -50,28 +50,15 @@ components:
         label: Caption
         description: Where and when, e.g. "Community meeting in Abuja, Nigeria, April 2026."
         type: text
-      - name: credit
-        label: Photographer or source
-        type: string
-      - name: credit_link
-        label: Link to the original (outside photos only)
-        type: string
-      - name: licence
-        label: Licence name (outside photos only)
-        type: string
-      - name: licence_link
-        label: Licence link
-        type: string
-      - name: cropped
-        label: Say "Cropped from the original." in the caption
-        type: boolean
       - name: position
-        label: Part of the photo to keep when it is cropped
+        label: Part of the photo to keep when it is cropped ⚙️ Technical
+        description: '**Technical:** changes how the photo is framed on different screens. Check with a developer before changing it.'
         type: select
         options:
           values: [center, top, bottom, left, right]
       - name: hide_caption
-        label: Hide the caption
+        label: Hide the caption ⚙️ Technical
+        description: '**Technical:** changes the layout under the photo. Check with a developer before changing it.'
         type: boolean
 
   person:
@@ -377,7 +364,13 @@ content:
             type: object
             fields:
               - { name: title, label: Heading, type: string, required: true }
-              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+              - {
+                  name: paragraphs,
+                  label: Paragraphs,
+                  description: 'Each box is one paragraph. Press Add for another.',
+                  type: text,
+                  list: true,
+                }
           - name: mission_and_vision
             label: Mission and vision
             type: object
@@ -391,7 +384,8 @@ content:
                   - { name: title, label: Title, type: string, required: true }
                   - { name: text, label: Text, type: text, required: true }
                   - name: icon
-                    label: Icon
+                    label: Icon ⚙️ Technical
+                    description: '**Technical:** the small picture beside it. target, eye, scale = balance, link = chain, bulb = idea, star. Check with a developer before changing it.'
                     type: select
                     options:
                       values: [target, eye, scale, link, bulb, star]
@@ -407,7 +401,8 @@ content:
                 fields:
                   - { name: title, label: Value, type: string, required: true }
                   - name: icon
-                    label: Icon
+                    label: Icon ⚙️ Technical
+                    description: '**Technical:** the small picture beside it. target, eye, scale = balance, link = chain, bulb = idea, star. Check with a developer before changing it.'
                     type: select
                     options:
                       values: [target, eye, scale, link, bulb, star]
@@ -418,13 +413,25 @@ content:
             type: object
             fields:
               - { name: title, label: Heading, type: string, required: true }
-              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+              - {
+                  name: paragraphs,
+                  label: Paragraphs,
+                  description: 'Each box is one paragraph. Press Add for another.',
+                  type: text,
+                  list: true,
+                }
           - name: why_partner_with_us
             label: Why partner with us
             type: object
             fields:
               - { name: title, label: Heading, type: string, required: true }
-              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+              - {
+                  name: paragraphs,
+                  label: Paragraphs,
+                  description: 'Each box is one paragraph. Press Add for another.',
+                  type: text,
+                  list: true,
+                }
           - name: governance
             label: Governance
             description: The sentence and the people come from the Our people page.
@@ -437,6 +444,7 @@ content:
               - { name: trustees_link_text, label: Board link text, type: string, required: true }
           - name: partners
             label: Partners
+            description: The logos under it come from the home page's Partner logos. When you add a partner, add their logo there and their name here.
             type: object
             fields:
               - { name: title, label: Heading, type: string, required: true }
