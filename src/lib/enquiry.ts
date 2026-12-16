@@ -1,5 +1,6 @@
 // Validation for the enquiry form. Shared by the browser script; the PHP handler on the host
-// must apply the same rules. Messages follow one pattern: say what to do, not what went wrong.
+// must apply the same rules. The messages are in content/pages/contact.yml (form.messages); they say
+// what to do, not what went wrong.
 
 export interface Enquiry {
   name: string;
@@ -9,23 +10,31 @@ export interface Enquiry {
 
 export type EnquiryErrors = Partial<Record<keyof Enquiry, string>>;
 
+/** The field messages from content/pages/contact.yml (form.messages). */
+export interface EnquiryMessages {
+  name_missing: string;
+  email_missing: string;
+  email_wrong: string;
+  message_missing: string;
+  message_too_short: string;
+}
+
 export const MESSAGE_MIN_LENGTH = 20;
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validateEnquiry(enquiry: Enquiry): EnquiryErrors {
+export function validateEnquiry(enquiry: Enquiry, messages: EnquiryMessages): EnquiryErrors {
   const errors: EnquiryErrors = {};
   const name = enquiry.name.trim();
   const email = enquiry.email.trim();
   const message = enquiry.message.trim();
 
-  if (!name) errors.name = 'Enter your name.';
+  if (!name) errors.name = messages.name_missing;
 
-  if (!email) errors.email = 'Enter your email address.';
-  else if (!EMAIL_SHAPE.test(email)) errors.email = 'Enter an email address like name@organisation.org.';
+  if (!email) errors.email = messages.email_missing;
+  else if (!EMAIL_SHAPE.test(email)) errors.email = messages.email_wrong;
 
-  if (!message) errors.message = 'Tell us briefly what you need.';
-  else if (message.length < MESSAGE_MIN_LENGTH)
-    errors.message = `Add a little more detail (at least ${MESSAGE_MIN_LENGTH} characters).`;
+  if (!message) errors.message = messages.message_missing;
+  else if (message.length < MESSAGE_MIN_LENGTH) errors.message = messages.message_too_short;
 
   return errors;
 }

@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import { getPage } from '../../lib/content';
 import type { Photo } from '../../data/types';
 import Container from '../ui/Container.astro';
 
@@ -11,8 +10,8 @@ import Container from '../ui/Container.astro';
  * - With `photo`: the photo fills the band behind a navy wash, exactly like the homepage hero
  *   (`.hero-background` in global.css): strong behind the text, lighter to the right.
  * - With the `art` slot (Our people's portraits): plain navy, the art on the right half.
- * - With neither (Contact): plain navy with Ayana's logo symbol in full colour on the right
- *   (desktop only; the official mark the client sent on 4 Dec 2026).
+ * - With `mark` (Contact): plain navy with Ayana's logo symbol in full colour on the right
+ *   (desktop only; the file is set in content/pages/contact.yml, hero.side_image).
  * No label above the title. Anything passed as children goes under the intro. The page must pass
  * `overlayHeader` to `Layout`. News and stories keep `PageHeader`. The earlier version, with the
  * photo beside the text, is kept on the `hero-split` branch.
@@ -25,12 +24,13 @@ interface Props {
   photo?: Photo;
   /** Mirror the photo left to right, e.g. to move the main subject out from under the text. */
   mirrorPhoto?: boolean;
+  /** A logo shown on the right on wide screens, when there is no photo and no art. */
+  mark?: ImageMetadata;
 }
-const { titleId, heading, intro, photo, mirrorPhoto = false } = Astro.props;
-const ayanaMark = (await getPage('contactPage')).hero.side_image;
+const { titleId, heading, intro, photo, mirrorPhoto = false, mark } = Astro.props;
 const hasArt = Astro.slots.has('art');
 // A hero with no photo and no art (Contact) shows Ayana's logo symbol on the right (owner, 10 Dec).
-const showMark = !photo && !hasArt;
+const showMark = !photo && !hasArt && mark;
 const focus = {
   center: 'object-center',
   top: 'object-top',
@@ -91,7 +91,7 @@ const focus = {
         style="--rise-order: 2"
         aria-hidden="true"
       >
-        <Image src={ayanaMark} alt="" widths={[320, 480, 640]} sizes="20rem" loading="eager" class="w-80" />
+        <Image src={mark} alt="" widths={[320, 480, 640]} sizes="20rem" loading="eager" class="w-80" />
       </div>
     )}
   </Container>

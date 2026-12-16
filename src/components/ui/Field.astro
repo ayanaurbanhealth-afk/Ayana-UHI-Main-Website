@@ -1,10 +1,9 @@
 ---
-import type { SelectOption } from '../../data/types';
-
 /**
  * A labelled form control with its hint and error message wired up for screen readers.
  * States: default, hover (border darkens), focus (ring), invalid (aria-invalid: thick danger
- * border + message), disabled. Optional fields say "(optional)"; required fields are unmarked.
+ * border + message), disabled. Optional fields add `optionalText` ("(optional)") after the label;
+ * required fields are unmarked.
  * The error text is filled in by scripts/enquiry-form.ts.
  */
 interface Props {
@@ -13,8 +12,11 @@ interface Props {
   type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
   required?: boolean;
   hint?: string;
+  /** Shown after the label of a field that isn't required, e.g. "(optional)". */
+  optionalText?: string;
   autocomplete?: string;
-  options?: SelectOption[];
+  /** For a select: the choices, as in content/pages/contact.yml (form.topics). */
+  options?: { code: string; text: string }[];
   rows?: number;
   class?: string;
 }
@@ -24,6 +26,7 @@ const {
   type = 'text',
   required = false,
   hint,
+  optionalText,
   autocomplete,
   options = [],
   rows = 6,
@@ -45,7 +48,7 @@ const shared = { id, name, required, autocomplete, 'aria-describedby': described
 <div class:list={['group/field', className]} data-field={name}>
   <label for={id} class="font-semibold">
     {label}
-    {!required && <span class="font-normal text-ink-soft"> (optional)</span>}
+    {!required && optionalText && <span class="font-normal text-ink-soft"> {optionalText}</span>}
   </label>
   {hint && (
     <p id={hintId} class="mt-1 text-small text-ink-soft">
@@ -58,7 +61,7 @@ const shared = { id, name, required, autocomplete, 'aria-describedby': described
   ) : type === 'select' ? (
     <select {...shared} class:list={[control, 'appearance-auto']}>
       {options.map((option) => (
-        <option value={option.value}>{option.label}</option>
+        <option value={option.code}>{option.text}</option>
       ))}
     </select>
   ) : (

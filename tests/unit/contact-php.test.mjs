@@ -1,34 +1,52 @@
-// public/contact.php repeats some words and rules from the site's TypeScript (PHP can't import
-// them). These checks fail if the two drift apart.
+// public/contact.php repeats some words and rules from the site (PHP can't read the content
+// files). These checks compare it with the built Contact page, and fail if the two drift apart:
+// change content/pages/contact.yml (form) or content/settings.yml (phone, email) and
+// public/contact.php together. Run `npm test` (it builds first).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { MESSAGE_MIN_LENGTH } from '../../src/lib/enquiry.ts';
 
 const php = readFileSync(new URL('../../public/contact.php', import.meta.url), 'utf8');
-const contactTs = readFileSync(new URL('../../src/data/contact.ts', import.meta.url), 'utf8');
-const enquiryTs = readFileSync(new URL('../../src/lib/enquiry.ts', import.meta.url), 'utf8');
-const siteTs = readFileSync(new URL('../../src/data/site.ts', import.meta.url), 'utf8');
+const contactHtml = readFileSync(new URL('../../dist/contact/index.html', import.meta.url), 'utf8');
+const homeHtml = readFileSync(new URL('../../dist/index.html', import.meta.url), 'utf8');
+
+const decode = (text) =>
+  text
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+const messages = JSON.parse(decode(contactHtml.match(/data-messages="([^"]*)"/)[1]));
+// The organisation's details search engines read, built from content/settings.yml.
+const organisation = JSON.parse(homeHtml.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
 
 test('contact.php offers the same topics as the form', () => {
-  const options = [...contactTs.matchAll(/\{ value: '(\w*)', label: '([^']+)' \}/g)].filter(([, v]) => v);
+  const options = [...contactHtml.matchAll(/<option value="(\w*)">([^<]+)<\/option>/g)].filter(([, v]) => v);
   assert.ok(options.length > 0);
-  for (const [, value, label] of options) assert.ok(php.includes(`'${value}' => '${label}'`), value);
+  for (const [, value, label] of options)
+    assert.ok(php.includes(`'${value}' => '${decode(label)}'`), `${value}: ${decode(label)}`);
 });
 
 test('contact.php uses the same sent and failed messages, phone and email rule', () => {
-  const sent = contactTs.match(/sent: '([^']+)'/)[1];
-  assert.ok(php.includes(`'sent' => '${sent}'`));
-  assert.ok(contactTs.includes('Your enquiry could not be sent. Please try again, or call ${site.phone}.'));
+  assert.ok(php.includes(`'sent' => '${messages.sent}'`), messages.sent);
+  assert.equal(
+    messages.failed,
+    `Your enquiry could not be sent. Please try again, or call ${organisation.telephone}.`,
+  );
   assert.ok(php.includes("'Your enquiry could not be sent. Please try again, or call ' . PHONE . '.'"));
-  const phone = siteTs.match(/const phone = '([^']+)'/)[1];
-  assert.ok(php.includes(`const PHONE = '${phone}';`));
+  assert.ok(php.includes(`const PHONE = '${organisation.telephone}';`), 'phone number differs');
   assert.ok(php.includes(`const MESSAGE_MIN_LENGTH = ${MESSAGE_MIN_LENGTH};`));
-  for (const message of enquiryTs.matchAll(/errors\.\w+ = '([^']+)'/g))
-    assert.ok(php.includes(message[1]), message[1]);
+  for (const key of ['name_missing', 'email_missing', 'email_wrong', 'message_missing'])
+    assert.ok(php.includes(messages[key]), messages[key]);
+  assert.equal(
+    messages.message_too_short,
+    `Add a little more detail (at least ${MESSAGE_MIN_LENGTH} characters).`,
+  );
+  assert.ok(php.includes("'Add a little more detail (at least ' . MESSAGE_MIN_LENGTH . ' characters).'"));
 });
 
 test('contact.php sends to the address shown on the site', () => {
-  const email = siteTs.match(/const email = '([^']+)'/)[1];
-  assert.ok(php.includes(`const TO_ADDRESS = '${email}';`));
+  assert.ok(php.includes(`const TO_ADDRESS = '${organisation.email}';`), 'email address differs');
 });

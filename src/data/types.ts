@@ -60,11 +60,6 @@ export interface TeamMember {
   portrait: PhotoSlot;
 }
 
-export interface SelectOption {
-  value: string;
-  label: string;
-}
-
 /** A real photograph. Put the file in src/assets/photos/ and import it, so Astro can compress it. */
 export interface Photo {
   src: ImageMetadata;

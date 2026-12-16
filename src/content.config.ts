@@ -128,7 +128,42 @@ const notFoundPage = defineCollection({
 
 const contactPage = defineCollection({
   loader: pageFile('contact'),
-  schema: ({ image }) => z.object({ hero: z.object({ side_image: image() }) }),
+  schema: ({ image }) =>
+    z.object({
+      seo,
+      hero: z.object({ heading: z.string(), text: z.string(), side_image: image() }),
+      section_label: z.string(),
+      form_button_text: z.string(),
+      phone_label: z.string(),
+      email_label: z.string(),
+      form: z.object({
+        name_label: z.string(),
+        organisation_label: z.string(),
+        email_label: z.string(),
+        email_hint: z.string(),
+        phone_label: z.string(),
+        topic_label: z.string(),
+        topics: z.array(z.object({ code: z.string(), text: z.string() })).min(1),
+        message_label: z.string(),
+        message_hint: z.string(),
+        optional_text: z.string(),
+        spam_trap_label: z.string(),
+        send_button: z.string(),
+        sending_button: z.string(),
+        messages: z.object({
+          one_problem: z.string(),
+          several_problems: z.string().includes('{count}'),
+          sent: z.string(),
+          failed: z.string(),
+          name_missing: z.string(),
+          email_missing: z.string(),
+          email_wrong: z.string(),
+          message_missing: z.string(),
+          message_too_short: z.string(),
+        }),
+      }),
+      prefer_to_call: z.string(),
+    }),
 });
 
 export const collections = { news, settings, homePage, notFoundPage, contactPage };

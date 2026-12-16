@@ -2,16 +2,18 @@
 import TextLink from '../ui/TextLink.astro';
 import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
-import { contact } from '../../data/home';
 import { config } from '../../config';
-import { getSettings } from '../../lib/content';
+import { getPage, getSettings } from '../../lib/content';
 import { contactChannels } from '../../lib/contact-channels';
 
-const channels = contactChannels(await getSettings(), contact.channels);
+// The contact section at the end of the home and About pages. Its words are the Contact page's own
+// (content/pages/contact.yml), so every contact section matches (owner request, 7 Dec 2026).
+const page = await getPage('contactPage');
+const channels = contactChannels(await getSettings(), { phone: page.phone_label, email: page.email_label });
 ---
 
-<Section id="contact" intro={contact.intro} tone="sunk">
-  <p class="mt-6 max-w-measure text-lede text-ink-soft">{contact.text}</p>
+<Section id="contact" intro={{ label: page.section_label, title: page.hero.heading }} tone="sunk">
+  <p class="mt-6 max-w-measure text-lede text-ink-soft">{page.hero.text}</p>
   <dl class="mt-12 border-t border-ink">
     {channels.map((channel) => (
       <div class="grid gap-y-1 border-b border-rule py-5 sm:grid-cols-[--spacing(28)_1fr] sm:items-baseline">
@@ -25,8 +27,8 @@ const channels = contactChannels(await getSettings(), contact.channels);
     ))}
   </dl>
   {config.formEnabled && (
-    <Button href={contact.formAction.href} class="mt-10">
-      {contact.formAction.label}
+    <Button href="/contact/" class="mt-10">
+      {page.form_button_text}
     </Button>
   )}
 </Section>

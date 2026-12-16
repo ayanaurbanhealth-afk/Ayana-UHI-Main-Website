@@ -6,29 +6,37 @@ import Container from '../../components/ui/Container.astro';
 import Field from '../../components/ui/Field.astro';
 import PageHero from '../../components/layout/PageHero.astro';
 import Sidenote from '../../components/ui/Sidenote.astro';
-import { contactPage as page } from '../../data/contact';
-import { site } from '../../data/site';
+import { config } from '../../config';
 import { contactChannels } from '../../lib/contact-channels';
-import { getSettings } from '../../lib/content';
+import { getPage, getSettings } from '../../lib/content';
+import { pageTitle } from '../../lib/page-title';
+import { toTelHref } from '../../lib/phone';
 
+// Words: content/pages/contact.yml. Phone, email and city: content/settings.yml.
+const page = await getPage('contactPage');
 const settings = await getSettings();
-const { fields } = page;
-const directIntro = site.emailConfirmed ? page.introDirect : page.introPhone;
-const channels = contactChannels(settings, { phone: page.phoneLabel, email: page.emailLabel });
+const { contact } = settings;
+const { form } = page;
+const channels = contactChannels(settings, { phone: page.phone_label, email: page.email_label });
 ---
 
-<Layout title={page.title} description={page.description} overlayHeader>
-  {/* No photo here: the hero shows the label, heading and intro on navy only. */}
+<Layout
+  title={pageTitle(page.seo.title, settings.site_name)}
+  description={page.seo.description}
+  overlayHeader
+>
+  {/* No photo here: the hero shows the heading and text on navy, with Ayana's logo symbol. */}
   <PageHero
     titleId="contact-title"
-    heading={page.heading}
-    intro={site.formEnabled ? page.intro : directIntro}
+    heading={page.hero.heading}
+    intro={page.hero.text}
+    mark={page.hero.side_image}
   />
   <div class="pt-4 pb-section sm:pt-8">
     <Container class="grid gap-y-10 lg:grid-cols-12 lg:gap-x-8" revealGroup>
       <div class="lg:col-span-6 lg:col-start-4">
-        {/* While the form is off (site.formEnabled), show the direct contact options. */}
-        {!site.formEnabled && (
+        {/* While the form is off (config.formEnabled), show the direct contact options. */}
+        {!config.formEnabled && (
           <dl class="mt-10 border-t border-ink">
             {channels.map((channel) => (
               <div class="border-b border-rule py-5">
@@ -43,7 +51,7 @@ const channels = contactChannels(settings, { phone: page.phoneLabel, email: page
           </dl>
         )}
 
-        {site.formEnabled && (
+        {config.formEnabled && (
           <>
             {/* Status messages: filled in by the script. role=status for success, role=alert for problems. */}
             <div
@@ -55,45 +63,58 @@ const channels = contactChannels(settings, { phone: page.phoneLabel, email: page
 
             <form
               data-enquiry-form
-              action={site.formEndpoint}
+              action={config.formEndpoint}
+              data-messages={JSON.stringify(form.messages)}
               method="post"
               novalidate
               class="mt-10 grid gap-8 border-t border-ink pt-8 sm:grid-cols-2 sm:gap-x-6"
             >
-              <Field name="name" label={fields.name.label} required autocomplete="name" />
-              <Field name="organisation" label={fields.organisation.label} autocomplete="organization" />
+              <Field name="name" label={form.name_label} required autocomplete="name" />
+              <Field
+                name="organisation"
+                label={form.organisation_label}
+                optionalText={form.optional_text}
+                autocomplete="organization"
+              />
               <Field
                 name="email"
                 type="email"
-                label={fields.email.label}
-                hint={fields.email.hint}
+                label={form.email_label}
+                hint={form.email_hint}
                 required
                 autocomplete="email"
               />
-              <Field name="phone" type="tel" label={fields.phone.label} autocomplete="tel" />
+              <Field
+                name="phone"
+                type="tel"
+                label={form.phone_label}
+                optionalText={form.optional_text}
+                autocomplete="tel"
+              />
               <Field
                 name="topic"
                 type="select"
-                label={fields.topic.label}
-                options={fields.topic.options}
+                label={form.topic_label}
+                optionalText={form.optional_text}
+                options={form.topics}
                 class="sm:col-span-2"
               />
               <Field
                 name="message"
                 type="textarea"
-                label={fields.message.label}
-                hint={fields.message.hint}
+                label={form.message_label}
+                hint={form.message_hint}
                 required
                 class="sm:col-span-2"
               />
               {/* Spam trap: hidden from people, filled in by bots. The handler drops any message that has it. */}
               <div hidden aria-hidden="true">
-                <label for="field-website">Leave this empty</label>
+                <label for="field-website">{form.spam_trap_label}</label>
                 <input id="field-website" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
               <div class="sm:col-span-2">
-                <Button type="submit" data-busy-label={page.submit.busy}>
-                  {page.submit.idle}
+                <Button type="submit" data-busy-label={form.sending_button}>
+                  {form.send_button}
                 </Button>
               </div>
             </form>
@@ -101,17 +122,17 @@ const channels = contactChannels(settings, { phone: page.phoneLabel, email: page
         )}
       </div>
 
-      {site.formEnabled && (
-        <Sidenote title={page.direct.title} class="self-start lg:col-span-3 lg:mt-10">
-          {site.emailConfirmed && (
+      {config.formEnabled && (
+        <Sidenote title={page.prefer_to_call} class="self-start lg:col-span-3 lg:mt-10">
+          {config.emailConfirmed && (
             <>
-              <a href={site.emailHref}>{site.email}</a>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
               <br />
             </>
           )}
-          <a href={site.phoneHref}>{site.phone}</a>
+          <a href={toTelHref(contact.phone)}>{contact.phone}</a>
           <br />
-          {site.location}
+          {contact.city}, {contact.country}
         </Sidenote>
       )}
     </Container>
@@ -120,7 +141,6 @@ const channels = contactChannels(settings, { phone: page.phoneLabel, email: page
 
 <script>
   import { initEnquiryForm } from '../../scripts/enquiry-form';
-  import { contactPage } from '../../data/contact';
 
-  initEnquiryForm(contactPage.status);
+  initEnquiryForm();
 </script>
