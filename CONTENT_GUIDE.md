@@ -116,7 +116,7 @@ The people shown on the home page and at the top of the Our people page are list
 
 **To swap a photo by hand:** upload the new photo to the same folder in `media` with **exactly the same file name** as the old one, replacing it. Then update its description in the content file.
 
-**To add a story by hand:** copy an existing story file in `content/news/`, give the copy a new name (its address), and change everything in it. Put its photos in a new folder, `media/news/<the same name>/`, and list them under `photos:` as `../../media/news/<the same name>/<photo file name>`.
+**To add a story by hand:** copy an existing story file in `content/news/`, give the copy a new name (its address), and change everything in it, including `web_address`, which must be the new name without `.md`. Put its photos in a new folder, `media/news/<the same name>/`, and list them under `photos:` as `../../media/news/<the same name>/<photo file name>`.
 
 ## Things that need a developer
 
