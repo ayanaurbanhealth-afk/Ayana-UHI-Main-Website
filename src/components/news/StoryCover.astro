@@ -27,7 +27,11 @@ const portrait = cover ? isPortrait(cover) : false;
       type="button"
       class="photo-open group block w-full cursor-zoom-in"
       data-viewer-open="0"
-      aria-label={fillIn(words.view_photo_label, { number: 1, total: photoCount, description: cover.alt_text })}
+      aria-label={fillIn(words.view_photo_label, {
+        number: 1,
+        total: photoCount,
+        description: cover.alt_text,
+      })}
     >
       <Image
         src={cover.file}
