@@ -457,6 +457,7 @@ content:
         fields:
           - name: seo
             component: seo
+            description: Leave the search description empty to use the sentence at the top of the page.
           - name: hero
             label: Top of the page (also the home page's What we do section)
             type: object
@@ -466,12 +467,6 @@ content:
               - name: photo
                 component: photo
                 label: Photo
-              - {
-                  name: photo_brief,
-                  label: What the photo should show (shown in an empty frame),
-                  type: text,
-                  required: true,
-                }
           - name: fields_of_practice
             label: Fields of practice
             type: object
@@ -492,7 +487,10 @@ content:
             type: object
             fields:
               - { name: title, label: Heading, type: string, required: true }
-              - { name: example_lead_in, label: Words above each example link, type: string }
+              - name: example_lead_in
+                label: Words above each example link
+                description: Shown above every example link.
+                type: string
               - name: items
                 label: Services
                 type: object
@@ -502,22 +500,32 @@ content:
                     summary: '{title}'
                 fields:
                   - name: id
-                    label: Web address name
-                    description: Small letters and hyphens, e.g. digital-solutions. Never change it once live.
+                    label: Web address name ⚙️ Technical
+                    description: '**Technical:** set it once when adding a service: small letters and hyphens, e.g. *digital-solutions*, which makes the link /what-we-do/#digital-solutions. Changing it later breaks links to this service.'
                     type: string
                     required: true
                     pattern:
                       { regex: '^[a-z0-9-]+$', message: 'Use small letters, numbers and hyphens only.' }
                   - { name: title, label: Service, type: string, required: true }
                   - { name: summary, label: Summary, type: text, required: true }
-                  - { name: example_text, label: Example link text, type: string }
-                  - { name: example_link, label: Example link address, type: string }
+                  - name: example_text
+                    label: Example link text
+                    description: Leave this and the address empty if there's no example.
+                    type: string
+                  - name: example_link
+                    label: Example link address ⚙️ Technical
+                    description: "**Technical:** a page on this site, e.g. */news/ecews-25-years/* or */our-work/#ecews-locate-hiv*. The site doesn't check it, so open the live page after saving and check the link works."
+                    type: string
           - name: how_we_work
             label: How we work
             type: object
             fields:
               - { name: title, label: Heading, type: string, required: true }
-              - { name: text, label: Text, type: text, required: true }
+              - name: text
+                label: Text
+                description: The numbers here repeat the home page's team figures (Home page → The team in figures). Change both together.
+                type: text
+                required: true
 
       - name: our_work
         label: Our work page

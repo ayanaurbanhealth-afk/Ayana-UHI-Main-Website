@@ -38,3 +38,13 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - **Why partner with us:** Ayana's "Value Proposition" document, 7 Dec 2026, word for word. It replaced the older profile p.4 wording, which also named the Gates Foundation.
 - **Governance:** the sentence under it is the Board of Trustees introduction (`people.yml`), and the people come from there too. The "Our core team" heading is from the organisational profile, p.4 ("Our Core Team"), owner's request 7 Dec 2026.
 - **Partners:** organisational profile, p.2 ("Partnerships and Networks"), word for word.
+
+## What we do page (`content/pages/what-we-do.yml`)
+
+- **Shared with the home page:** the heading, sentence, photo and services are also the home page's "What we do" section. The services heading ("How we help") is also the heading of that home section.
+- **Search:** the browser tab shows "<title> | <site name>". With no search description, the search-engine description is the sentence at the top of the page.
+- **Photo:** the owner's choice (10 Dec 2026), also shown whole (3:2) and large on the home page. **To do:** ask Ayana for the place and date.
+- **`photo_brief`:** what the photo should show. It appears in an empty frame on the home page if the photo is removed. Hidden in the Pages CMS form; edit it by hand.
+- **Example links:** `example_lead_in` is shown above each service's example link; use Ayana's exact words, leave empty until supplied. `example_text` / `example_link` are an optional link to an example of the work.
+- **Service ids:** `id` is the service's web address name (`/what-we-do/#id`). Never change it once live.
+- **How we work:** the sentence repeats the home page's team figures. The button under it is the menu button from `content/settings.yml` ("Partner with us").

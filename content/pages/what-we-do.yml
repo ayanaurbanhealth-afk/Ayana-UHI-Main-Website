@@ -1,22 +1,16 @@
-# What we do page (/what-we-do/), in the order visitors see it. The heading, sentence, photo and
-# services are also the "What we do" section of the home page.
 
 seo:
-  # Browser tab: "<title> | <site name>". The search-engine description is the hero text below.
   title: What we do
 
 hero:
   heading: Four fields of practice, five ways we help.
   text: We help organisations plan, deliver and improve health programmes.
-  # Owner's choice (10 Dec 2026): also shown whole (3:2) and large on the home page.
-  # Ask Ayana for the place and date.
   photo:
     file: ../../media/photos/ayana-team-office.jpg
     alt_text: Team members working at laptops around shared desks covered in files and registers, in an office with charts on the wall.
     caption: Supplied by Ayana Urban Health Initiative.
     credit: Ayana Urban Health Initiative
     hide_caption: true
-  # What the photo should show. Shown in an empty frame on the home page if the photo is removed.
   photo_brief: 'The photo the owner chose for the homepage What we do section: the team at work in an office.'
 
 fields_of_practice:
@@ -32,14 +26,9 @@ fields_of_practice:
       summary: The frontline of care, and the foundation of a fair, resilient health system.
 
 services:
-  # Also the heading of the home page's What we do section.
   title: How we help
-  # Optional words shown above each service's example link. Use Ayana's exact words; leave empty
-  # until supplied.
   example_lead_in: Works
   items:
-    # id: the service's web address name (/what-we-do/#id). Never change it once live.
-    # example_text / example_link: optional link to an example of the work.
     - id: strategy-and-programme-management
       title: Proposals, strategy and programme management
       summary: Funding proposals, strategic plans, workplans and hands-on management of complex programmes.
@@ -65,4 +54,3 @@ services:
 how_we_work:
   title: How we work
   text: Each engagement is staffed from 5 core staff, 10+ senior consultants and a network of 25+ specialists.
-  # The button under it is the menu button from content/settings.yml ("Partner with us").
