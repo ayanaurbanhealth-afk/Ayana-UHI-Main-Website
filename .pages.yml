@@ -1,0 +1,846 @@
+# Pages CMS settings (https://pagescms.org/docs). They tell the editor at app.pagescms.org which
+# files staff can edit and which form fields to show. Field names match the keys in content/.
+# Staff guide: CONTENT_GUIDE.md.
+
+media:
+  # Every photo and logo staff can change lives in media/. Content files point to photos with a
+  # path starting ../../media/ (from content/pages/ and content/news/), which is what Astro needs
+  # to compress them.
+  input: media
+  output: ../../media
+  categories: [image]
+
+settings:
+  content:
+    # Keep any value the form doesn't show (for example developer notes) when a file is saved.
+    merge: true
+
+components:
+  seo:
+    label: Search engines and browser tab
+    type: object
+    fields:
+      - name: title
+        label: Page title
+        description: Shown in the browser tab and in search results, followed by " | Ayana Urban Health Initiative".
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        description: One or two sentences shown under the title in search results.
+        type: text
+
+  photo:
+    label: Photo
+    type: object
+    fields:
+      - name: file
+        label: Photo file
+        type: image
+        required: true
+        options:
+          path: media/photos
+      - name: alt_text
+        label: Photo description (alt text)
+        description: What the photo shows, for people who can't see it. Required.
+        type: text
+        required: true
+      - name: caption
+        label: Caption
+        description: Where and when, e.g. "Community meeting in Abuja, Nigeria, April 2026."
+        type: text
+      - name: credit
+        label: Photographer or source
+        type: string
+      - name: credit_link
+        label: Link to the original (outside photos only)
+        type: string
+      - name: licence
+        label: Licence name (outside photos only)
+        type: string
+      - name: licence_link
+        label: Licence link
+        type: string
+      - name: cropped
+        label: Say "Cropped from the original." in the caption
+        type: boolean
+      - name: position
+        label: Part of the photo to keep when it is cropped
+        type: select
+        options:
+          values: [center, top, bottom, left, right]
+      - name: hide_caption
+        label: Hide the caption
+        type: boolean
+
+  person:
+    label: Person
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+      - name: name
+        label: Name (with title, e.g. Dr.)
+        description: The person's link on the Our people page is made from their name, so renaming them changes it.
+        type: string
+        required: true
+      - name: credentials
+        label: Degrees
+        type: string
+      - name: position
+        label: Role or position
+        type: string
+        required: true
+      - name: bio
+        label: Bio
+        description: Leave a blank line to start a new paragraph.
+        type: text
+        required: true
+      - name: note
+        label: Key fact (shown under the bio)
+        type: text
+      - name: photo
+        label: Portrait
+        description: Head and shoulders. Without a portrait, the person's initials show.
+        type: image
+        options:
+          path: media/people
+      - name: photo_position
+        label: Part of the portrait to keep (advanced)
+        description: 'Across and down, e.g. "50% 15%" keeps the head of a tall photo.'
+        type: string
+
+content:
+  - name: settings
+    label: Site settings (contact details, menu, footer)
+    type: file
+    path: content/settings.yml
+    fields:
+      - name: site_name
+        label: Organisation name
+        type: string
+        required: true
+      - name: short_name
+        label: Short name
+        type: string
+        required: true
+      - name: other_names
+        label: Other names people search for
+        type: string
+        list: true
+      - name: site_description
+        label: Description of Ayana for search engines
+        type: text
+        required: true
+      - name: contact
+        label: Contact details
+        description: The enquiry form's mailer (public/contact.php) repeats the phone number and email address. If you change them, ask a developer to change it too, or the change will not go live.
+        type: object
+        fields:
+          - { name: phone, label: Phone number, type: string, required: true }
+          - { name: email, label: Email address, type: string, required: true }
+          - { name: city, label: City, type: string, required: true }
+          - { name: country, label: Country, type: string, required: true }
+          - {
+              name: country_code,
+              label: Two-letter country code (search engines),
+              type: string,
+              required: true,
+            }
+          - { name: linkedin_text, label: LinkedIn link text, type: string, required: true }
+          - { name: linkedin_link, label: LinkedIn page address, type: string, required: true }
+      - name: menu
+        label: Menu
+        description: Change the words only. A page's address never changes.
+        type: object
+        list: true
+        fields:
+          - { name: text, label: Menu text, type: string, required: true }
+          - { name: link, label: Page address, type: string, required: true, readonly: true }
+      - name: menu_button
+        label: Button at the end of the menu
+        type: object
+        fields:
+          - { name: text, label: Button text, type: string, required: true }
+          - { name: link, label: Page address, type: string, required: true, readonly: true }
+      - name: header
+        label: Header words for screen readers and keyboard users
+        type: object
+        fields:
+          - { name: skip_link_text, label: Skip link, type: string, required: true }
+          - { name: logo_link_label, label: Logo link, type: string, required: true }
+          - { name: menu_label, label: Name of the menu, type: string, required: true }
+          - { name: open_menu_label, label: Menu button (closed), type: string, required: true }
+          - { name: close_menu_label, label: Menu button (open), type: string, required: true }
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - { name: contact_heading, label: Contact heading, type: string, required: true }
+          - { name: links_heading, label: Links heading, type: string, required: true }
+          - {
+              name: links_label,
+              label: Name of the footer links (screen readers),
+              type: string,
+              required: true,
+            }
+          - {
+              name: statement,
+              label: Last line (after "© year Ayana Urban Health Initiative."),
+              type: string,
+              required: true,
+            }
+      - name: photo_labels
+        label: Words used with photos
+        type: object
+        fields:
+          - { name: photo_by, label: Before the photographer's name, type: string, required: true }
+          - { name: cropped, label: Cropped note, type: string, required: true }
+          - { name: licence, label: Before the licence name, type: string, required: true }
+          - { name: photo_to_come, label: Empty photo frame, type: string, required: true }
+
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home page
+        type: file
+        path: content/pages/home.yml
+        fields:
+          - name: seo
+            component: seo
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - { name: title_start, label: Headline, first part, type: string, required: true }
+              - {
+                  name: title_highlight,
+                  label: Headline,
+                  middle part (in gold),
+                  type: string,
+                  required: true,
+                }
+              - { name: title_end, label: Headline, last part, type: string }
+              - { name: text, label: Sentence under the headline, type: text, required: true }
+              - { name: button_text, label: Main button text, type: string, required: true }
+              - { name: button_link, label: Main button link, type: string, required: true }
+              - { name: second_button_text, label: Second link text, type: string, required: true }
+              - { name: second_button_link, label: Second link, type: string, required: true }
+              - name: photo
+                component: photo
+                label: Background photo
+          - name: figures
+            label: The team in figures
+            type: object
+            fields:
+              - { name: caption, label: Heading, type: string, required: true }
+              - name: items
+                label: Figures
+                description: The last three also show on the About page.
+                type: object
+                list: true
+                fields:
+                  - { name: number, label: Number, type: string, required: true }
+                  - { name: label, label: What it counts, type: string, required: true }
+          - name: about
+            label: About us section
+            description: The text and photo are the About page's opening (About page → Top of the page).
+            type: object
+            fields:
+              - { name: label, label: Small label, type: string, required: true }
+              - { name: title, label: Heading, type: text, required: true }
+              - { name: button_text, label: Button text, type: string, required: true }
+          - name: what_we_do
+            label: What we do section
+            description: The heading, sentence, photo and services come from the What we do page.
+            type: object
+            fields:
+              - { name: label, label: Small label, type: string, required: true }
+              - { name: button_text, label: Button text, type: string, required: true }
+          - name: our_work
+            label: Selected engagements section
+            description: The heading, photo and engagements come from the Our work page.
+            type: object
+            fields:
+              - { name: label, label: Small label, type: string, required: true }
+              - { name: button_text, label: Button text, type: string, required: true }
+          - name: partners
+            label: Partner logos (also on the About page)
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - name: items
+                label: Partners
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{name}'
+                fields:
+                  - { name: name, label: Organisation name, type: string, required: true }
+                  - name: logo
+                    label: Logo (about 240 px on the long side)
+                    description: Without a logo, the name shows.
+                    type: image
+                    options:
+                      path: media/partners
+                  - name: dark_background
+                    label: Logo has its own dark background (keep it)
+                    type: boolean
+          - name: our_people
+            label: Our people section
+            type: object
+            fields:
+              - { name: label, label: Small label, type: string, required: true }
+              - { name: title, label: Heading, type: text, required: true }
+              - { name: button_text, label: Button text, type: string, required: true }
+              - name: portraits
+                label: Portraits shown, by name
+                description: Names exactly as on the Our people page (team first, then the board).
+                type: string
+                list: true
+          - name: latest_news
+            label: Latest news section
+            type: object
+            fields:
+              - { name: label, label: Small label, type: string, required: true }
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: button_text, label: Button text, type: string, required: true }
+
+      - name: about
+        label: About page
+        type: file
+        path: content/pages/about.yml
+        fields:
+          - name: seo
+            component: seo
+          - name: hero
+            label: Top of the page (also the home page's About us section)
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Introduction, type: text, required: true }
+              - name: photo
+                component: photo
+                label: Photo
+          - name: who_we_are
+            label: Who we are
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+          - name: mission_and_vision
+            label: Mission and vision
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - name: statements
+                label: Statements
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Title, type: string, required: true }
+                  - { name: text, label: Text, type: text, required: true }
+                  - name: icon
+                    label: Icon
+                    type: select
+                    options:
+                      values: [target, eye, scale, link, bulb, star]
+          - name: values
+            label: Our values
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - name: items
+                label: Values
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Value, type: string, required: true }
+                  - name: icon
+                    label: Icon
+                    type: select
+                    options:
+                      values: [target, eye, scale, link, bulb, star]
+                  - { name: text, label: Text, type: text, required: true }
+          - name: how_we_work
+            label: How we work
+            description: The figures under it are the home page's (without the first).
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+          - name: why_partner_with_us
+            label: Why partner with us
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: paragraphs, label: Paragraphs, type: text, list: true }
+          - name: governance
+            label: Governance
+            description: The sentence and the people come from the Our people page.
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: core_team_title, label: Core team heading, type: string, required: true }
+              - { name: core_team_link_text, label: Core team link text, type: string, required: true }
+              - { name: trustees_title, label: Board heading, type: string, required: true }
+              - { name: trustees_link_text, label: Board link text, type: string, required: true }
+          - name: partners
+            label: Partners
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+
+      - name: what_we_do
+        label: What we do page
+        type: file
+        path: content/pages/what-we-do.yml
+        fields:
+          - name: seo
+            component: seo
+          - name: hero
+            label: Top of the page (also the home page's What we do section)
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Sentence, type: text, required: true }
+              - name: photo
+                component: photo
+                label: Photo
+              - {
+                  name: photo_brief,
+                  label: What the photo should show (shown in an empty frame),
+                  type: text,
+                  required: true,
+                }
+          - name: fields_of_practice
+            label: Fields of practice
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - name: items
+                label: Fields
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{title}'
+                fields:
+                  - { name: title, label: Field, type: string, required: true }
+                  - { name: summary, label: Summary, type: text, required: true }
+          - name: services
+            label: Services (also listed on the home page)
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: example_lead_in, label: Words above each example link, type: string }
+              - name: items
+                label: Services
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{title}'
+                fields:
+                  - name: id
+                    label: Web address name
+                    description: Small letters and hyphens, e.g. digital-solutions. Never change it once live.
+                    type: string
+                    required: true
+                    pattern:
+                      { regex: '^[a-z0-9-]+$', message: 'Use small letters, numbers and hyphens only.' }
+                  - { name: title, label: Service, type: string, required: true }
+                  - { name: summary, label: Summary, type: text, required: true }
+                  - { name: example_text, label: Example link text, type: string }
+                  - { name: example_link, label: Example link address, type: string }
+          - name: how_we_work
+            label: How we work
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+
+      - name: our_work
+        label: Our work page
+        type: file
+        path: content/pages/our-work.yml
+        fields:
+          - name: seo
+            component: seo
+          - name: hero
+            label: Top of the page (also the home page's Selected engagements section)
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Introduction, type: text }
+              - name: photo
+                component: photo
+                label: Photo
+              - { name: mirror_photo, label: Show the photo mirrored at the top of this page, type: boolean }
+              - {
+                  name: photo_brief,
+                  label: What the photo should show (shown in an empty frame),
+                  type: text,
+                  required: true,
+                }
+          - {
+              name: jump_label,
+              label: Name of the list of engagements (screen readers),
+              type: string,
+              required: true,
+            }
+          - name: featured
+            label: Featured engagement
+            type: object
+            fields:
+              - { name: label, label: Small label, type: string, required: true }
+              - name: id
+                label: Web address name
+                description: Never change it once live.
+                type: string
+                required: true
+                pattern: { regex: '^[a-z0-9-]+$', message: 'Use small letters, numbers and hyphens only.' }
+              - { name: organisation, label: Name, type: string, required: true }
+              - { name: service, label: Service (shown in the home page list), type: string, required: true }
+              - { name: summary, label: Summary, type: text, required: true }
+              - name: facts
+                label: Facts
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Label, type: string, required: true }
+                  - { name: value, label: Value, type: string, required: true }
+              - name: photo
+                component: photo
+                label: Photo (from this work only; no patients' faces)
+              - { name: photo_brief, label: What the photo should show, type: text, required: true }
+          - name: other_engagements
+            label: Other engagements
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: story_lead_in, label: Words above each story link, type: string }
+              - name: items
+                label: Engagements
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: '{organisation}'
+                fields:
+                  - name: id
+                    label: Web address name
+                    description: Small letters and hyphens. Never change it once live.
+                    type: string
+                    required: true
+                    pattern:
+                      { regex: '^[a-z0-9-]+$', message: 'Use small letters, numbers and hyphens only.' }
+                  - { name: organisation, label: Organisation, type: string, required: true }
+                  - { name: place, label: Place, type: string, required: true }
+                  - { name: service, label: Service, type: string, required: true }
+                  - { name: description, label: Description, type: text, required: true }
+                  - { name: story_text, label: Story link text, type: string }
+                  - { name: story_link, label: Story link address, type: string }
+
+      - name: people
+        label: Our people page
+        type: file
+        path: content/pages/people.yml
+        fields:
+          - name: seo
+            component: seo
+          - name: hero
+            label: Top of the page
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Introduction, type: text, required: true }
+              - name: portraits
+                label: The three portraits beside the heading, by name
+                type: string
+                list: { min: 1, max: 3 }
+          - {
+              name: jump_label,
+              label: Name of the section links (screen readers),
+              type: string,
+              required: true,
+            }
+          - name: team
+            label: Our team
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - name: members
+                label: Team members
+                component: person
+          - name: board
+            label: Board of Trustees
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string, required: true }
+              - name: intro
+                label: Introduction (also the Governance text on the home and About pages)
+                type: text
+                required: true
+              - name: members
+                label: Trustees
+                component: person
+
+      - name: news_page
+        label: News page and story page words
+        type: file
+        path: content/pages/news.yml
+        fields:
+          - name: seo
+            component: seo
+          - { name: label, label: Small label, type: string, required: true }
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: intro, label: Introduction, type: text, required: true }
+          - { name: featured_label, label: Label of the large featured story, type: string, required: true }
+          - { name: list_heading, label: Heading of the list of stories, type: string, required: true }
+          - {
+              name: filters_label,
+              label: Name of the filter buttons (screen readers),
+              type: string,
+              required: true,
+            }
+          - { name: filter_all, label: Filter button for all stories, type: string, required: true }
+          - name: filter_names
+            label: Filter button names
+            type: object
+            fields:
+              - { name: Milestone, label: Milestones, type: string, required: true }
+              - { name: Partnership, label: Partnerships, type: string, required: true }
+              - { name: Engagement, label: Engagements, type: string, required: true }
+              - { name: Perspective, label: Perspectives, type: string, required: true }
+              - { name: Article, label: Articles, type: string, required: true }
+          - { name: filter_status_all, label: Read out when all stories show, type: string, required: true }
+          - name: filter_status_some
+            label: Read out after choosing a filter
+            description: '{count} becomes the number of stories, {filter} the filter name.'
+            type: string
+            required: true
+          - name: story
+            label: Words on every story page
+            type: object
+            fields:
+              - { name: back_link_text, label: Link back to all news, type: string, required: true }
+              - { name: at_a_glance, label: Side panel heading, type: string, required: true }
+              - { name: glance_type, label: Type label, type: string, required: true }
+              - { name: glance_partner, label: Partner label, type: string, required: true }
+              - { name: glance_place, label: Place label, type: string, required: true }
+              - { name: glance_date, label: Date label, type: string, required: true }
+              - { name: photos_heading, label: Photo strip heading, type: string, required: true }
+              - name: view_photo_label
+                label: Photo button (screen readers)
+                description: '{number}, {total} and {description} are filled in for each photo.'
+                type: string
+                required: true
+              - { name: previous_photos_label, label: Photo strip back button, type: string, required: true }
+              - { name: next_photos_label, label: Photo strip forward button, type: string, required: true }
+              - { name: photo_viewer_label, label: Photo viewer name, type: string, required: true }
+              - { name: previous_photo_label, label: Viewer back button, type: string, required: true }
+              - { name: next_photo_label, label: Viewer forward button, type: string, required: true }
+              - { name: close_viewer_label, label: Viewer close button, type: string, required: true }
+              - { name: share_heading, label: Share heading, type: string, required: true }
+              - { name: share_linkedin, label: LinkedIn link, type: string, required: true }
+              - { name: share_whatsapp, label: WhatsApp link, type: string, required: true }
+              - { name: copy_link, label: Copy link button, type: string, required: true }
+              - { name: link_copied, label: After copying, type: string, required: true }
+              - {
+                  name: new_tab_note,
+                  label: Note for links that open a new tab,
+                  type: string,
+                  required: true,
+                }
+              - { name: more_stories_heading, label: More stories heading, type: string, required: true }
+              - { name: all_news_button, label: All news button, type: string, required: true }
+
+      - name: contact
+        label: Contact page (and the contact sections)
+        type: file
+        path: content/pages/contact.yml
+        fields:
+          - name: seo
+            component: seo
+          - name: hero
+            label: Top of the page (also the contact section on the home and About pages)
+            type: object
+            fields:
+              - { name: heading, label: Heading, type: text, required: true }
+              - { name: text, label: Text, type: text, required: true }
+              - name: side_image
+                label: Logo symbol on the right
+                type: image
+                required: true
+                options:
+                  path: media/brand
+          - {
+              name: section_label,
+              label: Small label of the home and About contact sections,
+              type: string,
+              required: true,
+            }
+          - {
+              name: form_button_text,
+              label: Button to the form (home and About),
+              type: string,
+              required: true,
+            }
+          - { name: phone_label, label: Phone label, type: string, required: true }
+          - { name: email_label, label: Email label, type: string, required: true }
+          - name: form
+            label: Enquiry form
+            description: The enquiry form's mailer (public/contact.php) repeats the topics and the messages. Changes to those need a developer, or they will not go live.
+            type: object
+            fields:
+              - { name: name_label, label: Name field, type: string, required: true }
+              - { name: organisation_label, label: Organisation field, type: string, required: true }
+              - { name: email_label, label: Email field, type: string, required: true }
+              - { name: email_hint, label: Email hint, type: string, required: true }
+              - { name: phone_label, label: Phone field, type: string, required: true }
+              - { name: topic_label, label: Topic question, type: string, required: true }
+              - name: topics
+                label: Topic choices (developer)
+                type: object
+                list: true
+                readonly: true
+                fields:
+                  - { name: code, label: Code, type: string }
+                  - { name: text, label: Text, type: string }
+              - { name: message_label, label: Message field, type: string, required: true }
+              - { name: message_hint, label: Message hint, type: string, required: true }
+              - { name: optional_text, label: After optional fields, type: string, required: true }
+              - { name: spam_trap_label, label: Hidden spam-trap field, type: string, required: true }
+              - { name: send_button, label: Send button, type: string, required: true }
+              - { name: sending_button, label: Send button while sending, type: string, required: true }
+              - name: messages
+                label: Form messages (developer)
+                type: object
+                readonly: true
+                fields:
+                  - { name: one_problem, label: One answer missing, type: string }
+                  - { name: several_problems, label: Several answers missing, type: string }
+                  - { name: sent, label: Sent, type: string }
+                  - { name: failed, label: Not sent, type: string }
+                  - { name: name_missing, label: Name missing, type: string }
+                  - { name: email_missing, label: Email missing, type: string }
+                  - { name: email_wrong, label: Email not valid, type: string }
+                  - { name: message_missing, label: Message missing, type: string }
+                  - { name: message_too_short, label: Message too short, type: string }
+          - { name: prefer_to_call, label: Note beside the form, type: string, required: true }
+
+      - name: not_found
+        label: Page not found
+        type: file
+        path: content/pages/not-found.yml
+        fields:
+          - name: seo
+            component: seo
+          - { name: heading, label: Heading, type: string, required: true }
+          - { name: home_link_text, label: Link to the home page, type: string, required: true }
+
+  - name: news
+    label: News and articles
+    type: collection
+    path: content/news
+    format: yaml-frontmatter
+    filename:
+      # The file name is the story's web address (/news/<name>/). It is suggested from the title
+      # when the story is created; shorten it then. Never change it once the story is live.
+      template: '{primary}.md'
+      field: create
+    view:
+      fields: [title, date, type]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: date
+        label: Date
+        description: Year and month (2026-06), or year, month and day (2026-06-15).
+        type: string
+        pattern:
+          { regex: '^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$', message: 'Write the date like 2026-06 or 2026-06-15.' }
+      - name: order
+        label: Order number
+        description: Breaks ties between stories with the same date. Use the next free number (one higher than the highest so far).
+        type: number
+        required: true
+        options:
+          min: 1
+      - name: type
+        label: Kind of story
+        type: select
+        required: true
+        options:
+          values: [Milestone, Partnership, Engagement, Perspective, Article]
+      - { name: partner, label: Partner organisation, type: string }
+      - { name: place, label: Place (only as the story states it), type: string }
+      - name: summary
+        label: Short summary
+        description: For story lists and link previews. Leave empty to use the first paragraph.
+        type: text
+      - name: quote
+        label: Pulled quote
+        description: Copy it word for word from the story text, or the site will not go live.
+        type: text
+      - name: featured
+        label: Show as the featured story on the News page
+        description: Without one, the newest story is featured.
+        type: boolean
+      - name: photos
+        label: Photos (the first is the main photo)
+        description: Every story except an article needs at least one photo.
+        type: object
+        list: true
+        fields:
+          - name: file
+            label: Photo file
+            type: image
+            required: true
+            options:
+              path: media/news
+          - name: alt_text
+            label: Photo description (alt text)
+            description: What the photo shows, for people who can't see it. Required.
+            type: text
+            required: true
+          - { name: caption, label: Caption, type: text }
+      - name: body
+        label: Story text
+        type: rich-text
+      - name: figures
+        label: Headline figures (optional)
+        description: e.g. "2 days" / "interactive learning".
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Figure, type: string, required: true }
+          - { name: label, label: What it counts, type: string, required: true }
+      - name: body_photos
+        label: Photos in the story text (advanced)
+        description: Which extra photos go between paragraphs. Leave empty for all.
+        type: select
+        options:
+          values: [all, portrait, landscape, none]
+      - name: opening_without_photos
+        label: Keep the opening paragraphs free of photos (advanced)
+        type: boolean
+      - name: first_body_photo_after_block
+        label: Put the first photo after this paragraph number (advanced)
+        type: number
+        options:
+          min: 1
+      - name: uncropped_cover
+        label: Show the whole main photo in story lists, uncropped (posters)
+        type: boolean
