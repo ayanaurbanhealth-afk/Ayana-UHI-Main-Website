@@ -2,13 +2,16 @@
 import '../styles/global.css';
 import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import publicSansLatin from '@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2?url';
-import { site } from '../data/site';
+import { config } from '../config';
 import { assetUrl } from '../lib/asset-url';
+import { getSettings } from '../lib/content';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 
 interface Props {
-  title?: string;
+  /** The browser-tab and search-result title, in full (see lib/page-title.ts). */
+  title: string;
+  /** The search-result description. Defaults to the site description in content/settings.yml. */
   description?: string;
   overlayHeader?: boolean;
   /** Link-preview image for this page (e.g. a news story's photo). Defaults to the logo card. */
@@ -16,17 +19,19 @@ interface Props {
   /** Keep this page out of search results (the 404 page). */
   noindex?: boolean;
 }
+const settings = await getSettings();
+const { contact } = settings;
 const {
-  title = site.defaultTitle,
-  description = site.description,
+  title,
+  description = settings.site_description,
   overlayHeader = false,
   image,
   noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image?.src ?? site.logo.social, Astro.site);
+const ogImage = new URL(image?.src ?? config.logo.social, Astro.site);
 const ogImageSize = image ? { width: image.width, height: image.height } : { width: 1200, height: 630 };
-const ogImageAlt = image?.alt ?? site.name;
+const ogImageAlt = image?.alt ?? settings.site_name;
 ---
 
 <!doctype html>
@@ -41,10 +46,10 @@ const ogImageAlt = image?.alt ?? site.name;
     {/* The two Latin font files the first screen needs; preloading them avoids a visible font swap. */}
     <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={publicSansLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/png" sizes="32x32" href={assetUrl(site.logo.icon)} />
-    <link rel="icon" type="image/png" sizes="192x192" href={assetUrl(site.logo.iconLarge)} />
-    <link rel="apple-touch-icon" href={assetUrl(site.logo.appleTouchIcon)} />
-    <meta name="theme-color" content={site.themeColor} />
+    <link rel="icon" type="image/png" sizes="32x32" href={assetUrl(config.logo.icon)} />
+    <link rel="icon" type="image/png" sizes="192x192" href={assetUrl(config.logo.iconLarge)} />
+    <link rel="apple-touch-icon" href={assetUrl(config.logo.appleTouchIcon)} />
+    <meta name="theme-color" content={config.themeColor} />
 
     <meta property="og:type" content="website" />
     {/* Section reveals (styles/global.css): hide blocks before the first paint, but only when motion is
@@ -64,7 +69,7 @@ const ogImageAlt = image?.alt ?? site.name;
         }, 3000);
       })();
     </script>
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={settings.site_name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -80,19 +85,19 @@ const ogImageAlt = image?.alt ?? site.name;
       set:html={JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'NGO',
-        name: site.name,
-        alternateName: site.short,
-        description: site.description,
-        telephone: site.phone,
-        email: site.emailConfirmed ? site.email : undefined,
+        name: settings.site_name,
+        alternateName: settings.short_name,
+        description: settings.site_description,
+        telephone: contact.phone,
+        email: config.emailConfirmed ? contact.email : undefined,
         address: {
           '@type': 'PostalAddress',
-          addressLocality: site.address.city,
-          addressCountry: site.address.countryCode,
+          addressLocality: contact.city,
+          addressCountry: contact.country_code,
         },
         url: Astro.site?.toString(),
         // Always the square logo, never the page's share image (that was a story's photo on stories).
-        logo: new URL(assetUrl(site.logo.iconLarge), Astro.site).toString(),
+        logo: new URL(assetUrl(config.logo.iconLarge), Astro.site).toString(),
       })}
     />
     {/* The site's name for Google's search results; Google reads it from the home page only. */}
@@ -103,9 +108,8 @@ const ogImageAlt = image?.alt ?? site.name;
         set:html={JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: site.name,
-          // Other names the owner confirmed (14 Dec 2026).
-          alternateName: [site.short, 'Ayana Urban Health', 'Ayana Urban', 'Ayana'],
+          name: settings.site_name,
+          alternateName: [settings.short_name, ...settings.other_names],
           url: Astro.site?.toString(),
         })}
       />

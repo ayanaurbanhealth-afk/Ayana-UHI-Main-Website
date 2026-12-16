@@ -9,10 +9,12 @@ import Sidenote from '../../components/ui/Sidenote.astro';
 import { contactPage as page } from '../../data/contact';
 import { site } from '../../data/site';
 import { contactChannels } from '../../lib/contact-channels';
+import { getSettings } from '../../lib/content';
 
+const settings = await getSettings();
 const { fields } = page;
 const directIntro = site.emailConfirmed ? page.introDirect : page.introPhone;
-const channels = contactChannels({ phone: page.phoneLabel, email: page.emailLabel });
+const channels = contactChannels(settings, { phone: page.phoneLabel, email: page.emailLabel });
 ---
 
 <Layout title={page.title} description={page.description} overlayHeader>

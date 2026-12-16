@@ -1,12 +1,13 @@
 // All copy for the About page (/about/), in page order. Edit text here, not in the page.
 // Rule: no new copy for Ayana. Each block names its source. Where the homepage already holds the
 // same text, it is taken from home.ts so both places always match.
+import { site } from './site';
 import type { IconName } from '../components/ui/icons';
 import { about, figures, team } from './home';
 import { pageTitle } from '../lib/page-title';
 
 export const aboutPage = {
-  title: pageTitle('About'),
+  title: pageTitle('About', site.name),
   // Organisational profile, p.1 ("About us"), first sentence.
   description:
     'Ayana Urban Health Initiative (Ayana UHI) is a Nigerian non-profit consulting organisation headquartered in Abuja, Nigeria.',

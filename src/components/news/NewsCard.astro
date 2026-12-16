@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { newsDate, newsHref, newsQuote, newsSummary, type NewsStory } from '../../lib/news';
-import { site } from '../../data/site';
+import { config } from '../../config';
 import { assetUrl } from '../../lib/asset-url';
 
 /**
@@ -77,7 +77,7 @@ const details = [story.data.type, story.data.place, date].filter(Boolean);
           aria-hidden="true"
         >
           <div class="grid flex-1 place-items-center">
-            <img src={assetUrl(site.logo.onDark)} alt="" width="550" height="150" class="w-4/5 max-w-xl" />
+            <img src={assetUrl(config.logo.onDark)} alt="" width="550" height="150" class="w-4/5 max-w-xl" />
           </div>
           <p class="line-clamp-3 max-w-xl border-l-2 border-gold pl-4 font-display text-h4 italic">
             {coverText}
@@ -105,7 +105,7 @@ const details = [story.data.type, story.data.place, date].filter(Boolean);
     ) : (
       <div class="flex aspect-3/2 flex-col gap-4 bg-ink p-6 text-on-ink" aria-hidden="true">
         <div class="grid flex-1 place-items-center">
-          <img src={assetUrl(site.logo.onDark)} alt="" width="550" height="150" class="w-4/5" />
+          <img src={assetUrl(config.logo.onDark)} alt="" width="550" height="150" class="w-4/5" />
         </div>
         <p class="line-clamp-2 border-l-2 border-gold pl-3 font-display text-small italic">{coverText}</p>
       </div>

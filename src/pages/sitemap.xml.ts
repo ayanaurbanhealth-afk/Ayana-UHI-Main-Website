@@ -1,15 +1,16 @@
 import type { APIRoute } from 'astro';
-import { mainNav, primaryCta } from '../data/site';
+import { getSettings } from '../lib/content';
 import { getNews } from '../lib/news';
 
 /**
  * The list of pages for search engines (https://ayanaurbanhealth.com/sitemap.xml), built from the
- * menu and the news stories, so a new page in `mainNav` or a new story appears here by itself.
+ * menu (content/settings.yml) and the news stories, so a new menu page or a new story appears here by itself.
  * robots.txt points crawlers to it. No package needed.
  */
 export const GET: APIRoute = async ({ site }) => {
   const stories = await getNews();
-  const pages = ['/', ...mainNav.map((link) => link.href), primaryCta.href];
+  const { menu, menu_button } = await getSettings();
+  const pages = ['/', ...menu.map((item) => item.link), menu_button.link];
   const urls = [
     ...[...new Set(pages)].map((path) => ({ loc: new URL(path, site).href, lastmod: undefined })),
     ...stories.map((story) => ({

@@ -1,0 +1,6 @@
+# Home page (/), in the order visitors see it.
+
+seo:
+  # The browser-tab and search-result title, in full. (The description search engines show is
+  # site_description in content/settings.yml.)
+  title: Ayana Urban Health Initiative | Public health consultancy, Nigeria

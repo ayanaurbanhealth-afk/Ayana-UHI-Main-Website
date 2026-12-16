@@ -1,8 +1,9 @@
 ---
 import Container from '../ui/Container.astro';
 import Icon from '../ui/Icon.astro';
-import { mainNav, primaryCta, site } from '../../data/site';
+import { config } from '../../config';
 import { assetUrl } from '../../lib/asset-url';
+import { getSettings } from '../../lib/content';
 
 /** Pass the current page's path so its nav link is marked aria-current. */
 interface Props {
@@ -10,6 +11,8 @@ interface Props {
   overlay?: boolean;
 }
 const { currentPath = '/', overlay = false } = Astro.props;
+// Words and links: content/settings.yml (menu, menu_button, header).
+const { menu, menu_button: button, header } = await getSettings();
 // A page link is current on that page and on pages below it (News stays marked on a story).
 const isCurrent = (href: string) =>
   href === currentPath || (!href.includes('#') && href !== '/' && currentPath.startsWith(href));
@@ -28,12 +31,12 @@ const navLink =
     href="#main"
     class="label absolute top-2 left-4 inline-flex min-h-11 -translate-y-20 items-center bg-ink px-4 text-paper transition-transform focus:translate-y-0"
   >
-    Skip to content
+    {header.skip_link_text}
   </a>
   <Container class="flex h-header items-center justify-between gap-6">
-    <a href="/" class="-my-2 shrink-0 py-2" aria-label={`${site.name}, home`}>
+    <a href="/" class="-my-2 shrink-0 py-2" aria-label={header.logo_link_label}>
       <img
-        src={assetUrl(site.logo.onLight)}
+        src={assetUrl(config.logo.onLight)}
         alt=""
         width="161"
         height="44"
@@ -41,7 +44,7 @@ const navLink =
       />
       {overlay && (
         <img
-          src={assetUrl(site.logo.onDark)}
+          src={assetUrl(config.logo.onDark)}
           alt=""
           width="161"
           height="44"
@@ -49,22 +52,22 @@ const navLink =
         />
       )}
     </a>
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
-      {mainNav.map((link) => (
+    <nav class="hidden items-center gap-8 lg:flex" aria-label={header.menu_label}>
+      {menu.map((item) => (
         <a
-          href={link.href}
+          href={item.link}
           class:list={[navLink, 'header-link']}
-          aria-current={isCurrent(link.href) ? 'page' : undefined}
+          aria-current={isCurrent(item.link) ? 'page' : undefined}
         >
-          {link.label}
+          {item.text}
         </a>
       ))}
       <a
-        href={primaryCta.href}
-        aria-current={isCurrent(primaryCta.href) ? 'page' : undefined}
+        href={button.link}
+        aria-current={isCurrent(button.link) ? 'page' : undefined}
         class="header-cta inline-flex min-h-11 items-center rounded-xs bg-ink px-4 text-small font-semibold text-paper transition-colors hover:bg-ink-strong active:translate-y-px aria-[current=page]:bg-paper-sunk aria-[current=page]:text-ink"
       >
-        {primaryCta.label}
+        {button.text}
       </a>
     </nav>
     <button
@@ -72,22 +75,29 @@ const navLink =
       data-menu-toggle
       aria-expanded="false"
       aria-controls="mobile-menu"
-      aria-label="Open menu"
+      aria-label={header.open_menu_label}
+      data-open-label={header.open_menu_label}
+      data-close-label={header.close_menu_label}
       class="-mr-2 grid size-12 place-items-center text-ink lg:hidden"
     >
       <Icon name="menu" size={24} class="in-aria-expanded:hidden" />
       <Icon name="close" size={24} class="hidden in-aria-expanded:block" />
     </button>
   </Container>
-  <nav id="mobile-menu" data-menu aria-label="Main" class="hidden border-t border-rule bg-paper lg:hidden">
+  <nav
+    id="mobile-menu"
+    data-menu
+    aria-label={header.menu_label}
+    class="hidden border-t border-rule bg-paper lg:hidden"
+  >
     <Container class="flex flex-col pb-6">
-      {[...mainNav, primaryCta].map((link) => (
+      {[...menu, button].map((item) => (
         <a
-          href={link.href}
-          aria-current={isCurrent(link.href) ? 'page' : undefined}
+          href={item.link}
+          aria-current={isCurrent(item.link) ? 'page' : undefined}
           class="flex min-h-14 items-center border-b border-rule font-display text-h4 text-ink active:bg-paper-sunk aria-[current=page]:underline"
         >
-          {link.label}
+          {item.text}
         </a>
       ))}
     </Container>

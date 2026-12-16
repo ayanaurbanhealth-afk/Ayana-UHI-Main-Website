@@ -3,10 +3,11 @@ import TextLink from '../ui/TextLink.astro';
 import Button from '../ui/Button.astro';
 import Section from '../ui/Section.astro';
 import { contact } from '../../data/home';
-import { site } from '../../data/site';
+import { config } from '../../config';
+import { getSettings } from '../../lib/content';
 import { contactChannels } from '../../lib/contact-channels';
 
-const channels = contactChannels(contact.channels);
+const channels = contactChannels(await getSettings(), contact.channels);
 ---
 
 <Section id="contact" intro={contact.intro} tone="sunk">
@@ -23,7 +24,7 @@ const channels = contactChannels(contact.channels);
       </div>
     ))}
   </dl>
-  {site.formEnabled && (
+  {config.formEnabled && (
     <Button href={contact.formAction.href} class="mt-10">
       {contact.formAction.label}
     </Button>

@@ -14,6 +14,7 @@ import StoryBody from '../../components/news/StoryBody.astro';
 import StoryCover from '../../components/news/StoryCover.astro';
 import StoryGlance from '../../components/news/StoryGlance.astro';
 import { newsPage as page } from '../../data/news';
+import { getSettings } from '../../lib/content';
 import { pageTitle } from '../../lib/page-title';
 import { getNews, newsHref, newsSummary, type NewsStory } from '../../lib/news';
 
@@ -27,6 +28,7 @@ interface Props {
   stories: NewsStory[];
 }
 const { story, stories } = Astro.props;
+const { site_name } = await getSettings();
 const { photos } = story.data;
 // Articles may have no photo: then there is no cover, no photo viewer and the default link preview.
 const cover = photos[0];
@@ -46,7 +48,11 @@ const previewImage =
     : undefined;
 ---
 
-<Layout title={pageTitle(story.data.title)} description={newsSummary(story, 160)} image={previewImage}>
+<Layout
+  title={pageTitle(story.data.title, site_name)}
+  description={newsSummary(story, 160)}
+  image={previewImage}
+>
   <div class="reading-progress" aria-hidden="true" data-reading-progress></div>
 
   <article aria-labelledby="story-title" class="pt-10 pb-section sm:pt-16" data-story>

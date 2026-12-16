@@ -11,6 +11,7 @@
 // board-bios-full-v1-7dec.txt, outside the site. Trustees are in the document's order (no board roles such
 // as Chair were given). Which photo belongs to which trustee still needs Ayana's confirmation for
 // Ifesi, Eyo and Ndulue (their photos came after their bios in the document; the others before).
+import { site } from './site';
 import type { ImageMetadata } from 'astro';
 import olawaleSalami from '../assets/board/olawale-salami.jpg';
 import terrenceEpieBeteck from '../assets/board/terrence-epie-beteck.png';
@@ -44,7 +45,7 @@ export interface PeopleSection {
 }
 
 export const peoplePage = {
-  title: pageTitle('Our people'),
+  title: pageTitle('Our people', site.name),
   description:
     'The team and Board of Trustees of Ayana Urban Health Initiative: public health, research and development specialists working across Africa.',
   label: 'Our people',

@@ -1,0 +1,9 @@
+# The "Page not found" page, shown when an address doesn't exist (kept out of search results).
+# Wording proposed 13 Dec 2026, minimal and awaiting Ayana's OK. The links under the heading are
+# "Home" and then the menu from content/settings.yml.
+
+seo:
+  # Browser tab: "<title> | <site name>".
+  title: Page not found
+heading: Page not found
+home_link_text: Home

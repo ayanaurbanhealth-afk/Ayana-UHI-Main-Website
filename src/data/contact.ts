@@ -5,7 +5,7 @@ import { site } from './site';
 import type { SelectOption } from './types';
 
 export const contactPage = {
-  title: pageTitle('Contact'),
+  title: pageTitle('Contact', site.name),
   description: `Contact ${site.short} in ${site.address.country} about a health programme, proposal or evaluation.`,
   label: 'Contact',
   // Owner request, 7 Dec 2026: every contact section uses the exact same heading and text, so they

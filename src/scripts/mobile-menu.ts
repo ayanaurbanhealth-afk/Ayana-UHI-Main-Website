@@ -1,5 +1,7 @@
 // Opens and closes the mobile nav from the hamburger button. It also closes after a link is chosen,
 // on Escape, and when the window widens to the desktop layout (where the menu is hidden by CSS).
+// The button's two labels come from content/settings.yml (header), through data-open-label and
+// data-close-label on the button.
 
 /** Tailwind's `lg` breakpoint (1024px), where the desktop nav takes over. */
 const DESKTOP_LAYOUT = '(min-width: 64rem)';
@@ -12,7 +14,8 @@ export function initMobileMenu(): void {
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    const label = open ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
+    if (label) toggle.setAttribute('aria-label', label);
     menu.classList.toggle('hidden', !open);
   };
 

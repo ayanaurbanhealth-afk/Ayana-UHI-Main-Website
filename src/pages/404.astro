@@ -1,26 +1,29 @@
 ---
 import Container from '../components/ui/Container.astro';
 import TextLink from '../components/ui/TextLink.astro';
-import { mainNav, primaryCta, site } from '../data/site';
 import Layout from '../layouts/Layout.astro';
+import { getPage, getSettings } from '../lib/content';
+import { pageTitle } from '../lib/page-title';
 
 // Shown when an address doesn't exist (public/.htaccess: ErrorDocument 404 /404.html). Kept out of
-// search results. Wording proposed 13 Dec 2026, minimal and awaiting Ayana's OK: the heading
-// "Page not found" and a "Home" link; the other links reuse the menu's own labels.
-const links = [{ href: '/', label: 'Home' }, ...mainNav, primaryCta];
+// search results. Words: content/pages/not-found.yml; the links after "Home" are the menu from
+// content/settings.yml.
+const page = await getPage('notFoundPage');
+const { site_name, menu, menu_button } = await getSettings();
+const links = [{ link: '/', text: page.home_link_text }, ...menu, menu_button];
 ---
 
-<Layout title={`Page not found | ${site.name}`} noindex>
+<Layout title={pageTitle(page.seo.title, site_name)} noindex>
   <section aria-labelledby="not-found-title" class="pt-16 pb-section sm:pt-24">
     <Container>
       <h1 id="not-found-title" class="font-display text-h1 font-normal">
-        Page not found
+        {page.heading}
       </h1>
       <ul class="mt-10 grid max-w-measure gap-y-2">
-        {links.map((link) => (
+        {links.map((item) => (
           <li>
-            <TextLink href={link.href} class="text-lede">
-              {link.label}
+            <TextLink href={item.link} class="text-lede">
+              {item.text}
             </TextLink>
           </li>
         ))}

@@ -1,8 +1,9 @@
 // Copy for the news pages. Heading and introduction are Ayana's own words (Stories of Change, Dec 2026).
+import { site } from './site';
 import { pageTitle } from '../lib/page-title';
 
 export const newsPage = {
-  title: pageTitle('News and articles'),
+  title: pageTitle('News and articles', site.name),
   label: 'News and articles',
   heading: 'News stories that inspire change',
   tagline: 'Transforming ideas into impact.',

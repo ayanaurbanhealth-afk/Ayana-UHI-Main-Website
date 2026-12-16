@@ -62,9 +62,73 @@ const news = defineCollection({
       }),
 });
 
-const contact = defineCollection({
-  loader: glob({ pattern: 'contact.yml', base: './content/pages' }),
+// ---------------------------------------------------------------------------------------------
+// Site settings and pages: one YAML file each, in content/ and content/pages/. The rules below say
+// what each file must contain; a file that breaks them stops the build with a message naming the
+// field, so a bad edit never goes live.
+
+/** A link with its visible text. Page addresses start with a slash, e.g. /contact/. */
+const link = z.object({ text: z.string(), link: z.string() });
+
+const settings = defineCollection({
+  loader: glob({ pattern: 'settings.yml', base: './content' }),
+  schema: z.object({
+    site_name: z.string(),
+    short_name: z.string(),
+    other_names: z.array(z.string()),
+    site_description: z.string(),
+    contact: z.object({
+      phone: z.string(),
+      email: z.string(),
+      city: z.string(),
+      country: z.string(),
+      country_code: z.string().length(2),
+      linkedin_text: z.string(),
+      linkedin_link: z.string(),
+    }),
+    menu: z.array(link),
+    menu_button: link,
+    header: z.object({
+      skip_link_text: z.string(),
+      logo_link_label: z.string(),
+      menu_label: z.string(),
+      open_menu_label: z.string(),
+      close_menu_label: z.string(),
+    }),
+    footer: z.object({
+      contact_heading: z.string(),
+      links_heading: z.string(),
+      links_label: z.string(),
+      statement: z.string(),
+    }),
+    photo_labels: z.object({
+      photo_by: z.string(),
+      cropped: z.string(),
+      licence: z.string(),
+      photo_to_come: z.string(),
+    }),
+  }),
+});
+
+/** A page file: content/pages/<name>.yml. */
+const pageFile = (name: string) => glob({ pattern: `${name}.yml`, base: './content/pages' });
+
+/** Search-engine title and description for a page. */
+const seo = z.object({ title: z.string(), description: z.string().optional() });
+
+const homePage = defineCollection({
+  loader: pageFile('home'),
+  schema: z.object({ seo }),
+});
+
+const notFoundPage = defineCollection({
+  loader: pageFile('not-found'),
+  schema: z.object({ seo, heading: z.string(), home_link_text: z.string() }),
+});
+
+const contactPage = defineCollection({
+  loader: pageFile('contact'),
   schema: ({ image }) => z.object({ hero: z.object({ side_image: image() }) }),
 });
 
-export const collections = { news, contact };
+export const collections = { news, settings, homePage, notFoundPage, contactPage };

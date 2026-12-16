@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getPage } from '../lib/content';
 import About from '../components/home/About.astro';
 import Contact from '../components/home/Contact.astro';
 import Hero from '../components/home/Hero.astro';
@@ -7,9 +8,12 @@ import LatestNews from '../components/home/LatestNews.astro';
 import Practice from '../components/home/Practice.astro';
 import Record from '../components/home/Record.astro';
 import Team from '../components/home/Team.astro';
+
+// Content: content/pages/home.yml. Each section component reads its own part of it.
+const { seo } = await getPage('homePage');
 ---
 
-<Layout overlayHeader>
+<Layout title={seo.title} description={seo.description} overlayHeader>
   <Hero />
   <About />
   <Practice />

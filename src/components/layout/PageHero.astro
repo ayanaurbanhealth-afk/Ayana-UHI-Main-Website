@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { getEntry } from 'astro:content';
+import { getPage } from '../../lib/content';
 import type { Photo } from '../../data/types';
 import Container from '../ui/Container.astro';
 
@@ -27,7 +27,7 @@ interface Props {
   mirrorPhoto?: boolean;
 }
 const { titleId, heading, intro, photo, mirrorPhoto = false } = Astro.props;
-const ayanaMark = (await getEntry('contact', 'contact'))!.data.hero.side_image;
+const ayanaMark = (await getPage('contactPage')).hero.side_image;
 const hasArt = Astro.slots.has('art');
 // A hero with no photo and no art (Contact) shows Ayana's logo symbol on the right (owner, 10 Dec).
 const showMark = !photo && !hasArt;

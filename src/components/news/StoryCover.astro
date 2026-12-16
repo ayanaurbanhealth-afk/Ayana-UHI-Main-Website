@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-import { site } from '../../data/site';
+import { config } from '../../config';
 import { assetUrl } from '../../lib/asset-url';
+import { getSettings } from '../../lib/content';
 import { isPortrait, type NewsPhoto } from '../../lib/news';
 
 /**
@@ -14,6 +15,7 @@ interface Props {
   photoCount: number;
 }
 const { cover, photoCount } = Astro.props;
+const { site_name } = await getSettings();
 const portrait = cover ? isPortrait(cover) : false;
 ---
 
@@ -38,6 +40,12 @@ const portrait = cover ? isPortrait(cover) : false;
   </figure>
 ) : (
   <div class="grid aspect-[2/1] place-items-center bg-surface lg:col-span-9 lg:col-start-4">
-    <img src={assetUrl(site.logo.onLight)} alt={site.name} width="550" height="150" class="w-3/5 max-w-md" />
+    <img
+      src={assetUrl(config.logo.onLight)}
+      alt={site_name}
+      width="550"
+      height="150"
+      class="w-3/5 max-w-md"
+    />
   </div>
 )}
