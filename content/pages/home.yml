@@ -1,75 +1,104 @@
+# Home page (/), in the order visitors see it. Rule: every claim must be something Ayana can back
+# up; no adjectives doing a fact's job.
+#
+# Some sections show text kept in another page's file, so it always matches:
+#   About us          → text and photo from about.yml (hero)
+#   What we do        → heading, sentence, photo and services from what-we-do.yml
+#   Selected work     → heading, photo and engagements from our-work.yml
+#   Contact           → contact.yml
+
 seo:
+  # The browser-tab and search-result title, in full. (The description search engines show is
+  # site_description in content/settings.yml.)
   title: Ayana Urban Health Initiative | Public health consultancy, Nigeria
+
 hero:
+  # Owner direction, 4 December 2026: one plain headline, one short sentence, one solid action and
+  # one secondary link. The headline is in three parts; the middle part is shown in gold.
   title_start: We help
   title_highlight: design, implement and evaluate
   title_end: public health programmes across Africa.
-  text: >-
-    Ayana UHI is a Nigeria-based public health nonprofit partnering with
-    governments, donors and local organisations to advance healthier
-    communities. TEST
+  text: Ayana UHI is a Nigeria-based public health nonprofit partnering with governments, donors and local organisations to advance healthier communities.
   button_text: Partner with us
   button_link: /contact/
   second_button_text: Explore our work
-  second_button_link: "#work"
+  # "#work" jumps to the Selected engagements section of this page.
+  second_button_link: '#work'
+  # TEMPORARY stand-in photo (Pexels), not Ayana's own: replace it with Ayana's own photo when the
+  # owner approves one. Shown with no text over or under it (owner request, 4 Dec 2026).
   photo:
     file: ../../media/photos/neighbourhood-kelly.jpg
     alt_text: An overhead view of tree-lined roads winding between houses and gardens.
     caption: Neighbourhood streets from above.
     credit: Kelly
     credit_link: https://www.pexels.com/photo/3030272/
-    cropped: false
     hide_caption: true
+
+# The four figures under the hero. The last three also show on the About page (How we work).
 figures:
   caption: The team in figures
   items:
     - number: 20+
       label: years leading donor-funded health programmes
-    - number: "5"
+    - number: '5'
       label: core staff
     - number: 10+
       label: senior consultants
     - number: 25+
       label: specialists in our wider network
+
 about:
   label: About us
   title: Public health specialists, based in Nigeria and working across Africa.
+  # The text and the photo behind it are the About page's opening (about.yml, hero).
   button_text: More about us
+
 what_we_do:
   label: What we do
+  # The heading, sentence, photo and services are from what-we-do.yml.
   button_text: Explore all services
+
 our_work:
   label: Our work
+  # The heading, photo and engagements are from our-work.yml.
   button_text: View all engagements
+
 partners:
   title: Organisations we have worked with
+  # Logos about 240 px on the long side. dark_background: the logo keeps its own dark background
+  # instead of blending into the page.
   items:
     - name: ECEWS
       logo: ../../media/partners/ecews.png
-      dark_background: false
+    # Logo from the client, 13 Dec 2026: the EN Connect mark, cropped from the photo they sent.
     - name: Entre-Nous Connect
       logo: ../../media/partners/entre-nous-connect.png
       dark_background: true
     - name: NM House
       logo: ../../media/partners/nm-house.png
-      dark_background: false
+    # Logo from the client, 13 Dec 2026: the round CLAP emblem, cropped from the logo they sent.
     - name: Community Life Advancement Project (CLAP)
       logo: ../../media/partners/clap.png
-      dark_background: false
     - name: ChildPlus Africa
       logo: ../../media/partners/childplus-africa.png
       dark_background: true
+
 our_people:
   label: Our people
   title: The people who lead the work.
   button_text: Meet the whole team
+  # The round portraits beside it, left to right, by name (from people.yml; team first).
   portraits:
     - Dr. Nwokedi Austin Ndulue
     - Mr. Dino Nsima
     - Dr. Kenechukwu Michael Dibor
     - Mr. Faruk Suleiman
     - Ms. Chioma Nwuba
+
+# The three newest stories (shown once there are at least three).
 latest_news:
   label: News and articles
   title: Latest news.
   button_text: All news
+
+# The contact section at the end is the Contact page's (contact.yml).
