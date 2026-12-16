@@ -137,30 +137,31 @@ paper. Text colours are unchanged and contrast goes up: ink 16.73 white · 15.21
 ## Photos
 
 Photos are figures in a report: few, real, captioned with place, date and photographer
-(`Figure.astro`). Every spot is a `PhotoSlot` in `src/data/home.ts`, with a `brief` saying what the
-photo should show.
+(`Figure.astro`). Every spot is a `photo` in a page file in `content/pages/` (files in `media/`), with
+a `photo_brief` saying what the photo should show where an empty frame can appear.
 
 Captions carry no figure numbers.
 
-| Slot                      | Where                                                                   | Ratio            |
-| ------------------------- | ----------------------------------------------------------------------- | ---------------- |
-| `hero.figure`             | Full-width background behind the opening copy and actions               | Responsive cover |
-| `about.figure`            | About, between paragraphs or beside them on desktop                     | 3:2              |
-| `record.featured.figure`  | Our work, under LOCATE HIV when a photo is supplied                     | 3:2              |
-| `practice.figure`         | Homepage What we do, left half of a split (see below)                   | 3:2              |
-| `record.bandFigure`       | Homepage Selected engagements, left half of a split (see below)         | 3:2              |
-| `team.members[].portrait` | Core team portraits, used by Our People, About and the homepage preview | 4:5              |
+| Slot (file → key)                               | Where                                                                  | Ratio            |
+| ----------------------------------------------- | ---------------------------------------------------------------------- | ---------------- |
+| `home.yml` → `hero.photo`                       | Full-width background behind the opening copy and actions              | Responsive cover |
+| `about.yml` → `hero.photo`                      | About page hero and the homepage About band                            | 3:2              |
+| `our-work.yml` → `featured.photo`               | Our work, under LOCATE HIV when a photo is supplied                    | 3:2              |
+| `what-we-do.yml` → `hero.photo`                 | Homepage What we do, left half of a split (see below); What we do hero | 3:2              |
+| `our-work.yml` → `hero.photo`                   | Homepage Selected engagements, right half of a split; Our work hero    | 3:2              |
+| `people.yml` → `team`/`board` `members[].photo` | Portraits, used by Our People, About and the homepage preview          | 4:5              |
 
-- **To add a photo:** put the file in `src/assets/photos/`, import it at the top of `home.ts`, and
-  add `photo: { src, alt, caption, credit }` to the slot. Astro makes WebP versions in four sizes.
-  The caption reads "{caption} Photograph by {credit}."; for outside photos also add `sourceUrl`
-  (the credit links to it), `licence` and, if the frame crops it, `cropped: true`.
-- **Empty slots** show a dashed "photo to come" frame while `site.showPhotoPlaceholders` is `true`
-  (`src/data/site.ts`). Set it to `false` before launch: empty slots then render nothing.
+- **To add a photo:** put the file in `media/photos/` (or upload it in Pages CMS) and add
+  `photo: { file: ../../media/photos/<name>, alt_text, caption, credit }` to the slot. Astro makes
+  WebP versions in four sizes. The caption reads "{caption} Photograph by {credit}."; for outside
+  photos also add `credit_link` (the credit links to it), `licence`, `licence_link` and, if the frame
+  crops it, `cropped: true`.
+- **Empty slots** show a dashed "photo to come" frame while `config.showPhotoPlaceholders` is `true`
+  (`src/config.ts`). Set it to `false` before launch: empty slots then render nothing.
 - **Margin figures:** a sharp, unfaded photo under a section's label in columns 1–3
   (`Section`'s `margin` slot), 32px below the label, square corners, no border, shadow or tint.
   It shows from 1024px (`hidden lg:block`); on phones and tablets a 3:2 copy sits in the main
-  column before the list. Text never sits on these photos. `focus: 'right'` keeps the right-hand
+  column before the list. Text never sits on these photos. `position: right` keeps the right-hand
   side of a photo when the 4:5 frame crops it.
 - **Homepage splits (What we do, Selected engagements):** owner direction, 10 Dec 2026. From
   1024px the band is two halves: the photo whole (3:2, uncropped, never mirrored) in one
@@ -171,15 +172,15 @@ Captions carry no figure numbers.
 - **Photo behind text** is limited to the homepage hero, the inner-page heroes (`PageHero`) and
   the homepage About band (`.photo-band`).
 - **To remove a spot for good,** delete its `<Figure … />` line in the section component and its
-  `figure` entry in `home.ts`.
+  `photo` entry in the page file.
 - **Portraits are all or nothing.** They show only when every team member has one. Until then, the People section shows text bios.
 - **Consent:** written consent from anyone identifiable. In HIV and maternal health settings, never
   show patients' faces. Credit the photographer.
 - **Stand-in photos (temporary):** until the client sends real photos, credited outside photos
-  (Pexels, Wikimedia Commons) may fill the hero and About slots, for review. They live in
-  `src/data/photo-mockups.ts` and `src/assets/photos/mockup/`; the `photoMockup` switch there
-  picks a layout (`neighbourhood` by default, or `community`, `street` and `none`). Replace them with the client's photos before
-  launch, and never caption a stand-in as Ayana's own work.
+  (Pexels, Wikimedia Commons) may fill a slot, for review. The homepage hero is one today:
+  `hero.photo` in `content/pages/home.yml` (`media/photos/neighbourhood-kelly.jpg`, Pexels). The
+  stand-in switch and the unused stand-ins were removed on 16 Dec 2026. Replace stand-ins with the
+  client's photos (owner's approval first), and never caption a stand-in as Ayana's own work.
 - **Stand-ins show with no text under them** (`hideCaption: true`, owner request 4 Dec 2026).
   Pexels photos need no credit. Any other licence (the CC BY-SA Abuja aerial) is credited in one
   line in the footer, generated from `mockupCredits`. Because a visitor will read an uncaptioned
@@ -209,7 +210,7 @@ Captions carry no figure numbers.
 - No new uppercase styles beyond `.label`.
 - No section numbers, datelines, "Fig." prefixes or numbered footnotes on the homepage.
 
-## Switches (`src/data/site.ts`)
+## Switches (`src/config.ts`)
 
 - `emailConfirmed`: `false` hides the email address everywhere (contact section, contact page,
   footer, search-engine data). Turn it on once the mailbox is confirmed to receive mail.
@@ -221,7 +222,7 @@ Captions carry no figure numbers.
 - The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
 - The official logo is a compressed JPEG. Ask for the vector original (AI, EPS, SVG or PDF) for print
   and for sharper web files.
-- Update Ayana’s LinkedIn profile link in `src/data/site.ts`. It appears in the homepage contact section, on the contact page and in the footer.
+- Update Ayana’s LinkedIn profile link in `content/settings.yml`. It appears in the homepage contact section, on the contact page and in the footer.
 
 ## Logo
 
@@ -331,11 +332,12 @@ as What we do.
 
 ## Our people page
 
-`/people/` holds the whole team, in sections. The sections and people live in
-`src/data/people.ts`: add a person to a section's `members`, or add a new section (id, title,
-optional intro, members) and it appears on the page with its own jump link (`/people/#id`).
+`/people/` holds the whole team, in two sections, Our team and Board of Trustees, each with its
+own jump link (`/people/#team`, `/people/#board`). The people live in `content/pages/people.yml`:
+add a person to `team` or `board` `members`. (A third section needs a developer: add it to
+`people.yml`, its rules in `src/content.config.ts` and `src/pages/people.astro`.)
 
-- **Hero:** the shared `PageHero` (see Components): the title on the left, and in the right half `PeoplePortraits`, three staggered portraits as rounded boxes (8px portrait corner; Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba, from shared profile data). Straight bottom edge like the other heroes. The introduction and section links sit below the hero on paper.
+- **Hero:** the shared `PageHero` (see Components): the title on the left, and in the right half `PeoplePortraits`, three staggered portraits as rounded boxes (8px portrait corner; Dr Kenechukwu Michael Dibor, the founding partner and Chioma Nwuba, listed by name in `people.yml` → `hero.portraits`). Straight bottom edge like the other heroes. The introduction and section links sit below the hero on paper.
 - **Person rows (restored 11 Dec 2026, owner direction):** under the hero, each section lists its people as rows: a 4:5 portrait with softened corners (`rounded-portrait`), then name, degrees and position, then the full biography and an optional short note with a gold left rule. A hairline under each row; no boxes, no accordion. This is the layout that was live before the 10 Dec merge.
 - **Profile links:** each row has a section-specific anchor (`personAnchor`, e.g. `/people/#board-ms-chioma-nwuba`), used by the homepage Our people portraits.
 - **No photo:** use the person's initials on a navy tile.

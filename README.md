@@ -2,6 +2,51 @@
 
 A static site built with [Astro](https://astro.build) and Tailwind CSS. The fonts (Newsreader and Public Sans) are self-hosted, so the site makes no outside font requests.
 
+## Where is what
+
+Every word and photo on the site lives in `content/` (words) and `media/` (photos and logos). Components in `src/` only lay them out. Staff edit the content in Pages CMS (`.pages.yml`) or by hand: see [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+
+| Site area                                         | Content file (section)                                                                                | Rendered by                                                                         |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Header, menu, footer, contact details, site name  | `content/settings.yml`                                                                                | `src/components/layout/Header.astro`, `Footer.astro`, `src/layouts/Layout.astro`    |
+| Home: top of the page                             | `content/pages/home.yml` (`hero`)                                                                     | `src/components/home/Hero.astro`                                                    |
+| Home: the team in figures                         | `content/pages/home.yml` (`figures`)                                                                  | `src/components/home/Hero.astro`                                                    |
+| Home: About us                                    | `home.yml` (`about`) + text and photo from `about.yml` (`hero`)                                       | `src/components/home/About.astro`                                                   |
+| Home: What we do                                  | `home.yml` (`what_we_do`) + heading, photo, services from `what-we-do.yml`                            | `src/components/home/WhatWeDo.astro`                                                |
+| Home: Selected engagements                        | `home.yml` (`our_work`) + heading, photo, engagements from `our-work.yml`                             | `src/components/home/OurWork.astro`                                                 |
+| Home and About: partner logos                     | `home.yml` (`partners`)                                                                               | `src/components/home/Partners.astro`                                                |
+| Home: Our people                                  | `home.yml` (`our_people`) + people from `people.yml`                                                  | `src/components/home/OurPeople.astro`                                               |
+| Home: Latest news                                 | `home.yml` (`latest_news`) + stories from `content/news/`                                             | `src/components/home/LatestNews.astro`                                              |
+| Home and About: contact section                   | `content/pages/contact.yml`                                                                           | `src/components/home/Contact.astro`                                                 |
+| About page                                        | `content/pages/about.yml` (figures from `home.yml`, people and governance sentence from `people.yml`) | `src/pages/about.astro`                                                             |
+| What we do page                                   | `content/pages/what-we-do.yml`                                                                        | `src/pages/what-we-do.astro`                                                        |
+| Our work page                                     | `content/pages/our-work.yml`                                                                          | `src/pages/our-work.astro`                                                          |
+| Our people page                                   | `content/pages/people.yml`                                                                            | `src/pages/people.astro`, `src/components/people/`                                  |
+| News and articles page, words on every story page | `content/pages/news.yml`                                                                              | `src/pages/news/index.astro`, `src/pages/news/[slug].astro`, `src/components/news/` |
+| A news story or article                           | `content/news/<address>.md`, photos in `media/news/<address>/`                                        | `src/pages/news/[slug].astro`, `src/components/news/`                               |
+| Contact page and enquiry form                     | `content/pages/contact.yml`                                                                           | `src/pages/contact/index.astro`                                                     |
+| Page not found                                    | `content/pages/not-found.yml`                                                                         | `src/pages/404.astro`                                                               |
+| Inner page tops (heading, intro, photo)           | the page's file (`hero`)                                                                              | `src/components/layout/PageHero.astro`                                              |
+| Photo captions and empty photo frames             | the photo's entry + `settings.yml` (`photo_labels`)                                                   | `src/components/ui/Figure.astro`                                                    |
+
+**How a content file reaches the page:** each file is an Astro content collection, with its rules in `src/content.config.ts` (a file that breaks them stops the build with the field's name). A component reads its file in one line: `await getPage('homePage')` or `await getSettings()` (`src/lib/content.ts`). Section names match: `hero:` in `home.yml` is `components/home/Hero.astro`.
+
+**Photos** sit in `media/` and are referenced as `../../media/…` from `content/pages/` and `content/news/`, so Astro compresses them. To swap a photo, replace the file (same name) or change its path.
+
+### What is not in `content/` (and why)
+
+| What                                                                                             | Where                                                                          | Why                                                                                                               |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Brand logos, browser icons, link-preview card                                                    | `public/images/brand/`, paths in `src/config.ts`                               | Browsers and search engines need them at fixed web addresses                                                      |
+| Switches: form on/off, email shown, empty photo frames                                           | `src/config.ts`                                                                | Behaviour, not words                                                                                              |
+| Page addresses (`/about/`…), section and person link names (`#values`, `#board-ms-chioma-nwuba`) | page files in `src/pages/`; person links made from names (`src/lib/people.ts`) | A published address must never change                                                                             |
+| Month names in dates ("June 2026")                                                               | `src/lib/news.ts`                                                              | Written by the browser's date formatting                                                                          |
+| The five kinds of story (Milestone, Partnership, Engagement, Perspective, Article)               | `src/content.config.ts`                                                        | The news filters depend on them; their button names are in `news.yml`                                             |
+| " \| Ayana Urban Health Initiative" after each tab title, "©" and the year                       | `src/lib/page-title.ts`, `Footer.astro`                                        | Put together from the site name; the year is calculated                                                           |
+| How many stories the home page shows (3)                                                         | `src/components/home/LatestNews.astro`                                         | Layout                                                                                                            |
+| Form topics and messages, phone and email, repeated in `public/contact.php`                      | `public/contact.php`                                                           | PHP can't read the content files. `tests/unit/contact-php.test.mjs` stops the deploy if they differ from the site |
+| Colours, fonts, layout, icons                                                                    | `src/styles/global.css`, `src/components/`                                     | Design, not content (see DESIGN.md)                                                                               |
+
 ## Run locally
 
 Requires Node.js 22.23.4 or newer.
@@ -12,12 +57,13 @@ npm run dev        # http://localhost:4321
 npm run build      # writes the finished site to dist/
 ```
 
-| Command                         | What it does                                                                                          |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `npm test`                      | Builds the site, then checks the page against the saved snapshot and runs the unit tests              |
-| `npm run check`                 | Type-checks all `.astro` and `.ts` files                                                              |
-| `npm run format`                | Formats every file with Prettier (Tailwind classes get sorted too)                                    |
-| `npm run test:update-snapshots` | Re-records the page snapshot. Run it only after you have reviewed the diff and the change is intended |
+| Command                         | What it does                                                                                         |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm test`                      | Builds the site, then runs the unit tests and the sitemap check (the deploy runs this)               |
+| `npm run test:snapshots`        | Builds the site and compares the main pages with saved copies. Developers: run it after code changes |
+| `npm run check`                 | Type-checks all `.astro` and `.ts` files                                                             |
+| `npm run format`                | Formats every file with Prettier (Tailwind classes get sorted too)                                   |
+| `npm run test:update-snapshots` | Re-records the saved copies. Run it only after you have reviewed the diff and the change is intended |
 
 > **Windows:** if `npm run build` fails with `Cannot find module …satteri…win32-x64-msvc.node`, install the
 > _Microsoft Visual C++ 2015–2022 Redistributable (x64)_ from Microsoft and run `npm ci` again.
@@ -25,80 +71,92 @@ npm run build      # writes the finished site to dist/
 ## Project structure
 
 ```
+content/             Every word on the site (see "Where is what" above)
+├─ settings.yml      Site name, contact details, menu, header and footer words
+├─ pages/            One file per page, sections in page order: home, about, what-we-do, our-work,
+│                    people, news (News page and story-page words), contact, not-found
+└─ news/             One Markdown file per story; the file name is its address (/news/<name>/)
+media/               Every photo and logo staff can change: photos/, people/, partners/, brand/, news/<story>/
 src/
 ├─ pages/            One file per URL. index.astro = "/", contact/index.astro = "/contact/".
 ├─ layouts/          Layout.astro: <head>/SEO, header, <main>, footer and the client scripts. Used by every page.
 ├─ components/
-│  ├─ layout/        Header and Footer (site-wide)
-│  ├─ home/          The home page sections: Hero, About, Practice, Record, Partners, Team, Contact
-│  └─ ui/            Reusable building blocks: Container, Section, Sidenote, Button, Field, Icon (+ icons.ts)
-├─ data/             ALL text and facts. Components read from here; never type copy into markup.
-│  ├─ site.ts        Organisation facts (name, phone, address, logo), main nav, primary CTA
-│  ├─ home.ts        Home page copy, in page order
-│  ├─ contact.ts     Contact page copy and form messages
-│  └─ types.ts       The shape of the content (the contract a future CMS must match)
-├─ lib/              Small pure helpers (phone links, asset URLs, enquiry-form validation)
-├─ scripts/          Browser behaviour: sticky header, mobile menu, enquiry form, footer year
+│  ├─ layout/        Header, Footer, PageHero (inner page tops), PageHeader (News page top)
+│  ├─ home/          The home page sections: Hero, About, WhatWeDo, OurWork, Partners, OurPeople, LatestNews, Contact
+│  ├─ news/          News cards and the parts of a story page
+│  ├─ people/        Person rows, portrait grids and the Our people hero portraits
+│  └─ ui/            Reusable building blocks: Container, Section, Sidenote, Button, Field, Figure, Icon (+ icons.ts)
+├─ content.config.ts The rules for every content file
+├─ config.ts         Switches and brand logo paths (not content)
+├─ lib/              Small helpers: reading content (content.ts), news sorting, people links, form rules
+├─ scripts/          Browser behaviour: sticky header, mobile menu, news filters, story page, enquiry form, footer year
 └─ styles/global.css Design tokens (Tailwind @theme). Rules in DESIGN.md
-public/images/       Logos (brand/ holds the official logo files and icons) and partner logos, served as-is
+public/              Brand logos and icons (images/brand/), contact.php (the form's mailer), .htaccess, robots.txt
 tests/
-├─ characterization/ Snapshots of the built pages: catch any unintended visible change
-└─ unit/             Tests for src/lib
+├─ snapshots/        Saved copies of the main pages: catch any unintended change after code edits (developers)
+├─ site/             Every page is in sitemap.xml
+└─ unit/             Helpers in src/lib, and contact.php in step with the Contact page
+.pages.yml           Pages CMS settings: which files staff can edit and the form for each
 ```
 
 **Where do I…**
 
-- **change text?** Edit `src/data/home.ts` (page copy) or `src/data/site.ts` (phone, address, nav).
+- **change text or a photo?** Find the page in the "Where is what" table and edit its file in `content/`. Staff: see CONTENT_GUIDE.md.
 - **change a colour or font?** Edit the `@theme` block in `src/styles/global.css`.
-- **add an icon?** Add an entry to `src/components/ui/icons.ts`, then use `<Icon name="…" size={20} />`.
+- **add an icon?** Add an entry to `src/components/ui/icons.ts`, then use `<Icon name="…" size={20} />`. To offer it on the About page, add it to the icon lists in `.pages.yml`.
+
+**Careful with code comments in `src/`:** Tailwind reads every file in `src/` for class names, so a word in a comment such as "contents" or "table" can add an unused style rule. Run `npm run test:snapshots` after code changes.
 
 ## Adding a page
 
-1. Create the copy in `src/data/<page>.ts`, using the types in `src/data/types.ts` (add new types there if needed).
-2. Create the sections in `src/components/<page>/`. Build them from `Section`, `Container` and `Sidenote`, following DESIGN.md.
-3. Create `src/pages/<page>.astro`:
+1. Create its content file, `content/pages/<page>.yml`, with its sections in page order and a `seo` section.
+2. Add its rules to `src/content.config.ts` (a collection named `<page>Page` with `loader: pageFile('<page>')`), and add it to `collections`.
+3. Create the sections in `src/components/<page>/` if it needs its own. Build them from `Section`, `Container` and `Sidenote`, following DESIGN.md.
+4. Create `src/pages/<page>.astro`:
 
    ```astro
    ---
    import Layout from '../layouts/Layout.astro';
-   import Intro from '../components/about/Intro.astro';
+   import { getPage, getSettings } from '../lib/content';
+   import { pageTitle } from '../lib/page-title';
+
+   const page = await getPage('examplePage');
+   const { site_name } = await getSettings();
    ---
 
-   <Layout title="About | Ayana Urban Health Initiative" description="…">
-     <Intro />
+   <Layout title={pageTitle(page.seo.title, site_name)} description={page.seo.description}>
+     …
    </Layout>
    ```
 
-   The header, footer, SEO tags and scripts come from `Layout` automatically.
+   The header, footer, SEO tags and scripts come from `Layout` automatically. To open the page like the other inner pages, start it with `PageHero` (`src/components/layout/PageHero.astro`) and pass `overlayHeader` to `Layout`.
 
-   To open the page like the other inner pages, start it with `PageHero` (`src/components/layout/PageHero.astro`: heading, intro and an optional photo, shown behind a navy wash) and pass `overlayHeader` to `Layout`.
-
-4. Add the page to `mainNav` in `src/data/site.ts`. Once there is more than one page, change the existing in-page links such as `#about` to `/#about`, so they still work from other pages.
-5. Run `npm test`. The home page snapshot should still pass.
+5. Add the page to `menu` in `content/settings.yml` (the sitemap follows the menu), and add the file to `.pages.yml`.
+6. Run `npm test` and `npm run test:snapshots`.
 
 ## Adding a section to the home page
 
-Create `src/components/home/<Name>.astro`, put its copy in `src/data/home.ts`, and add `<Name />` to `src/pages/index.astro` in the right position. Then review the snapshot diff and run `npm run test:update-snapshots`.
+Add the section to `content/pages/home.yml` (and its rules to `homePage` in `src/content.config.ts` and its fields to `.pages.yml`), create `src/components/home/<Name>.astro` reading it with `(await getPage('homePage')).<section>`, and add `<Name />` to `src/pages/index.astro` in the right position. Then review the snapshot diff and run `npm run test:update-snapshots`.
 
 ## Editing What we do
 
-The [homepage index](src/components/home/Practice.astro) lists the five services, with each row linking to its section on the [What we do page](src/pages/what-we-do.astro). The dedicated page also shows the four fields of practice and how Ayana staffs its work. The main navigation opens the dedicated page. Existing `/#practice` links still reach the homepage index.
+The [homepage index](src/components/home/WhatWeDo.astro) lists the five services, with each row linking to its section on the [What we do page](src/pages/what-we-do.astro). The dedicated page also shows the four fields of practice and how Ayana staffs its work. The main navigation opens the dedicated page. Existing `/#practice` links still reach the homepage index.
 
-Edit titles, descriptions, and optional links to related work (`example`) in the `practice` section of [home.ts](src/data/home.ts). Keep each service ID stable so shared links continue to open the right section. `exampleLeadIn` holds optional words shown above every example link; leave it `undefined` until Ayana supplies the exact wording.
+Edit titles, descriptions, and optional links to related work (`example_text`, `example_link`) in `services` in [what-we-do.yml](content/pages/what-we-do.yml). Keep each service `id` stable so shared links continue to open the right section. `example_lead_in` holds optional words shown above every example link; leave it empty until Ayana supplies the exact wording.
 
 Run `npm run dev`, open `/#practice`, and follow each service link. Check that its heading is visible below the main navigation and carries the gold highlight. On screens 1024px and wider, check that the jump list beside the services works with the keyboard; phones show only the "How we help" label, without the list.
 
 ## Editing Our work
 
-The [homepage preview](src/components/home/Record.astro) links to the featured project and three other engagements on the [Our work page](src/pages/our-work.astro). The dedicated page shows the complete project facts and engagement descriptions. The main navigation opens the dedicated page, and `/#work` still opens the homepage preview.
+The [homepage preview](src/components/home/OurWork.astro) links to the featured project and the other engagements on the [Our work page](src/pages/our-work.astro). The dedicated page shows the complete project facts and engagement descriptions. The main navigation opens the dedicated page, and `/#work` still opens the homepage preview.
 
-Edit the `record` section in [home.ts](src/data/home.ts) to change an engagement. Keep its ID stable so shared links still work. An engagement's optional `story` links to its news story; use the story's exact title as the label. `storyLeadIn` holds optional words shown above every story link, and `intro.summary` an optional introduction under the page title; leave both `undefined` until Ayana supplies the exact wording.
+Edit `featured` and `other_engagements` in [our-work.yml](content/pages/our-work.yml) to change an engagement. Keep its `id` stable so shared links still work. An engagement's optional `story_text` and `story_link` link to its news story; use the story's exact title as the text. `story_lead_in` holds optional words shown above every story link, and `hero.text` an optional introduction under the page title; leave them empty until Ayana supplies the exact wording.
 
 Run `npm run dev` and follow each homepage link to check that it opens the matching engagement and that its title carries the gold highlight. On screens 1024px and wider, check that the jump list under "Featured" works with the keyboard; phones don't show it.
 
 ## Adding a date to a news story or article
 
-Open the story's `src/content/news/<slug>/index.md` file. Add one of these lines between the opening and closing `---` above the story text:
+Open the story's `content/news/<address>.md` file. Add one of these lines between the opening and closing `---` above the story text:
 
 ```yaml
 date: '2026-03' # Displays as March 2026
@@ -110,7 +168,7 @@ date: '2026-03-18' # Displays as 18 March 2026
 
 Use the month-only format when the exact day is unknown. Omit the field when no date is available. The same date appears on the story and its cards. Dated stories sort newest first. Within a month, exact dates appear before month-only entries, and `order` breaks ties and sorts undated stories at the end. The featured story is still selected separately.
 
-The first image in `photos` is the cover. For portraits or posters that need to stay fully visible on news cards, add `uncroppedCover: true` alongside `photos`.
+The first image in `photos` is the cover. For portraits or posters that need to stay fully visible on news cards, add `uncropped_cover: true` alongside `photos`.
 
 Run `npm run dev` and check the story and `/news/`. Review the expected page changes before refreshing the snapshots with `npm run test:update-snapshots`.
 
