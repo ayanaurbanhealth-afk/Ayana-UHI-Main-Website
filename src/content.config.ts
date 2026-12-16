@@ -62,4 +62,9 @@ const news = defineCollection({
       }),
 });
 
-export const collections = { news };
+const contact = defineCollection({
+  loader: glob({ pattern: 'contact.yml', base: './content/pages' }),
+  schema: ({ image }) => z.object({ hero: z.object({ side_image: image() }) }),
+});
+
+export const collections = { news, contact };

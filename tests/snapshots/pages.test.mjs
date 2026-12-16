@@ -1,5 +1,6 @@
-// Characterization test: the built HTML must stay the same through refactors.
-// Run `npm test` (it builds first). To accept an intended change, review the
+// Page snapshots (developers only): the built HTML must stay the same through code changes.
+// Run `npm run test:snapshots` (it builds first). Not part of `npm test`, so content edits made in
+// Pages CMS are not blocked from going live. To accept an intended change, review the
 // diff, then run `npm run test:update-snapshots`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
