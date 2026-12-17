@@ -168,13 +168,19 @@ Notes that sat in each story's details (front matter).
 - `place`: Only what the story itself says.
 - `quote`: Pulled quote: a sentence (or part of one) copied word for word from the story below.
 
-### ecews-strategic-communications
+### ecews-storytelling-training
+
+- `title`: Sent by the owner on 17 Dec 2026 as "Telling Stories That Matter-ECEWS August 2024 (2).docx"; text word for word. A separate, earlier engagement from ecews-strategic-communications (December 2025). The document's opening line "August 2024 | Uyo, Nigeria" is the date and place; the italic line under the title is the story's first paragraph. The summary is the document's "Suggested excerpt for the website news listing". Its "Suggested website category" (News & Stories | Organisational Capacity Strengthening) is not a story kind on the site, so the kind is Engagement, like the other ECEWS training. Photo 1 is the cover, as the document asks ("use this photo as cover page"); the other eight follow in the document's order.
 
 - `order`: 1 = most recent. Sent by Ayana on 5 Dec 2026; text replaced with Ayana's revised document on 6 Dec 2026 (Our Approach to Strategic Communications Training); the title stays as before (owner's choice). Text replaced again on 7 Dec 2026 with Ayana's fuller version (opening paragraph and key results added before the approach section), word for word; title, photos and quote unchanged. The photos are from Ayana's strategic communications training with ECEWS.
 - `type`: Story type, shown in the details line and used by the news page filters.
 - `quote`: No place: the story doesn't state one. Pulled quote: a sentence (or part of one) copied word for word from the story below.
 - `first_body_photo_after_block`: Count top-level content blocks through the first paragraph under “Our Approach”.
 - `photos.file` (item "../../media/news/ecews-strategic-communications/participants-reading-reviews.jpg"): Added 10 Dec 2026 at the owner's request (tall, so it shows in the photo strip at the end).
+
+### international-womens-day-2026
+
+- `title`: Sent by the owner on 17 Dec 2026 as "IWD 2026 article FINAL.docx"; text word for word. The document's line "International Women's Day 2026 | March 8th" is kept as the italic first line, as in beyond-the-16-days; the date is International Women's Day 2026 (8 March). The line "Opinion | 3-minute read" is left out: the kind Perspective says it is an opinion piece, and the site shows no reading times. The poster is the cover, shown whole (uncropped_cover).
 
 ### leading-for-growth
 
