@@ -219,7 +219,6 @@ Captions carry no figure numbers.
 
 ## Open items
 
-- The mailbox for info@ayanaurbanhealth.com is not confirmed yet, so the email is switched off.
 - The official logo is a compressed JPEG. Ask for the vector original (AI, EPS, SVG or PDF) for print
   and for sharper web files.
 - Update Ayana’s LinkedIn profile link in `content/settings.yml`. It appears in the homepage contact section, on the contact page and in the footer.

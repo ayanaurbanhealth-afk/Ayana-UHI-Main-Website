@@ -6,13 +6,13 @@
 #     FTP_SERVER_DIR  The website folder as seen by the FTP login, ending in "/".
 #                     Default: domains/ayanaurbanhealth.com/public_html/ (the DirectAdmin main
 #                     account login). A domain FTP account may need public_html/ or ./ instead.
-#     FTP_PROTOCOL    ftp (default) or ftps. Switch to ftps once a test upload over FTPS works.
+#     FTP_PROTOCOL    ftps (default) or ftp. Set it to ftp only if uploads over FTPS fail.
 name: Deploy to WhoGoHost
 on:
   push:
     branches: [main]
   repository_dispatch:
-    types: [sanity-publish] # lets Sanity trigger a rebuild later
+    types: [sanity-publish] # unused: left from the dropped Sanity plan (Pages CMS saves to main)
   workflow_dispatch:
 jobs:
   deploy:
