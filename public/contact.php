@@ -27,11 +27,13 @@ const MAX_LENGTHS = ['name' => 200, 'organisation' => 200, 'email' => 254, 'phon
 const RATE_LIMIT = 5;
 
 const TOPICS = [
-    'proposal' => 'A funding proposal',
-    'programme' => 'Programme design or management',
-    'evaluation' => 'Monitoring, evaluation or research',
-    'capacity' => 'Capacity strengthening',
-    'other' => 'Something else',
+    'partnership' => 'Partnership and Collaboration',
+    'programme' => 'Programme Design and Implementation',
+    'research' => 'Research, Evidence and Knowledge Generation',
+    'evaluation' => 'Monitoring, Evaluation and Learning (MEL)',
+    'capacity' => 'Technical Assistance and Capacity Strengthening',
+    'proposal' => 'Funding and Proposal Development',
+    'other' => 'Other Enquiries',
 ];
 
 define('MESSAGES', [

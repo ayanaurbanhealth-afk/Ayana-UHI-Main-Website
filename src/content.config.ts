@@ -386,11 +386,13 @@ const contactPage = defineCollection({
         email_hint: z.string(),
         phone_label: z.string(),
         topic_label: z.string(),
+        topic_hint: z.string(),
         topics: z.array(z.object({ code: z.string(), text: z.string() })).min(1),
         message_label: z.string(),
         message_hint: z.string(),
         optional_text: z.string(),
         spam_trap_label: z.string(),
+        closing_text: z.string(),
         send_button: z.string(),
         sending_button: z.string(),
         messages: z.object({

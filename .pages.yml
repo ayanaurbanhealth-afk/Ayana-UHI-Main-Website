@@ -810,6 +810,7 @@ content:
               - { name: email_hint, label: Email hint, type: string, required: true }
               - { name: phone_label, label: Phone field, type: string, required: true }
               - { name: topic_label, label: Topic question, type: string, required: true }
+              - { name: topic_hint, label: Topic hint, type: string, required: true }
               - name: topics
                 label: Topic choices (developer)
                 type: object
@@ -822,6 +823,7 @@ content:
               - { name: message_hint, label: Message hint, type: string, required: true }
               - { name: optional_text, label: After optional fields, type: string, required: true }
               - { name: spam_trap_label, label: Hidden spam-trap field, type: string, required: true }
+              - { name: closing_text, label: Line above the send button, type: string, required: true }
               - { name: send_button, label: Send button, type: string, required: true }
               - { name: sending_button, label: Send button while sending, type: string, required: true }
               - name: messages

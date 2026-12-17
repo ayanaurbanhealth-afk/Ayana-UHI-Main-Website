@@ -19,24 +19,30 @@ form:
   email_label: Email address
   email_hint: We reply to this address.
   phone_label: Phone
-  topic_label: What do you need help with?
+  topic_label: How Can We Work Together?
+  topic_hint: 'Please select the nature of your enquiry:'
   topics:
     - code: ''
       text: Choose one
-    - code: proposal
-      text: A funding proposal
+    - code: partnership
+      text: Partnership and Collaboration
     - code: programme
-      text: Programme design or management
+      text: Programme Design and Implementation
+    - code: research
+      text: Research, Evidence and Knowledge Generation
     - code: evaluation
-      text: Monitoring, evaluation or research
+      text: Monitoring, Evaluation and Learning (MEL)
     - code: capacity
-      text: Capacity strengthening
+      text: Technical Assistance and Capacity Strengthening
+    - code: proposal
+      text: Funding and Proposal Development
     - code: other
-      text: Something else
+      text: Other Enquiries
   message_label: Your message
   message_hint: The funder, the location, the timeline and what you need.
   optional_text: (optional)
   spam_trap_label: Leave this empty
+  closing_text: We look forward to hearing from you and exploring opportunities to make a difference together.
   send_button: Send enquiry
   sending_button: Sending…
   messages:

@@ -90,7 +90,8 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - `section_label`: The small label above the heading in the home and About contact sections.
 - `form_button_text`: The button in the home and About contact sections (it opens this page).
 - `phone_label`: Labels beside the phone number and email address.
-- `form.topics`: The choices in the "What do you need help with?" list. The code is what the email to Ayana shows; public/contact.php repeats these, so a developer must change it too.
+- `form.topic_label`, `form.topic_hint`, `form.topics`, `form.closing_text`: New wording sent by the owner on 17 Dec 2026 ("How Can We Work Together?"), word for word. The first line of the list as sent ran two choices together ("Partnership and Collaboration Programme Design and Implementation"); the owner confirmed they are two choices. "Please select the nature of your enquiry:" is the hint under the question and "We look forward to hearing from you…" the line above the send button (owner's choice).
+- `form.topics`: The choices in the "How Can We Work Together?" list. The code is what the form sends; public/contact.php repeats these, so a developer must change it too. Codes kept where a choice was renamed (proposal, programme, evaluation, capacity, other); partnership and research added 17 Dec 2026.
 - `form.optional_text`: Added after the label of a field people may leave empty.
 - `form.spam_trap_label`: A hidden field that only spam robots fill in.
 - `form.messages`: Messages the form shows. public/contact.php repeats the sent, failed and field messages (word for word): change them only together with a developer.
