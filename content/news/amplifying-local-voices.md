@@ -1,23 +1,23 @@
 ---
-title: 'Amplifying Local Voices: Ayana UHI Partners with Entre-Nous Connect in Cameroon.'
+title: 'Amplifying Local Voices: Ayana UHI Partners with EntreNous Connect in Cameroon.'
 web_address: amplifying-local-voices
 date: '2019-11'
 order: 18
 type: Engagement
-partner: 'Entre-Nous Connect'
+partner: 'EntreNous Connect'
 place: 'Yaoundé, Cameroon'
 body_photos: landscape
 photos:
   - file: ../../media/news/amplifying-local-voices/01-team-photo-outside.png
-    alt_text: 'Workshop participants pose outdoors beside an Entre-Nous Connect banner, many wearing the organisation’s black and grey T-shirts.'
+    alt_text: 'Workshop participants pose outdoors beside an EntreNous Connect banner, many wearing the organisation’s black and grey T-shirts.'
   - file: ../../media/news/amplifying-local-voices/02-group-session-presentation.png
     alt_text: 'A facilitator speaks beside a projector screen as participants listen around a table.'
   - file: ../../media/news/amplifying-local-voices/03-team-photo-courtyard.png
-    alt_text: 'Participants and facilitators stand together in a courtyard for a group photo, next to an Entre-Nous Connect banner.'
+    alt_text: 'Participants and facilitators stand together in a courtyard for a group photo, next to an EntreNous Connect banner.'
   - file: ../../media/news/amplifying-local-voices/04-facilitator-at-front.png
     alt_text: 'A facilitator speaks at the front of a room while participants sit at tables.'
   - file: ../../media/news/amplifying-local-voices/05-participants-seated.png
-    alt_text: 'Participants in Entre-Nous Connect T-shirts and lanyards sit in a row, listening.'
+    alt_text: 'Participants in EntreNous Connect T-shirts and lanyards sit in a row, listening.'
   - file: ../../media/news/amplifying-local-voices/06-participants-listening.png
     alt_text: 'Participants sit behind a projector, following the session.'
   - file: ../../media/news/amplifying-local-voices/07-participant-taking-notes.png
@@ -25,13 +25,13 @@ photos:
   - file: ../../media/news/amplifying-local-voices/08-facilitator-addressing-room.png
     alt_text: 'A facilitator in a grey jacket addresses participants seated around the room.'
   - file: ../../media/news/amplifying-local-voices/09-participant-at-table.png
-    alt_text: 'A participant in glasses and an Entre-Nous Connect T-shirt sits at a table, listening.'
+    alt_text: 'A participant in glasses and an EntreNous Connect T-shirt sits at a table, listening.'
   - file: ../../media/news/amplifying-local-voices/10-workshop-room-overview.png
     alt_text: 'A view across the workshop room as a facilitator stands among participants at their tables.'
   - file: ../../media/news/amplifying-local-voices/11-participants-at-table.png
     alt_text: 'Three participants sit at a table during a discussion.'
   - file: ../../media/news/amplifying-local-voices/12-group-photo-indoors.png
-    alt_text: 'Participants and facilitators gather for a group photo indoors, beside the Entre-Nous Connect banner.'
+    alt_text: 'Participants and facilitators gather for a group photo indoors, beside the EntreNous Connect banner.'
   - file: ../../media/news/amplifying-local-voices/13-participants-smiling.png
     alt_text: 'Three participants smile for the camera, two of them playfully making bunny ears.'
   - file: ../../media/news/amplifying-local-voices/14-participants-together.png
@@ -40,9 +40,9 @@ photos:
 
 For local nonprofits working with vulnerable communities, doing meaningful work is only part of the challenge. Making that work visible, building public trust and attracting the partnerships needed to sustain it are equally important.
 
-In November 2019, **Ayana Urban Health Initiative (Ayana UHI)** delivered a one-day storytelling and brand visibility workshop for **Entre-Nous Connect**, a community-based nonprofit in Yaoundé, Cameroon, working to help children leave street life and build safer, more promising futures.
+In November 2019, **Ayana Urban Health Initiative (Ayana UHI)** delivered a one-day storytelling and brand visibility workshop for **EntreNous Connect**, a community-based nonprofit in Yaoundé, Cameroon, working to help children leave street life and build safer, more promising futures.
 
-In Cameroon, where grassroots organisations play an important role in responding to social challenges, communicating impact effectively can make a real difference. For organisations such as Entre-Nous Connect, visibility is not simply about promoting a brand. It is about helping communities, potential supporters and development partners understand the needs being addressed, the work being undertaken and why continued support matters.
+In Cameroon, where grassroots organisations play an important role in responding to social challenges, communicating impact effectively can make a real difference. For organisations such as EntreNous Connect, visibility is not simply about promoting a brand. It is about helping communities, potential supporters and development partners understand the needs being addressed, the work being undertaken and why continued support matters.
 
 ## Moving Beyond Activities to Stories of Impact
 
@@ -58,7 +58,7 @@ Particular attention was given to the power of photographs, personal testimonies
 
 The workshop also explored how local nonprofits can strengthen their identity and visibility without losing the authenticity that makes their work meaningful.
 
-For Entre-Nous Connect, this means communicating its mission in ways that respect the dignity of children experiencing street homelessness while helping supporters understand the importance of its interventions.
+For EntreNous Connect, this means communicating its mission in ways that respect the dignity of children experiencing street homelessness while helping supporters understand the importance of its interventions.
 
 Discussions covered practical communication tools, audience engagement and the importance of consistently sharing credible stories that connect organisational activities to tangible results.
 
@@ -70,6 +70,6 @@ For Ayana UHI, the engagement reflects a broader commitment to strengthening Afr
 
 Local nonprofits often understand their communities and the challenges they face better than anyone else. Yet limited communications capacity can make it difficult to demonstrate their contributions, attract resources and build lasting partnerships.
 
-By strengthening storytelling and brand visibility, Ayana UHI seeks to help organisations such as Entre-Nous Connect communicate their value with greater clarity, confidence and purpose.
+By strengthening storytelling and brand visibility, Ayana UHI seeks to help organisations such as EntreNous Connect communicate their value with greater clarity, confidence and purpose.
 
 **Because when local organisations tell their stories well, they do more than raise their visibility. They create opportunities for their work, and the communities they serve, to receive the recognition and support they deserve.**

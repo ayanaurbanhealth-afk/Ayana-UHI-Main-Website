@@ -20,7 +20,7 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - **Main photo:** a temporary stand-in (Pexels, photographer Kelly, https://www.pexels.com/photo/3030272/), not Ayana's own. Replace it with Ayana's own photo when the owner approves one. Shown with no text over or under it (owner request, 4 Dec 2026). Its credit and link stay in the file but aren't shown in the form.
 - **Figures:** the four figures under the headline. The last three also show on the About page (How we work).
 - **Partner logos:** about 240 px on the long side. `dark_background` keeps the logo's own dark background instead of blending it into the page.
-  - Entre-Nous Connect: logo from the client, 13 Dec 2026, the EN Connect mark cropped from the photo they sent.
+  - EntreNous Connect: logo from the client, 13 Dec 2026, the EN Connect mark cropped from the photo they sent.
   - CLAP: logo from the client, 13 Dec 2026, the round CLAP emblem cropped from the logo they sent.
 - **Latest news:** the three newest stories, shown once there are at least three.
 
@@ -63,7 +63,7 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - `featured.photo_brief`: Only a photo from the LOCATE HIV work itself. Never show patients' faces. Without a photo, nothing shows here.
 - `other_engagements.story_lead_in`: Optional words shown above each story link. Use Ayana's exact words; leave empty until supplied.
 - `other_engagements.items.id` (item "ecews"): id: the engagement's web address name (/our-work/#id). Never change it once live. story_text / story_link: optional link to the news story about it.
-- `other_engagements.items.id` (item "entre-nous-connect"): Added 13 Dec 2026, write-up and location word for word as sent by the client. Name spelled "Entre-Nous Connect" as everywhere else on the site (owner's choice, 15 Dec 2026).
+- `other_engagements.items.id` (item "entre-nous-connect"): Added 13 Dec 2026, write-up and location word for word as sent by the client. Name spelled "EntreNous Connect" everywhere on the site (owner's choice, 17 Dec 2026; it was "Entre-Nous Connect" from 15 Dec). The id stays entre-nous-connect so the /our-work/#entre-nous-connect address keeps working.
 - `other_engagements.items.id` (item "clap"): Added 13 Dec 2026, write-up and location word for word as sent by the client. Name as in the CLAP logo and the partner strip ("Project"; the write-up said "Program"), owner's choice.
 - The button at the end of the page is the menu button from content/settings.yml.
 
@@ -141,7 +141,7 @@ Notes that sat in each story's details (front matter).
 
 ### amplifying-local-voices
 
-- `title`: Sent by the owner on 15 Dec 2026 as "Communicating stories of impact- Entre Nous Connect Nov 2019.docx"; text word for word, with two owner corrections: "November 2029" → November 2019 (the file name's date), and the name spelled "Entre-Nous Connect" as everywhere else on the site (the document had "EntreNous Connect"). The document's opening line "Yaoundé, Cameroon | November 2019" is the place and date below. Photo 1 is the cover, as the document asks. Photos by Fahrenheit Pictures (marked).
+- `title`: Sent by the owner on 15 Dec 2026 as "Communicating stories of impact- Entre Nous Connect Nov 2019.docx"; text word for word, with two owner corrections: "November 2029" → November 2019 (the file name's date), and the name spelled "Entre-Nous Connect" as everywhere else on the site (the document had "EntreNous Connect"). On 17 Dec 2026 the owner changed it to "EntreNous Connect" everywhere on the site, as in the document; the web address stays amplifying-local-voices. The document's opening line "Yaoundé, Cameroon | November 2019" is the place and date below. Photo 1 is the cover, as the document asks. Photos by Fahrenheit Pictures (marked).
 - `type`: Story type, shown in the details line and used by the news page filters.
 
 ### beyond-capacity-building

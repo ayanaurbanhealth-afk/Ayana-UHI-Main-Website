@@ -49,7 +49,7 @@ partners:
   items:
     - name: ECEWS
       logo: ../../media/partners/ecews.png
-    - name: Entre-Nous Connect
+    - name: EntreNous Connect
       logo: ../../media/partners/entre-nous-connect.png
       dark_background: true
     - name: NM House
