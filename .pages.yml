@@ -612,8 +612,14 @@ content:
                   - { name: label, label: Label, type: string, required: true }
                   - { name: value, label: Value, type: string, required: true }
               - name: photo
-                component: photo
                 label: Photo (from this work only; no patients' faces)
+                description: The LOCATE HIV feature has no photo on purpose. A developer adds one once the owner approves it.
+                type: object
+                hidden: true
+                fields:
+                  - { name: file, label: Photo file, type: image, options: { path: media/photos } }
+                  - { name: alt_text, label: Photo description (alt text), type: text }
+                  - { name: caption, label: Caption, type: text }
               - { name: photo_brief, label: What the photo should show, type: text, hidden: true }
           - name: other_engagements
             label: Other engagements
