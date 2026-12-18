@@ -178,8 +178,6 @@ Run `npm run dev` and check the story and `/news/`. Review the expected page cha
 
 - Add an email address to the contact section once Ayana has one on their domain.
 
-Open issues and suspected bugs are listed in `REFACTOR_AUDIT.md`.
-
 ## Deploy to WhoGoHost
 
 The host runs DirectAdmin. The website folder is `domains/ayanaurbanhealth.com/public_html/` inside
