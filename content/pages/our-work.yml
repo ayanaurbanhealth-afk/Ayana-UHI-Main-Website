@@ -42,15 +42,13 @@ other_engagements:
       place: Uyo, Nigeria
       service: Strategic communications support
       description: Ayana UHI delivered strategic communications technical services that strengthened ECEWS’ brand visibility, institutional profile and external positioning among partners and stakeholders.
-      story_text: Strengthening Strategic Communications at ECEWS
-      story_link: /news/ecews-strategic-communications/
+      story: content/news/ecews-strategic-communications.md
     - id: nm-house
       organisation: NM House
       place: Yaoundé, Cameroon
       service: Organisational capacity strengthening
       description: Ayana UHI provided organisational capacity strengthening support focused on leadership and governance systems. The engagement contributed to improved organisational effectiveness and strengthened internal capacity.
-      story_text: A New Partnership for Children and Communities in Cameroon
-      story_link: /news/nm-house-partnership-cameroon/
+      story: content/news/nm-house-partnership-cameroon.md
     - id: childplus-africa
       organisation: ChildPlus Africa
       place: Port Harcourt City, Nigeria
@@ -61,8 +59,7 @@ other_engagements:
       place: Yaoundé, Cameroon
       service: Executive Mentorship and Strategic Communications
       description: Ayana UHI supported the Executive Director through leadership mentorship and tailored strategic communications services, enhancing EntreNous Connect’s visibility, institutional positioning and partner engagement.
-      story_text: 'Amplifying Local Voices: Ayana UHI Partners with EntreNous Connect in Cameroon.'
-      story_link: /news/amplifying-local-voices/
+      story: content/news/amplifying-local-voices.md
     - id: clap
       organisation: Community Life Advancement Project (CLAP)
       place: Abuja, Nigeria

@@ -9,6 +9,9 @@ media:
   input: media
   output: ../../media
   categories: [image]
+  # Every upload gets a unique name, so a new photo can never replace one already used by a
+  # page or story. Visitors never see these names (the build gives photos new ones).
+  rename: random
 
 settings:
   content:
@@ -533,7 +536,7 @@ content:
                     options:
                       collection: news
                       search: title
-                      label: '{fields.title}'
+                      label: '{fields.date} · {fields.title}'
                   - name: example_text
                     label: Example link text
                     description: Leave this and the address empty if there's no example.
@@ -653,7 +656,7 @@ content:
                     options:
                       collection: news
                       search: title
-                      label: '{fields.title}'
+                      label: '{fields.date} · {fields.title}'
                   - { name: story_text, label: Story link text, type: string, hidden: true }
                   - { name: story_link, label: Story link address, type: string, hidden: true }
 
@@ -871,6 +874,9 @@ content:
       # never type a file name. It is never changed after that, so published links keep working.
       template: '{fields.web_address}.md'
       field: false
+    # No "Rename" in a story's menu: renaming the file would change a published story's address.
+    operations:
+      rename: false
     view:
       fields: [title, date, type]
       primary: title

@@ -40,13 +40,11 @@ services:
     - id: organisational-development
       title: Capacity strengthening and organisational development
       summary: Leadership, governance and internal systems that make organisations effective and accountable.
-      example_text: Strengthening Strategic Communications at ECEWS
-      example_link: /news/ecews-strategic-communications/
+      example_story: content/news/ecews-strategic-communications.md
     - id: stakeholder-engagement-and-partnerships
       title: Stakeholder engagement and partnerships
       summary: Working relationships across government, donors, civil society and the private sector.
-      example_text: A New Partnership for Children and Communities in Cameroon
-      example_link: /news/nm-house-partnership-cameroon/
+      example_story: content/news/nm-house-partnership-cameroon.md
     - id: digital-solutions
       title: Digital solutions
       summary: Practical digital tools that improve data use, coordination and service delivery.
