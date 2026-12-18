@@ -45,7 +45,7 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - **Search:** the browser tab shows "<title> | <site name>". With no search description, the search-engine description is the sentence at the top of the page.
 - **Photo:** the owner's choice (10 Dec 2026), also shown whole (3:2) and large on the home page. **To do:** ask Ayana for the place and date.
 - **`photo_brief`:** what the photo should show. It appears in an empty frame on the home page if the photo is removed. Hidden in the Pages CMS form; edit it by hand.
-- **Example links:** `example_lead_in` is shown above each service's example link; use Ayana's exact words, leave empty until supplied. `example_text` / `example_link` are an optional link to an example of the work.
+- **Example links:** `example_lead_in` is shown above each service's example link; use Ayana's exact words, leave empty until supplied. `example_story` is an optional link to a news story about the work, picked from a list in Pages CMS (the link text is the story's title). `example_text` / `example_link` are the older typed form, kept only for links that aren't news stories (the LOCATE HIV example points to /our-work/#ecews-locate-hiv). The two story links were moved to `example_story` on 18 Dec 2026 so editors see them in the picker.
 - **Service ids:** `id` is the service's web address name (`/what-we-do/#id`). Never change it once live.
 - **How we work:** the sentence repeats the home page's team figures. The button under it is the menu button from `content/settings.yml` ("Partner with us").
 
@@ -62,7 +62,7 @@ Keep this file up to date when content changes for a reason worth remembering. S
 - `featured.service`: Shown under the name in the home page's list.
 - `featured.photo_brief`: Only a photo from the LOCATE HIV work itself. Never show patients' faces. Without a photo, nothing shows here.
 - `other_engagements.story_lead_in`: Optional words shown above each story link. Use Ayana's exact words; leave empty until supplied.
-- `other_engagements.items.id` (item "ecews"): id: the engagement's web address name (/our-work/#id). Never change it once live. story_text / story_link: optional link to the news story about it.
+- `other_engagements.items.id` (item "ecews"): id: the engagement's web address name (/our-work/#id). Never change it once live. story: optional link to the news story about it, picked from a list in Pages CMS (moved from the older story_text / story_link on 18 Dec 2026 for ECEWS, NM House and EntreNous Connect, so editors see them in the picker).
 - `other_engagements.items.id` (item "entre-nous-connect"): Added 13 Dec 2026, write-up and location word for word as sent by the client. Name spelled "EntreNous Connect" everywhere on the site (owner's choice, 17 Dec 2026; it was "Entre-Nous Connect" from 15 Dec). The id stays entre-nous-connect so the /our-work/#entre-nous-connect address keeps working.
 - `other_engagements.items.id` (item "clap"): Added 13 Dec 2026, write-up and location word for word as sent by the client. Name as in the CLAP logo and the partner strip ("Project"; the write-up said "Program"), owner's choice.
 - The button at the end of the page is the menu button from content/settings.yml.

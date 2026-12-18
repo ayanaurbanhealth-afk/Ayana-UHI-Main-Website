@@ -73,7 +73,7 @@ On the left you'll see **Site settings**, **Pages**, **News and articles** and *
 3. Update **Photo description (alt text)** so it describes the new photo.
 4. Press **Save**.
 
-Use a clear photo at least 1600 pixels wide (portraits: at least 600 pixels wide). The website makes it smaller and faster by itself. Only use photos Ayana has permission to publish, and never show patients' faces.
+Each photo you upload gets its own new file name, so uploading never replaces a photo used somewhere else. Use a clear photo at least 1600 pixels wide (portraits: at least 600 pixels wide). The website makes it smaller and faster by itself. Only use photos Ayana has permission to publish, and never show patients' faces.
 
 ### Adding a news story or article
 
@@ -100,6 +100,8 @@ The people shown on the home page are listed by name (**Home page → Our people
 
 - **A project:** open **Pages → Our work page**, go to **Other engagements → Engagements** and press **Add**. Fill in the organisation, place, service and description. To link it to a news story, pick the story under **Related story**.
 - **A service:** open **Pages → What we do page**, go to **Services** and press **Add**. Fill in the service and its summary, and pick a **Related story** if there is one.
+
+In the **Related story** list each story starts with its date. Type a word from the title to find it quickly.
 
 The website makes each new project's and service's web address from its name.
 

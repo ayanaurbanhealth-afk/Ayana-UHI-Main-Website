@@ -144,7 +144,7 @@ Add the section to `content/pages/home.yml` (and its rules to `homePage` in `src
 
 The [homepage index](src/components/home/WhatWeDo.astro) lists the five services, with each row linking to its section on the [What we do page](src/pages/what-we-do.astro). The dedicated page also shows the four fields of practice and how Ayana staffs its work. The main navigation opens the dedicated page. Existing `/#practice` links still reach the homepage index.
 
-Edit titles, descriptions, and optional links to related work (`example_text`, `example_link`) in `services` in [what-we-do.yml](content/pages/what-we-do.yml). Keep each service `id` stable so shared links continue to open the right section. `example_lead_in` holds optional words shown above every example link; leave it empty until Ayana supplies the exact wording.
+Edit titles, descriptions, and optional links to related work (`example_story`, a news story picked from a list; or `example_text` and `example_link` for a link that isn't a story) in `services` in [what-we-do.yml](content/pages/what-we-do.yml). Keep each service `id` stable so shared links continue to open the right section. `example_lead_in` holds optional words shown above every example link; leave it empty until Ayana supplies the exact wording.
 
 Run `npm run dev`, open `/#practice`, and follow each service link. Check that its heading is visible below the main navigation and carries the gold highlight. On screens 1024px and wider, check that the jump list beside the services works with the keyboard; phones show only the "How we help" label, without the list.
 
@@ -152,7 +152,7 @@ Run `npm run dev`, open `/#practice`, and follow each service link. Check that i
 
 The [homepage preview](src/components/home/OurWork.astro) links to the featured project and the other engagements on the [Our work page](src/pages/our-work.astro). The dedicated page shows the complete project facts and engagement descriptions. The main navigation opens the dedicated page, and `/#work` still opens the homepage preview.
 
-Edit `featured` and `other_engagements` in [our-work.yml](content/pages/our-work.yml) to change an engagement. Keep its `id` stable so shared links still work. An engagement's optional `story_text` and `story_link` link to its news story; use the story's exact title as the text. `story_lead_in` holds optional words shown above every story link, and `hero.text` an optional introduction under the page title; leave them empty until Ayana supplies the exact wording.
+Edit `featured` and `other_engagements` in [our-work.yml](content/pages/our-work.yml) to change an engagement. Keep its `id` stable so shared links still work. An engagement's optional `story` links to its news story (picked from a list in Pages CMS; the link text is the story's title). The older `story_text` and `story_link` still work but are no longer used. `story_lead_in` holds optional words shown above every story link, and `hero.text` an optional introduction under the page title; leave them empty until Ayana supplies the exact wording.
 
 Run `npm run dev` and follow each homepage link to check that it opens the matching engagement and that its title carries the gold highlight. On screens 1024px and wider, check that the jump list under "Featured" works with the keyboard; phones don't show it.
 
