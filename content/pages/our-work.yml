@@ -1,23 +1,21 @@
+
 seo:
   title: Our work
+
 hero:
   heading: Selected engagements.
-  text: >-
-    Selected assignments delivered for partner organisations, from proposal
-    development to organisational strengthening.
+  text: Selected assignments delivered for partner organisations, from proposal development to organisational strengthening.
   photo:
-    credit: Ayana Urban Health Initiative
     file: ../../media/photos/community-hiv-testing.jpg
-    alt_text: >-
-      A health worker in gloves takes a finger-prick blood sample from a woman
-      at a clinic, beside an HIV testing poster.
+    alt_text: A health worker in gloves takes a finger-prick blood sample from a woman at a clinic, beside an HIV testing poster.
     caption: Supplied by Ayana Urban Health Initiative.
+    credit: Ayana Urban Health Initiative
     hide_caption: true
   mirror_photo: true
-  photo_brief: >-
-    The photo the owner chose for the homepage Selected engagements band: a
-    health worker carrying out a finger-prick HIV test in a clinic.
+  photo_brief: 'The photo the owner chose for the homepage Selected engagements band: a health worker carrying out a finger-prick HIV test in a clinic.'
+
 jump_label: Jump to an engagement
+
 featured:
   label: Featured
   id: ecews-locate-hiv
@@ -33,61 +31,37 @@ featured:
       value: CDC/PEPFAR
     - label: Award
       value: Five years
-  photo: {}
-  photo_brief: >-
-    A photo from the LOCATE HIV work itself: the team, a workshop or a site. No
-    patients’ faces.
+  photo_brief: 'A photo from the LOCATE HIV work itself: the team, a workshop or a site. No patients’ faces.'
+
 other_engagements:
   title: Other engagements
-  story_lead_in: ""
+  story_lead_in: ''
   items:
     - id: ecews
       organisation: ECEWS
       place: Uyo, Nigeria
       service: Strategic communications support
-      description: >-
-        Ayana UHI delivered strategic communications technical services that
-        strengthened ECEWS’ brand visibility, institutional profile and external
-        positioning among partners and stakeholders.
+      description: Ayana UHI delivered strategic communications technical services that strengthened ECEWS’ brand visibility, institutional profile and external positioning among partners and stakeholders.
       story: content/news/ecews-strategic-communications.md
     - id: nm-house
       organisation: NM House
       place: Yaoundé, Cameroon
       service: Organisational capacity strengthening
-      description: >-
-        Ayana UHI provided organisational capacity strengthening support focused
-        on leadership and governance systems. The engagement contributed to
-        improved organisational effectiveness and strengthened internal
-        capacity.
+      description: Ayana UHI provided organisational capacity strengthening support focused on leadership and governance systems. The engagement contributed to improved organisational effectiveness and strengthened internal capacity.
       story: content/news/nm-house-partnership-cameroon.md
     - id: childplus-africa
       organisation: ChildPlus Africa
       place: Port Harcourt City, Nigeria
       service: Organisational development and strategic communications
-      description: >-
-        Ayana UHI supported organisational capacity strengthening, leadership
-        and governance improvement, and strategic communications services that
-        enhanced ChildPlus Africa’s visibility, institutional profile and
-        partner-facing communications.
+      description: Ayana UHI supported organisational capacity strengthening, leadership and governance improvement, and strategic communications services that enhanced ChildPlus Africa’s visibility, institutional profile and partner-facing communications.
     - id: entre-nous-connect
       organisation: EntreNous Connect
       place: Yaoundé, Cameroon
       service: Executive Mentorship and Strategic Communications
-      description: >-
-        Ayana UHI supported the Executive Director through leadership mentorship
-        and tailored strategic communications services, enhancing EntreNous
-        Connect’s visibility, institutional positioning and partner engagement.
+      description: Ayana UHI supported the Executive Director through leadership mentorship and tailored strategic communications services, enhancing EntreNous Connect’s visibility, institutional positioning and partner engagement.
       story: content/news/amplifying-local-voices.md
     - id: clap
       organisation: Community Life Advancement Project (CLAP)
       place: Abuja, Nigeria
       service: Proposal Development and Strategic Communications
-      description: >-
-        Ayana UHI provided technical support for a competitive multi-year USAID
-        funded HIV project proposal and trained CLAP’s team in strategic
-        communications, strengthening institutional capacity and partner-facing
-        communications.
-    - organisation: TRAINING TEST organisation
-      place: Abuja, Nigeria
-      service: Practice service
-      description: A practice project on the training branch.
+      description: Ayana UHI provided technical support for a competitive multi-year USAID funded HIV project proposal and trained CLAP’s team in strategic communications, strengthening institutional capacity and partner-facing communications.
