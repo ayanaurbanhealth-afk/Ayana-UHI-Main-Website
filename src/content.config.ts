@@ -142,6 +142,18 @@ const photo = (image: () => z.ZodType<ImageMetadata>) =>
     hide_caption: z.boolean().optional(),
   });
 
+/**
+ * A photo slot that may stay empty. Pages CMS saves an empty slot as `photo: {}` (or with empty
+ * boxes), which would otherwise fail the photo rules and stop the build: a photo without a file
+ * counts as no photo.
+ */
+const optionalPhoto = (image: () => z.ZodType<ImageMetadata>) =>
+  z.preprocess((value) => {
+    if (value && typeof value === 'object' && !('file' in value && (value as { file?: unknown }).file))
+      return undefined;
+    return value;
+  }, photo(image).optional());
+
 /** A section's small label and its heading. */
 const labelAndTitle = { label: z.string(), title: z.string() };
 const iconName = z.enum(Object.keys(icons) as [IconName, ...IconName[]]);
@@ -174,7 +186,7 @@ const homePage = defineCollection({
         button_link: z.string(),
         second_button_text: z.string(),
         second_button_link: z.string(),
-        photo: photo(image).optional(),
+        photo: optionalPhoto(image),
       }),
       figures: z.object({
         caption: z.string(),
@@ -199,7 +211,7 @@ const aboutPage = defineCollection({
   schema: ({ image }) =>
     z.object({
       seo,
-      hero: z.object({ heading: z.string(), text: z.string(), photo: photo(image).optional() }),
+      hero: z.object({ heading: z.string(), text: z.string(), photo: optionalPhoto(image) }),
       who_we_are: z.object({ title: z.string(), paragraphs: z.array(z.string()) }),
       mission_and_vision: z.object({
         title: z.string(),
@@ -230,7 +242,7 @@ const whatWeDoPage = defineCollection({
       hero: z.object({
         heading: z.string(),
         text: z.string(),
-        photo: photo(image).optional(),
+        photo: optionalPhoto(image),
         photo_brief: z.string(),
       }),
       fields_of_practice: z.object({
@@ -270,7 +282,7 @@ const ourWorkPage = defineCollection({
       hero: z.object({
         heading: z.string(),
         text: z.string().optional(),
-        photo: photo(image).optional(),
+        photo: optionalPhoto(image),
         mirror_photo: z.boolean().optional(),
         photo_brief: z.string(),
       }),
@@ -282,7 +294,7 @@ const ourWorkPage = defineCollection({
         service: z.string(),
         summary: z.string(),
         facts: z.array(z.object({ label: z.string(), value: z.string() })),
-        photo: photo(image).optional(),
+        photo: optionalPhoto(image),
         photo_brief: z.string(),
       }),
       other_engagements: z.object({
